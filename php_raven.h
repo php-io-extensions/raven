@@ -4,7 +4,7 @@
 extern zend_module_entry raven_module_entry;
 #define phpext_raven_ptr &raven_module_entry
 
-#define PHP_RAVEN_VERSION "0.11.0"
+#define PHP_RAVEN_VERSION "0.11.1"
 
 /* Raven main e955371 (library 0.3.0). Vendored unchanged. */
 #define PHP_RAVEN_UPSTREAM_COMMIT "e9553718ac19d99b8a5d82b347b83c33acd7e2fc"

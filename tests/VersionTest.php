@@ -11,7 +11,7 @@ it('prints the extension version, the Raven version, and the upstream commits', 
     phpinfo(INFO_MODULES);
     $info = ob_get_clean();
 
-    expect($info)->toContain('0.11.0')
+    expect($info)->toContain('0.11.1')
         ->and($info)->toContain('0.3.0')
         ->and($info)->toContain('e9553718ac19d99b8a5d82b347b83c33acd7e2fc')
         ->and($info)->toContain('b379292b2ab6df5771ba9870d53cf8b2c9295daf');

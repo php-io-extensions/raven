@@ -10,4 +10,4 @@
 8. **Build.** `./install-macos.sh` into Homebrew `php@8.4` (`php84`) and `php@8.4-zts` (`zhp`). Debian: `./install-debian-trixie.sh` (needs `libx11-dev`, `pkg-config`); copy the tree to the Pi with `COPYFILE_DISABLE=1 tar --no-xattrs` so no `._*` files reach gen_stub. Pest at `XDEBUG_MODE=off php -d memory_limit=128M vendor/bin/pest` on both builds. Gate a commit on the suite's exit code. After a generator change, `php84 tools/sweep.php` (crash sweep, ~10 min).
 9. **No windows on the maintainer's screen.** Tests run Raven headless on `R_BACKEND_NULL`. Never open a real window, play with the clipboard or open a URL without asking first.
 10. **Durable facts go in `.okf`.** Update the matching concept, bump its `generated.at`, append `.okf/log.md`.
-11. **Version** is `PHP_RAVEN_VERSION` in `php_raven.h`: 0.11.0, venusian/framework's 0.x line. `os-families`: linux, darwin.
+11. **Version** is `PHP_RAVEN_VERSION` in `php_raven.h`: 0.11.1, venusian/framework's 0.x line. `os-families`: linux, darwin.
