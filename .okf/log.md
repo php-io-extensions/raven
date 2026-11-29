@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-29
+
+* **Synced**: Raven 0.3.1, main `d9090971176214cc7b2dd43fbc825a6be2de5b7a` vendored unchanged (tag v0.3.1). Public API: 1,648 `RAVEN_API` functions, 1,643 bound (1,620 generated, 23 manual). PRs #291/#302/#306 and the 0.3.1 bump: MermaidView + Markdown `mermaid` blocks (`Rmermaid_view_*`, `Rmermaid_check`, `Rlabel_set_mermaid`), mobile text selection (`text_touch.c`), macOS wake-up autorelease. `config.m4` compiles `mermaid.c`, `mermaid_layout.c`, `mermaid_view.c`, `text_touch.c` and sets `RVN_VERSION_STRING` to 0.3.1. Manual: `Rmermaid_view_to_svg`, `Rmermaid_check_message` (Raven-owned bytes, `Rmemory_free`). Suite 76 passed (776 assertions).
+
 ## 2026-11-28
 
 * **Synced**: Raven main `e9553718ac19d99b8a5d82b347b83c33acd7e2fc` vendored unchanged (library still 0.3.0, tag still v0.3.0). Public headers unchanged vs `5f08bd5`: 1,623 `RAVEN_API` functions, 1,618 bound. PRs #287/#296: sanitizer/fuzz hardening in image/font/XML/script/SVG/stb/nanosvg, UIKit redraw, `spell_unix` dlopen keep. `config.m4` unchanged (no new library sources; fuzz/sanitizer CMake options are not compiled into the extension). Suite 75 passed (703 assertions).

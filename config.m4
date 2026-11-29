@@ -38,6 +38,7 @@ if test "$PHP_RAVEN" != "no"; then
   raven_lib=" \
     src/core/accessibility.c src/core/accessibility_touch.c src/core/context.c src/core/deflate.c \
     src/core/diff.c src/core/error.c src/core/file.c src/core/fs.c \
+    src/core/mermaid.c src/core/mermaid_layout.c \
     src/core/fs_watch.c src/core/handle.c src/core/heap.c src/core/jobs.c src/core/lfmap.c \
     src/core/locale.c src/core/memory.c src/core/thread_posix.c src/core/timezone.c src/core/transfer.c src/core/utf8.c \
     src/platform/platform.c src/platform/preedit.c src/platform/web_input.c src/platform/notify.c src/platform/services.c \
@@ -50,7 +51,7 @@ if test "$PHP_RAVEN" != "no"; then
     src/render/vulkan/vk_glass.c src/render/vulkan/vk_loader.c src/render/vulkan/vk_pipeline.c \
     src/render/vulkan/vk_public.c src/render/vulkan/vk_surface.c src/render/vulkan/vk_texture.c \
     src/resources/default_font.c src/resources/mono_font.c src/resources/icons.c \
-    src/widget/actions.c src/widget/anim.c src/widget/events.c src/widget/touch.c src/widget/layout.c \
+    src/widget/actions.c src/widget/anim.c src/widget/events.c src/widget/touch.c src/widget/text_touch.c src/widget/layout.c \
     src/widget/direction.c src/widget/paint.c src/widget/registry.c src/widget/style.c src/widget/theme.c \
     src/widget/look.c src/widgets/platform_looks.c src/widget/widget.c src/widget/window.c \
     src/widget/inspector.c src/widget/testing.c src/widget/headless.c \
@@ -69,6 +70,7 @@ if test "$PHP_RAVEN" != "no"; then
     src/widgets/pagination.c src/widgets/plot.c src/widgets/pdf_view.c \
     src/widgets/chart.c src/widgets/map_view.c src/widgets/carousel.c \
     src/widgets/diff_view.c src/widgets/system_web_view.c src/widgets/spelling.c \
+    src/widgets/mermaid_view.c \
     src/widgets/pdf_document.c src/widgets/pdf_print.c \
     src/script/rs_common.c src/script/rs_builtins.c src/script/rs_lexer.c \
     src/script/rs_parser.c src/script/rs_checker.c src/script/rs_compiler.c \
@@ -140,7 +142,7 @@ if test "$PHP_RAVEN" != "no"; then
     cat >>Makefile.objects<<EOF
 -include $raven_obj.dep
 $raven_obj.lo: ${raven_srcdir}lib/raven/$raven_src
-	$raven_cc $raven_lang $raven_libflags '-DRVN_VERSION_STRING="0.3.0"' -c ${raven_srcdir}lib/raven/$raven_src -o $raven_obj.lo $raven_post -MMD -MF $raven_obj.dep -MT $raven_obj.lo
+	$raven_cc $raven_lang $raven_libflags '-DRVN_VERSION_STRING="0.3.1"' -c ${raven_srcdir}lib/raven/$raven_src -o $raven_obj.lo $raven_post -MMD -MF $raven_obj.dep -MT $raven_obj.lo
 EOF
   done
 

@@ -348,6 +348,12 @@ const R_WIDGET_DIFF_VIEW = UNKNOWN;
 
 /**
  * @var int
+ * @cvalue R_WIDGET_MERMAID_VIEW
+ */
+const R_WIDGET_MERMAID_VIEW = UNKNOWN;
+
+/**
+ * @var int
  * @cvalue R_WIDGET_LAST_
  */
 const R_WIDGET_LAST_ = UNKNOWN;

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 04be66ef468f4b5b6837b197f96f33bde39cadbb */
+ * Stub hash: 8fd95d793c4fbad78b4139ec01d4c8089dc47f25 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rlabel_create, 0, 1, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, text, IS_STRING, 1)
@@ -50,6 +50,10 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rlabel_get_markdown, 0, 1, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, label, IS_LONG, 0)
 ZEND_END_ARG_INFO()
+
+#define arginfo_Rlabel_set_mermaid arginfo_Rlabel_set_markdown
+
+#define arginfo_Rlabel_get_mermaid arginfo_Rlabel_get_markdown
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rlabel_set_link_callback, 0, 3, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, label, IS_LONG, 0)
@@ -2484,6 +2488,8 @@ ZEND_FUNCTION(Rlabel_set_wrap);
 ZEND_FUNCTION(Rlabel_set_color);
 ZEND_FUNCTION(Rlabel_set_markdown);
 ZEND_FUNCTION(Rlabel_get_markdown);
+ZEND_FUNCTION(Rlabel_set_mermaid);
+ZEND_FUNCTION(Rlabel_get_mermaid);
 ZEND_FUNCTION(Rlabel_set_link_callback);
 ZEND_FUNCTION(Rlabel_get_plain_text);
 ZEND_FUNCTION(Rlabel_set_selectable);
@@ -3027,6 +3033,8 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(Rlabel_set_color, arginfo_Rlabel_set_color)
 	ZEND_FE(Rlabel_set_markdown, arginfo_Rlabel_set_markdown)
 	ZEND_FE(Rlabel_get_markdown, arginfo_Rlabel_get_markdown)
+	ZEND_FE(Rlabel_set_mermaid, arginfo_Rlabel_set_mermaid)
+	ZEND_FE(Rlabel_get_mermaid, arginfo_Rlabel_get_mermaid)
 	ZEND_FE(Rlabel_set_link_callback, arginfo_Rlabel_set_link_callback)
 	ZEND_FE(Rlabel_get_plain_text, arginfo_Rlabel_get_plain_text)
 	ZEND_FE(Rlabel_set_selectable, arginfo_Rlabel_set_selectable)

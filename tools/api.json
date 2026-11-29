@@ -6469,6 +6469,31 @@
                 }
             ]
         },
+        "Rlabel_set_mermaid": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "label",
+                    "type": "Rid"
+                },
+                {
+                    "name": "enabled",
+                    "type": "int"
+                }
+            ],
+            "doc": "Markdown: draws the blocks of code whose language is \"mermaid\"\nas diagrams (on by default; see MERMAID VIEW in raven_tools.h). Off,\nthey are shown as code. A diagram wider than the label is scaled down."
+        },
+        "Rlabel_get_mermaid": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "label",
+                    "type": "Rid"
+                }
+            ]
+        },
         "Rlabel_set_link_callback": {
             "header": "raven_controls.h",
             "ret": "void",
@@ -20861,6 +20886,342 @@
             ],
             "doc": "Called when a line or its number is clicked (the action of the widget is fired too)."
         },
+        "Rmermaid_view_create": {
+            "header": "raven_tools.h",
+            "ret": "Rid",
+            "params": [
+                {
+                    "name": "source",
+                    "type": "const char *"
+                }
+            ]
+        },
+        "Rmermaid_view_set_source": {
+            "header": "raven_tools.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "source",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "The text of the diagram (NULL: none). It is read and laid out again."
+        },
+        "Rmermaid_view_get_source": {
+            "header": "raven_tools.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rmermaid_view_load_file": {
+            "header": "raven_tools.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "path",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Reads the text of a file (a .mmd) as the diagram. return R_FALSE when it cannot be read."
+        },
+        "Rmermaid_view_get_kind": {
+            "header": "raven_tools.h",
+            "ret": "RMermaidKind",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The kind of diagram read; R_MERMAID_NONE for an empty text or an error."
+        },
+        "Rmermaid_view_get_error_line": {
+            "header": "raven_tools.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The line (from 1) of the first error of the text; 0 when it was read."
+        },
+        "Rmermaid_view_get_error": {
+            "header": "raven_tools.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "What the error is (\"unknown statement \\\"foo\\\"\"); \"\" when none."
+        },
+        "Rmermaid_view_get_summary": {
+            "header": "raven_tools.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "\"flowchart with 12 nodes and 11 links\": the accessible name of the view."
+        },
+        "Rmermaid_view_get_node_count": {
+            "header": "raven_tools.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The nodes of a flowchart or a state diagram (states, the start\nand end points), the participants of a sequence diagram, the slices of\na pie."
+        },
+        "Rmermaid_view_get_node": {
+            "header": "raven_tools.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "index",
+                    "type": "int"
+                },
+                {
+                    "name": "id",
+                    "type": "const char **"
+                },
+                {
+                    "name": "label",
+                    "type": "const char **"
+                },
+                {
+                    "name": "x",
+                    "type": "float *"
+                },
+                {
+                    "name": "y",
+                    "type": "float *"
+                },
+                {
+                    "name": "width",
+                    "type": "float *"
+                },
+                {
+                    "name": "height",
+                    "type": "float *"
+                }
+            ],
+            "doc": "A node: its name in the text, its label, and its rectangle in the\nunits of the diagram (Rmermaid_view_get_scale gives the size on screen).\nAny pointer may be NULL. The texts are valid until the source changes.\nReturns R_FALSE when `index` is out of range."
+        },
+        "Rmermaid_view_get_edge_count": {
+            "header": "raven_tools.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Links of a graph, transitions of a state diagram, messages of a sequence diagram."
+        },
+        "Rmermaid_view_get_edge": {
+            "header": "raven_tools.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "index",
+                    "type": "int"
+                },
+                {
+                    "name": "from",
+                    "type": "int *"
+                },
+                {
+                    "name": "to",
+                    "type": "int *"
+                },
+                {
+                    "name": "label",
+                    "type": "const char **"
+                }
+            ],
+            "doc": "The nodes a link goes from and to (indices of Rmermaid_view_get_node), and its label."
+        },
+        "Rmermaid_view_get_diagram_size": {
+            "header": "raven_tools.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "width",
+                    "type": "float *"
+                },
+                {
+                    "name": "height",
+                    "type": "float *"
+                }
+            ],
+            "doc": "The size of the diagram in its own units (at the font size of the widget)."
+        },
+        "Rmermaid_view_set_fit": {
+            "header": "raven_tools.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "fit",
+                    "type": "RMermaidFit"
+                }
+            ]
+        },
+        "Rmermaid_view_get_fit": {
+            "header": "raven_tools.h",
+            "ret": "RMermaidFit",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rmermaid_view_set_zoom": {
+            "header": "raven_tools.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "zoom",
+                    "type": "float"
+                }
+            ],
+            "doc": "A factor applied to the size of the diagram (1 by default; 0.25 to 8)."
+        },
+        "Rmermaid_view_get_zoom": {
+            "header": "raven_tools.h",
+            "ret": "float",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rmermaid_view_get_scale": {
+            "header": "raven_tools.h",
+            "ret": "float",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The scale the diagram is drawn at: the zoom, and what the fit made of it."
+        },
+        "Rmermaid_view_save_png": {
+            "header": "raven_tools.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "path",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Writes the view as shown as a PNG file (the window is captured,\nRwindow_capture). return R_FALSE when the view is not in a shown\nwindow, the backend cannot capture, or the file cannot be written."
+        },
+        "Rmermaid_view_save_svg": {
+            "header": "raven_tools.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "path",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Writes the diagram as an SVG file, in the colors of the theme."
+        },
+        "Rmermaid_view_to_svg": {
+            "header": "raven_tools.h",
+            "ret": "char *",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "size",
+                    "type": "size_t *"
+                }
+            ],
+            "doc": "The diagram as an SVG document, to release with Rmemory_free.\n`size` receives its length in bytes, and may be NULL."
+        },
+        "Rmermaid_check": {
+            "header": "raven_tools.h",
+            "ret": "RMermaidKind",
+            "params": [
+                {
+                    "name": "source",
+                    "type": "const char *"
+                },
+                {
+                    "name": "error_line",
+                    "type": "int *"
+                }
+            ],
+            "doc": "Reads a text without drawing it: what an editor checks as the\nuser types. Callable from any thread.\nReceives the line of the first error (from 1), 0 when none; may be NULL.\nReturns The kind of diagram; R_MERMAID_NONE when the text is empty or has an error."
+        },
+        "Rmermaid_check_message": {
+            "header": "raven_tools.h",
+            "ret": "char *",
+            "params": [
+                {
+                    "name": "source",
+                    "type": "const char *"
+                },
+                {
+                    "name": "size",
+                    "type": "size_t *"
+                }
+            ],
+            "doc": "What the first error of a text is (\"unknown statement \\\"foo\\\"\"),\nto release with Rmemory_free; NULL when the text has none. `size`\nreceives its length in bytes, and may be NULL. Callable from any thread."
+        },
         "Rdialog_open": {
             "header": "raven_dialogs.h",
             "ret": "void",
@@ -26974,6 +27335,7 @@
                 "R_WIDGET_CAROUSEL",
                 "R_WIDGET_SYSTEM_WEB_VIEW",
                 "R_WIDGET_DIFF_VIEW",
+                "R_WIDGET_MERMAID_VIEW",
                 "R_WIDGET_LAST_"
             ]
         },
@@ -27413,6 +27775,24 @@
                 "R_DIFF_IGNORE_TRAILING_SPACE",
                 "R_DIFF_IGNORE_SPACE",
                 "R_DIFF_IGNORE_CASE"
+            ]
+        },
+        "RMermaidKind": {
+            "header": "raven_tools.h",
+            "constants": [
+                "R_MERMAID_NONE",
+                "R_MERMAID_FLOWCHART",
+                "R_MERMAID_SEQUENCE",
+                "R_MERMAID_STATE",
+                "R_MERMAID_PIE"
+            ]
+        },
+        "RMermaidFit": {
+            "header": "raven_tools.h",
+            "constants": [
+                "R_MERMAID_FIT_WIDTH",
+                "R_MERMAID_FIT_NONE",
+                "R_MERMAID_FIT_CONTAIN"
             ]
         },
         "RNotificationUrgency": {
@@ -29722,7 +30102,7 @@
         },
         "RAVEN_VERSION_PATCH": {
             "header": "raven_core.h",
-            "value": "0"
+            "value": "1"
         },
         "RAVEN_API_VERSION": {
             "header": "raven_core.h",

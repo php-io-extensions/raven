@@ -269,6 +269,54 @@ ZEND_FUNCTION(Rlabel_get_markdown)
 	RETURN_LONG((zend_long)ret);
 }
 
+ZEND_FUNCTION(Rlabel_set_mermaid)
+{
+	zend_long label;
+	uint32_t c_label;
+	zend_long enabled;
+	int c_enabled;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(label)
+		Z_PARAM_LONG(enabled)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(label, 1, &c_label)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(enabled, 2, &c_enabled)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rlabel_set_mermaid(c_label, c_enabled);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rlabel_get_mermaid)
+{
+	zend_long label;
+	uint32_t c_label;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(label)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(label, 1, &c_label)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rlabel_get_mermaid(c_label);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
 ZEND_FUNCTION(Rlabel_set_link_callback)
 {
 	zend_long label;

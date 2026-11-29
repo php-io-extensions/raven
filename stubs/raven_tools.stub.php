@@ -202,6 +202,54 @@ const R_DIFF_IGNORE_SPACE = UNKNOWN;
  */
 const R_DIFF_IGNORE_CASE = UNKNOWN;
 
+/**
+ * @var int
+ * @cvalue R_MERMAID_NONE
+ */
+const R_MERMAID_NONE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MERMAID_FLOWCHART
+ */
+const R_MERMAID_FLOWCHART = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MERMAID_SEQUENCE
+ */
+const R_MERMAID_SEQUENCE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MERMAID_STATE
+ */
+const R_MERMAID_STATE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MERMAID_PIE
+ */
+const R_MERMAID_PIE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MERMAID_FIT_WIDTH
+ */
+const R_MERMAID_FIT_WIDTH = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MERMAID_FIT_NONE
+ */
+const R_MERMAID_FIT_NONE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MERMAID_FIT_CONTAIN
+ */
+const R_MERMAID_FIT_CONTAIN = UNKNOWN;
+
 function Rcolor_picker_create(): int {}
 
 /**
@@ -1150,3 +1198,103 @@ function Rdiff_view_get_selected_text(int $diff_view): ?string {}
  * Called when a line or its number is clicked (the action of the widget is fired too).
  */
 function Rdiff_view_set_line_clicked_callback(int $diff_view, ?callable $callback, mixed $user_data): void {}
+
+function Rmermaid_view_create(?string $source): int {}
+
+/**
+ * The text of the diagram (NULL: none). It is read and laid out again.
+ */
+function Rmermaid_view_set_source(int $view, ?string $source): void {}
+
+function Rmermaid_view_get_source(int $view): ?string {}
+
+/**
+ * Reads the text of a file (a .mmd) as the diagram. return R_FALSE when it cannot be read.
+ */
+function Rmermaid_view_load_file(int $view, ?string $path): int {}
+
+/**
+ * The kind of diagram read; R_MERMAID_NONE for an empty text or an error.
+ */
+function Rmermaid_view_get_kind(int $view): int {}
+
+/**
+ * The line (from 1) of the first error of the text; 0 when it was read.
+ */
+function Rmermaid_view_get_error_line(int $view): int {}
+
+/**
+ * What the error is ("unknown statement \"foo\""); "" when none.
+ */
+function Rmermaid_view_get_error(int $view): ?string {}
+
+/**
+ * "flowchart with 12 nodes and 11 links": the accessible name of the view.
+ */
+function Rmermaid_view_get_summary(int $view): ?string {}
+
+/**
+ * The nodes of a flowchart or a state diagram (states, the start
+ * and end points), the participants of a sequence diagram, the slices of
+ * a pie.
+ */
+function Rmermaid_view_get_node_count(int $view): int {}
+
+/**
+ * A node: its name in the text, its label, and its rectangle in the
+ * units of the diagram (Rmermaid_view_get_scale gives the size on screen).
+ * Any pointer may be NULL. The texts are valid until the source changes.
+ * Returns R_FALSE when `index` is out of range.
+ */
+function Rmermaid_view_get_node(int $view, int $index, ?string &$id, ?string &$label, ?float &$x, ?float &$y, ?float &$width, ?float &$height): int {}
+
+/**
+ * Links of a graph, transitions of a state diagram, messages of a sequence diagram.
+ */
+function Rmermaid_view_get_edge_count(int $view): int {}
+
+/**
+ * The nodes a link goes from and to (indices of Rmermaid_view_get_node), and its label.
+ */
+function Rmermaid_view_get_edge(int $view, int $index, ?int &$from, ?int &$to, ?string &$label): int {}
+
+/**
+ * The size of the diagram in its own units (at the font size of the widget).
+ */
+function Rmermaid_view_get_diagram_size(int $view, ?float &$width, ?float &$height): void {}
+
+function Rmermaid_view_set_fit(int $view, int $fit): void {}
+
+function Rmermaid_view_get_fit(int $view): int {}
+
+/**
+ * A factor applied to the size of the diagram (1 by default; 0.25 to 8).
+ */
+function Rmermaid_view_set_zoom(int $view, float $zoom): void {}
+
+function Rmermaid_view_get_zoom(int $view): float {}
+
+/**
+ * The scale the diagram is drawn at: the zoom, and what the fit made of it.
+ */
+function Rmermaid_view_get_scale(int $view): float {}
+
+/**
+ * Writes the view as shown as a PNG file (the window is captured,
+ * Rwindow_capture). return R_FALSE when the view is not in a shown
+ * window, the backend cannot capture, or the file cannot be written.
+ */
+function Rmermaid_view_save_png(int $view, ?string $path): int {}
+
+/**
+ * Writes the diagram as an SVG file, in the colors of the theme.
+ */
+function Rmermaid_view_save_svg(int $view, ?string $path): int {}
+
+/**
+ * Reads a text without drawing it: what an editor checks as the
+ * user types. Callable from any thread.
+ * Receives the line of the first error (from 1), 0 when none; may be NULL.
+ * Returns The kind of diagram; R_MERMAID_NONE when the text is empty or has an error.
+ */
+function Rmermaid_check(?string $source, ?int &$error_line): int {}

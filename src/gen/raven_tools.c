@@ -6402,6 +6402,547 @@ ZEND_FUNCTION(Rdiff_view_set_line_clicked_callback)
 	raven_leave();
 }
 
+ZEND_FUNCTION(Rmermaid_view_create)
+{
+	zend_string *source = NULL;
+	Rid ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_STR_OR_NULL(source)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_view_create(source ? ZSTR_VAL(source) : NULL);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmermaid_view_set_source)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_string *source = NULL;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_STR_OR_NULL(source)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmermaid_view_set_source(c_view, source ? ZSTR_VAL(source) : NULL);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmermaid_view_get_source)
+{
+	zend_long view;
+	uint32_t c_view;
+	const char *ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_view_get_source(c_view);
+	raven_leave();
+	if (!ret) {
+		RETURN_NULL();
+	}
+	RETURN_STRING(ret);
+}
+
+ZEND_FUNCTION(Rmermaid_view_load_file)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_string *path = NULL;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_STR_OR_NULL(path)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_view_load_file(c_view, path ? ZSTR_VAL(path) : NULL);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmermaid_view_get_kind)
+{
+	zend_long view;
+	uint32_t c_view;
+	RMermaidKind ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_view_get_kind(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmermaid_view_get_error_line)
+{
+	zend_long view;
+	uint32_t c_view;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_view_get_error_line(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmermaid_view_get_error)
+{
+	zend_long view;
+	uint32_t c_view;
+	const char *ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_view_get_error(c_view);
+	raven_leave();
+	if (!ret) {
+		RETURN_NULL();
+	}
+	RETURN_STRING(ret);
+}
+
+ZEND_FUNCTION(Rmermaid_view_get_summary)
+{
+	zend_long view;
+	uint32_t c_view;
+	const char *ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_view_get_summary(c_view);
+	raven_leave();
+	if (!ret) {
+		RETURN_NULL();
+	}
+	RETURN_STRING(ret);
+}
+
+ZEND_FUNCTION(Rmermaid_view_get_node_count)
+{
+	zend_long view;
+	uint32_t c_view;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_view_get_node_count(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmermaid_view_get_node)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_long index;
+	int c_index;
+	zval *id;
+	const char *c_id = NULL;
+	zval *label;
+	const char *c_label = NULL;
+	zval *x;
+	float c_x = 0;
+	zval *y;
+	float c_y = 0;
+	zval *width;
+	float c_width = 0;
+	zval *height;
+	float c_height = 0;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(8, 8)
+		Z_PARAM_LONG(view)
+		Z_PARAM_LONG(index)
+		Z_PARAM_ZVAL(id)
+		Z_PARAM_ZVAL(label)
+		Z_PARAM_ZVAL(x)
+		Z_PARAM_ZVAL(y)
+		Z_PARAM_ZVAL(width)
+		Z_PARAM_ZVAL(height)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(index, 2, &c_index)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_view_get_node(c_view, c_index, &c_id, &c_label, &c_x, &c_y, &c_width, &c_height);
+	raven_leave();
+	if (c_id) {
+		ZEND_TRY_ASSIGN_REF_STRING(id, c_id);
+	} else {
+		ZEND_TRY_ASSIGN_REF_NULL(id);
+	}
+	if (c_label) {
+		ZEND_TRY_ASSIGN_REF_STRING(label, c_label);
+	} else {
+		ZEND_TRY_ASSIGN_REF_NULL(label);
+	}
+	ZEND_TRY_ASSIGN_REF_DOUBLE(x, (double)c_x);
+	ZEND_TRY_ASSIGN_REF_DOUBLE(y, (double)c_y);
+	ZEND_TRY_ASSIGN_REF_DOUBLE(width, (double)c_width);
+	ZEND_TRY_ASSIGN_REF_DOUBLE(height, (double)c_height);
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmermaid_view_get_edge_count)
+{
+	zend_long view;
+	uint32_t c_view;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_view_get_edge_count(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmermaid_view_get_edge)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_long index;
+	int c_index;
+	zval *from;
+	int c_from = 0;
+	zval *to;
+	int c_to = 0;
+	zval *label;
+	const char *c_label = NULL;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(5, 5)
+		Z_PARAM_LONG(view)
+		Z_PARAM_LONG(index)
+		Z_PARAM_ZVAL(from)
+		Z_PARAM_ZVAL(to)
+		Z_PARAM_ZVAL(label)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(index, 2, &c_index)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_view_get_edge(c_view, c_index, &c_from, &c_to, &c_label);
+	raven_leave();
+	ZEND_TRY_ASSIGN_REF_LONG(from, (zend_long)c_from);
+	ZEND_TRY_ASSIGN_REF_LONG(to, (zend_long)c_to);
+	if (c_label) {
+		ZEND_TRY_ASSIGN_REF_STRING(label, c_label);
+	} else {
+		ZEND_TRY_ASSIGN_REF_NULL(label);
+	}
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmermaid_view_get_diagram_size)
+{
+	zend_long view;
+	uint32_t c_view;
+	zval *width;
+	float c_width = 0;
+	zval *height;
+	float c_height = 0;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(view)
+		Z_PARAM_ZVAL(width)
+		Z_PARAM_ZVAL(height)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmermaid_view_get_diagram_size(c_view, &c_width, &c_height);
+	raven_leave();
+	ZEND_TRY_ASSIGN_REF_DOUBLE(width, (double)c_width);
+	ZEND_TRY_ASSIGN_REF_DOUBLE(height, (double)c_height);
+}
+
+ZEND_FUNCTION(Rmermaid_view_set_fit)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_long fit;
+	int c_fit;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_LONG(fit)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(fit, 2, &c_fit)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmermaid_view_set_fit(c_view, (RMermaidFit)c_fit);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmermaid_view_get_fit)
+{
+	zend_long view;
+	uint32_t c_view;
+	RMermaidFit ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_view_get_fit(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmermaid_view_set_zoom)
+{
+	zend_long view;
+	uint32_t c_view;
+	double zoom;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_DOUBLE(zoom)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmermaid_view_set_zoom(c_view, (float)zoom);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmermaid_view_get_zoom)
+{
+	zend_long view;
+	uint32_t c_view;
+	float ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_view_get_zoom(c_view);
+	raven_leave();
+	RETURN_DOUBLE((double)ret);
+}
+
+ZEND_FUNCTION(Rmermaid_view_get_scale)
+{
+	zend_long view;
+	uint32_t c_view;
+	float ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_view_get_scale(c_view);
+	raven_leave();
+	RETURN_DOUBLE((double)ret);
+}
+
+ZEND_FUNCTION(Rmermaid_view_save_png)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_string *path = NULL;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_STR_OR_NULL(path)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_view_save_png(c_view, path ? ZSTR_VAL(path) : NULL);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmermaid_view_save_svg)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_string *path = NULL;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_STR_OR_NULL(path)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_view_save_svg(c_view, path ? ZSTR_VAL(path) : NULL);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmermaid_check)
+{
+	zend_string *source = NULL;
+	zval *error_line;
+	int c_error_line = 0;
+	RMermaidKind ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_STR_OR_NULL(source)
+		Z_PARAM_ZVAL(error_line)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmermaid_check(source ? ZSTR_VAL(source) : NULL, &c_error_line);
+	raven_leave();
+	ZEND_TRY_ASSIGN_REF_LONG(error_line, (zend_long)c_error_line);
+	RETURN_LONG((zend_long)ret);
+}
+
 void raven_gen_raven_tools_minit(int module_number)
 {
 	register_raven_tools_symbols(module_number);

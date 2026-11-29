@@ -31,6 +31,10 @@ function Rclipboard_get_data(?string $mime, ?int &$size): ?string {}
 
 function Rdiff_unified(?string $left, ?string $right, ?string $left_name, ?string $right_name, int $context, int $flags, ?int &$size): ?string {}
 
+function Rmermaid_view_to_svg(int $view, ?int &$size): ?string {}
+
+function Rmermaid_check_message(?string $source, ?int &$size): ?string {}
+
 function Rwindow_capture(int $window, ?int &$width, ?int &$height): ?string {}
 
 function Rimage_decode(string $data, int $data_size, ?int &$width, ?int &$height): ?string {}

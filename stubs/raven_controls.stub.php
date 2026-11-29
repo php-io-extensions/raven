@@ -619,6 +619,15 @@ function Rlabel_set_markdown(int $label, int $enabled): void {}
 
 function Rlabel_get_markdown(int $label): int {}
 
+/**
+ * Markdown: draws the blocks of code whose language is "mermaid"
+ * as diagrams (on by default; see MERMAID VIEW in raven_tools.h). Off,
+ * they are shown as code. A diagram wider than the label is scaled down.
+ */
+function Rlabel_set_mermaid(int $label, int $enabled): void {}
+
+function Rlabel_get_mermaid(int $label): int {}
+
 function Rlabel_set_link_callback(int $label, ?callable $callback, mixed $user_data): void {}
 
 /**
