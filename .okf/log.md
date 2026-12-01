@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-01
+
+* **Synced**: Raven main `f79f60ea1cf40e4442a2108b57370b79a642cd2e` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,663 `RAVEN_API` functions, 1,658 bound (1,635 generated, 23 manual). PR #311 (vanedaltro/feat/window-state, closes #310): remembered windows and layout (`Rapp_set_id`, `Rwindow_set_remember`, `Rstate_*`, `RRemember`), plus platform monitors/normal bounds/frames (`488e9aa`). `config.m4` compiles `src/widget/window_state.c`. All 15 new functions generated; no new manuals. Suite 81 passed (823 assertions).
+
 ## 2026-11-29
 
 * **Synced**: Raven 0.3.1, main `d9090971176214cc7b2dd43fbc825a6be2de5b7a` vendored unchanged (tag v0.3.1). Public API: 1,648 `RAVEN_API` functions, 1,643 bound (1,620 generated, 23 manual). PRs #291/#302/#306 and the 0.3.1 bump: MermaidView + Markdown `mermaid` blocks (`Rmermaid_view_*`, `Rmermaid_check`, `Rlabel_set_mermaid`), mobile text selection (`text_touch.c`), macOS wake-up autorelease. `config.m4` compiles `mermaid.c`, `mermaid_layout.c`, `mermaid_view.c`, `text_touch.c` and sets `RVN_VERSION_STRING` to 0.3.1. Manual: `Rmermaid_view_to_svg`, `Rmermaid_check_message` (Raven-owned bytes, `Rmemory_free`). Suite 76 passed (776 assertions).

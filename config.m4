@@ -53,7 +53,7 @@ if test "$PHP_RAVEN" != "no"; then
     src/resources/default_font.c src/resources/mono_font.c src/resources/icons.c \
     src/widget/actions.c src/widget/anim.c src/widget/events.c src/widget/touch.c src/widget/text_touch.c src/widget/layout.c \
     src/widget/direction.c src/widget/paint.c src/widget/registry.c src/widget/style.c src/widget/theme.c \
-    src/widget/look.c src/widgets/platform_looks.c src/widget/widget.c src/widget/window.c \
+    src/widget/look.c src/widgets/platform_looks.c src/widget/widget.c src/widget/window.c src/widget/window_state.c \
     src/widget/inspector.c src/widget/testing.c src/widget/headless.c \
     src/widgets/common.c src/widgets/textedit.c src/widgets/background_blur.c src/widgets/border.c \
     src/widgets/box_panel.c src/widgets/canvas.c src/widgets/expander.c src/widgets/grid.c \

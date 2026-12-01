@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 754b5b109422b693d5025804c29c36a3d1915d95 */
+ * Stub hash: ea39c53fbd86876c5b79af2dedeeac16d43fd4bd */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rwindow_create, 0, 4, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, title, IS_STRING, 1)
@@ -419,6 +419,58 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rwindow_unregister_shortcut, 0, 
 	ZEND_ARG_TYPE_INFO(0, modifiers, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rapp_set_id, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, id, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rapp_get_id, 0, 0, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rwindow_set_remember, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, window, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, key, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rwindow_get_remember arginfo_Rwindow_get_title
+
+#define arginfo_Rwindow_save_state arginfo_Rwindow_is_valid
+
+#define arginfo_Rwindow_restore_state arginfo_Rwindow_is_valid
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rwidget_set_remember, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, widget, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, mode, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rwidget_get_remember, 0, 1, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, widget, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rstate_set_string, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, key, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(0, value, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rstate_get_string, 0, 2, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(0, key, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(0, fallback, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rstate_clear, 0, 0, IS_VOID, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rstate_save arginfo_Rdrag_external_supported
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rstate_set_path, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, path, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rstate_get_path arginfo_Rapp_get_id
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rstate_set_save_delay, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, seconds, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_RInsets___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, top, IS_DOUBLE, 0, "0.0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, right, IS_DOUBLE, 0, "0.0")
@@ -581,6 +633,21 @@ ZEND_FUNCTION(Rdrag_external_supported);
 ZEND_FUNCTION(Rdrag_external_is_active);
 ZEND_FUNCTION(Rwindow_register_shortcut);
 ZEND_FUNCTION(Rwindow_unregister_shortcut);
+ZEND_FUNCTION(Rapp_set_id);
+ZEND_FUNCTION(Rapp_get_id);
+ZEND_FUNCTION(Rwindow_set_remember);
+ZEND_FUNCTION(Rwindow_get_remember);
+ZEND_FUNCTION(Rwindow_save_state);
+ZEND_FUNCTION(Rwindow_restore_state);
+ZEND_FUNCTION(Rwidget_set_remember);
+ZEND_FUNCTION(Rwidget_get_remember);
+ZEND_FUNCTION(Rstate_set_string);
+ZEND_FUNCTION(Rstate_get_string);
+ZEND_FUNCTION(Rstate_clear);
+ZEND_FUNCTION(Rstate_save);
+ZEND_FUNCTION(Rstate_set_path);
+ZEND_FUNCTION(Rstate_get_path);
+ZEND_FUNCTION(Rstate_set_save_delay);
 ZEND_METHOD(RInsets, __construct);
 ZEND_METHOD(RTextInputInfo, __construct);
 ZEND_METHOD(RNativeWindow, __construct);
@@ -692,6 +759,21 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(Rdrag_external_is_active, arginfo_Rdrag_external_is_active)
 	ZEND_FE(Rwindow_register_shortcut, arginfo_Rwindow_register_shortcut)
 	ZEND_FE(Rwindow_unregister_shortcut, arginfo_Rwindow_unregister_shortcut)
+	ZEND_FE(Rapp_set_id, arginfo_Rapp_set_id)
+	ZEND_FE(Rapp_get_id, arginfo_Rapp_get_id)
+	ZEND_FE(Rwindow_set_remember, arginfo_Rwindow_set_remember)
+	ZEND_FE(Rwindow_get_remember, arginfo_Rwindow_get_remember)
+	ZEND_FE(Rwindow_save_state, arginfo_Rwindow_save_state)
+	ZEND_FE(Rwindow_restore_state, arginfo_Rwindow_restore_state)
+	ZEND_FE(Rwidget_set_remember, arginfo_Rwidget_set_remember)
+	ZEND_FE(Rwidget_get_remember, arginfo_Rwidget_get_remember)
+	ZEND_FE(Rstate_set_string, arginfo_Rstate_set_string)
+	ZEND_FE(Rstate_get_string, arginfo_Rstate_get_string)
+	ZEND_FE(Rstate_clear, arginfo_Rstate_clear)
+	ZEND_FE(Rstate_save, arginfo_Rstate_save)
+	ZEND_FE(Rstate_set_path, arginfo_Rstate_set_path)
+	ZEND_FE(Rstate_get_path, arginfo_Rstate_get_path)
+	ZEND_FE(Rstate_set_save_delay, arginfo_Rstate_set_save_delay)
 	ZEND_FE_END
 };
 
@@ -747,6 +829,9 @@ static void register_raven_window_symbols(int module_number)
 	REGISTER_LONG_CONSTANT("R_WINDOW_SYSTEM_EMSCRIPTEN", R_WINDOW_SYSTEM_EMSCRIPTEN, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_WINDOW_SYSTEM_ANDROID", R_WINDOW_SYSTEM_ANDROID, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_WINDOW_SYSTEM_UIKIT", R_WINDOW_SYSTEM_UIKIT, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_REMEMBER_DEFAULT", R_REMEMBER_DEFAULT, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_REMEMBER_ALWAYS", R_REMEMBER_ALWAYS, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_REMEMBER_NEVER", R_REMEMBER_NEVER, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_TEXT_INPUT_TYPE_TEXT", R_TEXT_INPUT_TYPE_TEXT, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_TEXT_INPUT_TYPE_EMAIL", R_TEXT_INPUT_TYPE_EMAIL, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_TEXT_INPUT_TYPE_NUMBER", R_TEXT_INPUT_TYPE_NUMBER, CONST_PERSISTENT);

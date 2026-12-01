@@ -2830,6 +2830,289 @@ ZEND_FUNCTION(Rwindow_unregister_shortcut)
 	raven_leave();
 }
 
+ZEND_FUNCTION(Rapp_set_id)
+{
+	zend_string *id = NULL;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_STR_OR_NULL(id)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rapp_set_id(id ? ZSTR_VAL(id) : NULL);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rapp_get_id)
+{
+	const char *ret;
+
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rapp_get_id();
+	raven_leave();
+	if (!ret) {
+		RETURN_NULL();
+	}
+	RETURN_STRING(ret);
+}
+
+ZEND_FUNCTION(Rwindow_set_remember)
+{
+	zend_long window;
+	uint32_t c_window;
+	zend_string *key = NULL;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(window)
+		Z_PARAM_STR_OR_NULL(key)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(window, 1, &c_window)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rwindow_set_remember(c_window, key ? ZSTR_VAL(key) : NULL);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rwindow_get_remember)
+{
+	zend_long window;
+	uint32_t c_window;
+	const char *ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(window)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(window, 1, &c_window)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rwindow_get_remember(c_window);
+	raven_leave();
+	if (!ret) {
+		RETURN_NULL();
+	}
+	RETURN_STRING(ret);
+}
+
+ZEND_FUNCTION(Rwindow_save_state)
+{
+	zend_long window;
+	uint32_t c_window;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(window)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(window, 1, &c_window)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rwindow_save_state(c_window);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rwindow_restore_state)
+{
+	zend_long window;
+	uint32_t c_window;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(window)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(window, 1, &c_window)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rwindow_restore_state(c_window);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rwidget_set_remember)
+{
+	zend_long widget;
+	uint32_t c_widget;
+	zend_long mode;
+	int c_mode;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(widget)
+		Z_PARAM_LONG(mode)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(widget, 1, &c_widget)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(mode, 2, &c_mode)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rwidget_set_remember(c_widget, (RRemember)c_mode);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rwidget_get_remember)
+{
+	zend_long widget;
+	uint32_t c_widget;
+	RRemember ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(widget)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(widget, 1, &c_widget)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rwidget_get_remember(c_widget);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rstate_set_string)
+{
+	zend_string *key = NULL;
+	zend_string *value = NULL;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_STR_OR_NULL(key)
+		Z_PARAM_STR_OR_NULL(value)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rstate_set_string(key ? ZSTR_VAL(key) : NULL, value ? ZSTR_VAL(value) : NULL);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rstate_get_string)
+{
+	zend_string *key = NULL;
+	zend_string *fallback = NULL;
+	const char *ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_STR_OR_NULL(key)
+		Z_PARAM_STR_OR_NULL(fallback)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rstate_get_string(key ? ZSTR_VAL(key) : NULL, fallback ? ZSTR_VAL(fallback) : NULL);
+	raven_leave();
+	if (!ret) {
+		RETURN_NULL();
+	}
+	RETURN_STRING(ret);
+}
+
+ZEND_FUNCTION(Rstate_clear)
+{
+
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rstate_clear();
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rstate_save)
+{
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rstate_save();
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rstate_set_path)
+{
+	zend_string *path = NULL;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_STR_OR_NULL(path)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rstate_set_path(path ? ZSTR_VAL(path) : NULL);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rstate_get_path)
+{
+	const char *ret;
+
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rstate_get_path();
+	raven_leave();
+	if (!ret) {
+		RETURN_NULL();
+	}
+	RETURN_STRING(ret);
+}
+
+ZEND_FUNCTION(Rstate_set_save_delay)
+{
+	double seconds;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_DOUBLE(seconds)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rstate_set_save_delay(seconds);
+	raven_leave();
+}
+
 void raven_gen_raven_window_minit(int module_number)
 {
 	register_raven_window_symbols(module_number);

@@ -2459,6 +2459,166 @@
                 }
             ]
         },
+        "Rapp_set_id": {
+            "header": "raven_window.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "id",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "The name of the application, as a reverse domain name\n(\"com.example.notes\"): the folder of its remembered state. May be\ncalled before Rinit. Without it, RInitDesc::app_name is used, else\n\"raven\". Characters other than letters, digits, '.', '-' and '_'\nbecome '_'."
+        },
+        "Rapp_get_id": {
+            "header": "raven_window.h",
+            "ret": "const char *",
+            "params": [],
+            "doc": "Returns The id given to Rapp_set_id, else RInitDesc::app_name, else \"raven\"."
+        },
+        "Rwindow_set_remember": {
+            "header": "raven_window.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "window",
+                    "type": "Rid"
+                },
+                {
+                    "name": "key",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Remembers the window under `key` (several windows take\ndifferent keys): what was saved under that key is put back now, the\nsize and place at once and the state of the widgets at the next\nlayout, then the window is saved as it changes. NULL stops remembering\nit (what was saved stays). To see no jump from the default size,\ncreate the window with R_WINDOW_HIDDEN, call this, then Rwindow_show\n(XML does that for Remember=\"key\")."
+        },
+        "Rwindow_get_remember": {
+            "header": "raven_window.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "window",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Returns The key given to Rwindow_set_remember, or NULL."
+        },
+        "Rwindow_save_state": {
+            "header": "raven_window.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "window",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Saves the window and its widgets now and writes the file.\nReturns R_FALSE when the window is not remembered or the file cannot be written."
+        },
+        "Rwindow_restore_state": {
+            "header": "raven_window.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "window",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Puts back what was saved for the window now (its widgets\nincluded): after the application has built content that was not there\nat Rwindow_set_remember. return R_FALSE when nothing was saved for it."
+        },
+        "Rwidget_set_remember": {
+            "header": "raven_window.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "widget",
+                    "type": "Rid"
+                },
+                {
+                    "name": "mode",
+                    "type": "RRemember"
+                }
+            ],
+            "doc": "Whether a widget, and what it contains, is remembered with its window. Default: R_REMEMBER_DEFAULT."
+        },
+        "Rwidget_get_remember": {
+            "header": "raven_window.h",
+            "ret": "RRemember",
+            "params": [
+                {
+                    "name": "widget",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rstate_set_string": {
+            "header": "raven_window.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "key",
+                    "type": "const char *"
+                },
+                {
+                    "name": "value",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Keeps a value of the application in the same file (the last\nfile opened, a choice of the user): it is there at the next launch.\nNULL removes it. Written with the rest (Rstate_save to write now)."
+        },
+        "Rstate_get_string": {
+            "header": "raven_window.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "key",
+                    "type": "const char *"
+                },
+                {
+                    "name": "fallback",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Returns The value kept under `key`, or `fallback`. Valid until that value changes."
+        },
+        "Rstate_clear": {
+            "header": "raven_window.h",
+            "ret": "void",
+            "params": [],
+            "doc": "Forgets everything remembered (windows, widgets and values); the\nfile is emptied at the next save. A window still remembered is saved\nagain when it changes or closes: Rwindow_set_remember(window, NULL)\nfirst for a next launch that starts from the defaults."
+        },
+        "Rstate_save": {
+            "header": "raven_window.h",
+            "ret": "int",
+            "params": [],
+            "doc": "Writes what changed now. return R_FALSE when the file cannot be written."
+        },
+        "Rstate_set_path": {
+            "header": "raven_window.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "path",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "The file of the remembered state. NULL (the default): state.ini\nin a folder named after Rapp_get_id in RAVEN_STATE_DIR when that\nvariable is set, else in\nWindows   %APPDATA%\nmacOS     ~/Library/Application Support (iOS: in the sandbox of the application)\nLinux     $XDG_STATE_HOME, else ~/.local/state\nAndroid   the internal storage of the application\nbrowsers  /persistent when the application mounted it (Rweb_mount_persistent): kept in IndexedDB\nA run driven by the environment (RAVEN_HEADLESS, RAVEN_SCRIPT...) has no\nfile unless RAVEN_STATE_DIR is set or a path given here: it remembers in\nmemory only, and Rstate_get_path gives \"\"."
+        },
+        "Rstate_get_path": {
+            "header": "raven_window.h",
+            "ret": "const char *",
+            "params": [],
+            "doc": "Returns The file of the remembered state (it may not exist yet)."
+        },
+        "Rstate_set_save_delay": {
+            "header": "raven_window.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "seconds",
+                    "type": "double"
+                }
+            ],
+            "doc": "Seconds a change has to settle before it is written. Default: 1."
+        },
         "Rtouch_get_settings": {
             "header": "raven_touch.h",
             "ret": "void",
@@ -26867,6 +27027,14 @@
                 "R_WINDOW_SYSTEM_EMSCRIPTEN",
                 "R_WINDOW_SYSTEM_ANDROID",
                 "R_WINDOW_SYSTEM_UIKIT"
+            ]
+        },
+        "RRemember": {
+            "header": "raven_window.h",
+            "constants": [
+                "R_REMEMBER_DEFAULT",
+                "R_REMEMBER_ALWAYS",
+                "R_REMEMBER_NEVER"
             ]
         },
         "RTextInputType": {

@@ -13,6 +13,6 @@ it('prints the extension version, the Raven version, and the upstream commits', 
 
     expect($info)->toContain('0.11.0')
         ->and($info)->toContain('0.3.1')
-        ->and($info)->toContain('d9090971176214cc7b2dd43fbc825a6be2de5b7a')
+        ->and($info)->toContain('f79f60ea1cf40e4442a2108b57370b79a642cd2e')
         ->and($info)->toContain('b379292b2ab6df5771ba9870d53cf8b2c9295daf');
 });
