@@ -510,3 +510,128 @@ it('decodes the first frame of a still PNG and copies RGBA onto the clipboard', 
     $item = new RDataItem(mime: 'text/plain', data: 'hi', size: 2);
     expect(Rclipboard_set_data([$item], 1))->toBeInt();
 });
+
+it('reads a MermaidView flowchart, its nodes and edges, and the label mermaid toggle', function (): void {
+    $window = raven_window(480, 360);
+    $source = "flowchart LR\nA[Start] --> B{Ready?}\nB -->|yes| C([Go])\nB -->|no| A\n";
+    $view = Rmermaid_view_create($source);
+    Rwindow_set_content($window, $view);
+    raven_frames();
+    expect(Rwidget_get_type($view))->toBe(R_WIDGET_MERMAID_VIEW)
+        ->and(Rmermaid_view_get_kind($view))->toBe(R_MERMAID_FLOWCHART)
+        ->and(Rmermaid_view_get_error_line($view))->toBe(0)
+        ->and(Rmermaid_view_get_error($view))->toBe('')
+        ->and(Rmermaid_view_get_source($view))->toBe($source)
+        ->and(Rmermaid_view_get_node_count($view))->toBe(3)
+        ->and(Rmermaid_view_get_edge_count($view))->toBe(3)
+        ->and(Rmermaid_view_get_summary($view))->toBe('flowchart with 3 nodes and 3 links')
+        ->and(Rmermaid_view_get_fit($view))->toBe(R_MERMAID_FIT_WIDTH)
+        ->and(Rmermaid_view_get_zoom($view))->toBe(1.0);
+
+    $id = $label = $x = $y = $w = $h = null;
+    expect(Rmermaid_view_get_node($view, 1, $id, $label, $x, $y, $w, $h))->toBe(R_TRUE)
+        ->and($id)->toBe('B')
+        ->and($label)->toBe('Ready?')
+        ->and($w)->toBeGreaterThan(0.0)
+        ->and($h)->toBeGreaterThan(0.0);
+    expect(Rmermaid_view_get_node($view, 3, $id, $label, $x, $y, $w, $h))->toBe(R_FALSE);
+
+    $from = $to = $edgeLabel = null;
+    expect(Rmermaid_view_get_edge($view, 1, $from, $to, $edgeLabel))->toBe(R_TRUE)
+        ->and($from)->toBe(1)
+        ->and($to)->toBe(2)
+        ->and($edgeLabel)->toBe('yes');
+
+    Rmermaid_view_get_diagram_size($view, $dw, $dh);
+    expect($dw)->toBeGreaterThan(0.0)->and($dh)->toBeGreaterThan(0.0);
+
+    Rmermaid_view_set_fit($view, R_MERMAID_FIT_NONE);
+    Rmermaid_view_set_zoom($view, 2.0);
+    raven_frames();
+    expect(Rmermaid_view_get_fit($view))->toBe(R_MERMAID_FIT_NONE)
+        ->and(Rmermaid_view_get_zoom($view))->toBe(2.0)
+        ->and(Rmermaid_view_get_scale($view))->toBe(2.0);
+    Rmermaid_view_set_zoom($view, 100.0);
+    expect(Rmermaid_view_get_zoom($view))->toBe(8.0);
+
+    Rmermaid_view_set_source($view, "sequenceDiagram\nA->>B: hi\nelse what\n");
+    raven_frames();
+    expect(Rmermaid_view_get_kind($view))->toBe(R_MERMAID_NONE)
+        ->and(Rmermaid_view_get_error_line($view))->toBe(3)
+        ->and(Rmermaid_view_get_error($view))->toContain('else');
+
+    Rmermaid_view_set_source($view, "sequenceDiagram\nA->>B: hi\nB-->>A: hello\n");
+    expect(Rmermaid_view_get_kind($view))->toBe(R_MERMAID_SEQUENCE)
+        ->and(Rmermaid_view_get_node_count($view))->toBe(2)
+        ->and(Rmermaid_view_get_edge_count($view))->toBe(2)
+        ->and(Rmermaid_view_get_summary($view))->toBe('sequence diagram with 2 participants and 2 messages');
+    $from = $to = $edgeLabel = null;
+    expect(Rmermaid_view_get_edge($view, 1, $from, $to, $edgeLabel))->toBe(R_TRUE)
+        ->and([$from, $to])->toBe([1, 0])
+        ->and($edgeLabel)->toBe('hello');
+
+    Rmermaid_view_set_source($view, "pie title Pets\n\"Dogs\" : 3\n\"Cats\" : 1\n");
+    expect(Rmermaid_view_get_kind($view))->toBe(R_MERMAID_PIE)
+        ->and(Rmermaid_view_get_node_count($view))->toBe(2)
+        ->and(Rmermaid_view_get_summary($view))->toBe('Pets, pie chart with 2 slices: Dogs 75%, Cats 25%');
+
+    Rmermaid_view_set_source($view, "stateDiagram-v2\n[*] --> A\nA --> [*]\n");
+    expect(Rmermaid_view_get_kind($view))->toBe(R_MERMAID_STATE)
+        ->and(Rmermaid_view_get_summary($view))->toBe('state diagram with 1 state and 2 transitions');
+    raven_frames();
+
+    $svg = Rmermaid_view_to_svg($view, $svgSize);
+    expect($svg)->toBeString()
+        ->and(str_starts_with($svg, '<svg'))->toBeTrue()
+        ->and($svgSize)->toBe(strlen($svg));
+    $svgPath = sys_get_temp_dir().'/raven-mermaid-'.getmypid().'.svg';
+    expect(Rmermaid_view_save_svg($view, $svgPath))->toBe(R_TRUE)
+        ->and(is_file($svgPath))->toBeTrue()
+        ->and(str_starts_with((string) file_get_contents($svgPath), '<svg'))->toBeTrue();
+    unlink($svgPath);
+
+    $mmd = sys_get_temp_dir().'/raven-mermaid-'.getmypid().'.mmd';
+    file_put_contents($mmd, "flowchart TD\nA-->B\n");
+    expect(Rmermaid_view_load_file($view, $mmd))->toBe(R_TRUE)
+        ->and(Rmermaid_view_get_kind($view))->toBe(R_MERMAID_FLOWCHART);
+    unlink($mmd);
+
+    $line = -1;
+    expect(Rmermaid_check("flowchart TD\nA-->B\n", $line))->toBe(R_MERMAID_FLOWCHART)
+        ->and($line)->toBe(0);
+    expect(Rmermaid_check_message("flowchart TD\nA-->B\n", $msgSize))->toBeNull();
+    expect(Rmermaid_check("flowchart TD\nA-->B\nC -->\n", $line))->toBe(R_MERMAID_NONE)
+        ->and($line)->toBe(3);
+    $message = Rmermaid_check_message("flowchart TD\nA-->B\nC -->\n", $msgSize);
+    expect($message)->toBeString()
+        ->and($msgSize)->toBe(strlen($message))
+        ->and($msgSize)->toBeGreaterThan(0);
+    expect(Rmermaid_check(null, $line))->toBe(R_MERMAID_NONE);
+
+    $label = Rlabel_create("```mermaid\nflowchart TD\nA-->B\n```");
+    Rlabel_set_markdown($label, R_TRUE);
+    expect(Rlabel_get_markdown($label))->toBe(R_TRUE)
+        ->and(Rlabel_get_mermaid($label))->toBe(R_TRUE);
+    Rlabel_set_mermaid($label, R_FALSE);
+    expect(Rlabel_get_mermaid($label))->toBe(R_FALSE);
+    Rlabel_set_mermaid($label, R_TRUE);
+    expect(Rlabel_get_mermaid($label))->toBe(R_TRUE);
+
+    $xml = '<VBox>'
+        .'<MermaidView Name="a" Fit="None" Zoom="1.5"><![CDATA['."\n"
+        .'  flowchart TD'."\n"
+        .'    A & B --> C'."\n"
+        .']]></MermaidView>'
+        .'<Label Name="md" Markdown="true" Mermaid="false" Text="```mermaid&#10;graph TD&#10;A-->B&#10;```"/>'
+        .'</VBox>';
+    $root = Rwidget_create_from_xml($xml, strlen($xml));
+    Rwindow_set_content($window, $root);
+    raven_frames();
+    $a = Rwidget_find($root, 'a');
+    $md = Rwidget_find($root, 'md');
+    expect(Rmermaid_view_get_kind($a))->toBe(R_MERMAID_FLOWCHART)
+        ->and(Rmermaid_view_get_edge_count($a))->toBe(2)
+        ->and(Rmermaid_view_get_fit($a))->toBe(R_MERMAID_FIT_NONE)
+        ->and(Rmermaid_view_get_zoom($a))->toBe(1.5)
+        ->and(Rlabel_get_mermaid($md))->toBe(R_FALSE);
+});

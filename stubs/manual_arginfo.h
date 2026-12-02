@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 9c1c398b49c1ef6918b6c79f4a79751a49efc017 */
+ * Stub hash: a44d5256c54e828c256268a65484b277437ff6b8 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rinit, 0, 1, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, backend, IS_LONG, 0)
@@ -57,6 +57,16 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdiff_unified, 0, 7, IS_STRING, 
 	ZEND_ARG_TYPE_INFO(0, right_name, IS_STRING, 1)
 	ZEND_ARG_TYPE_INFO(0, context, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, flags, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(1, size, IS_LONG, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmermaid_view_to_svg, 0, 2, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(1, size, IS_LONG, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmermaid_check_message, 0, 2, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(0, source, IS_STRING, 1)
 	ZEND_ARG_TYPE_INFO(1, size, IS_LONG, 1)
 ZEND_END_ARG_INFO()
 
@@ -170,6 +180,8 @@ ZEND_FUNCTION(Rfile_read);
 ZEND_FUNCTION(Rpdf_document_save_memory);
 ZEND_FUNCTION(Rclipboard_get_data);
 ZEND_FUNCTION(Rdiff_unified);
+ZEND_FUNCTION(Rmermaid_view_to_svg);
+ZEND_FUNCTION(Rmermaid_check_message);
 ZEND_FUNCTION(Rwindow_capture);
 ZEND_FUNCTION(Rimage_decode);
 ZEND_FUNCTION(Rimage_decode_frame);
@@ -199,6 +211,8 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(Rpdf_document_save_memory, arginfo_Rpdf_document_save_memory)
 	ZEND_FE(Rclipboard_get_data, arginfo_Rclipboard_get_data)
 	ZEND_FE(Rdiff_unified, arginfo_Rdiff_unified)
+	ZEND_FE(Rmermaid_view_to_svg, arginfo_Rmermaid_view_to_svg)
+	ZEND_FE(Rmermaid_check_message, arginfo_Rmermaid_check_message)
 	ZEND_FE(Rwindow_capture, arginfo_Rwindow_capture)
 	ZEND_FE(Rimage_decode, arginfo_Rimage_decode)
 	ZEND_FE(Rimage_decode_frame, arginfo_Rimage_decode_frame)

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 04be66ef468f4b5b6837b197f96f33bde39cadbb */
+ * Stub hash: 053633fef68af913ac2044ae9b06d36dc912bcd4 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rlabel_create, 0, 1, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, text, IS_STRING, 1)
@@ -50,6 +50,10 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rlabel_get_markdown, 0, 1, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, label, IS_LONG, 0)
 ZEND_END_ARG_INFO()
+
+#define arginfo_Rlabel_set_mermaid arginfo_Rlabel_set_markdown
+
+#define arginfo_Rlabel_get_mermaid arginfo_Rlabel_get_markdown
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rlabel_set_link_callback, 0, 3, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, label, IS_LONG, 0)
@@ -1171,6 +1175,78 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdate_picker_get_instant, 0, 1, IS_DOUBLE, 0)
 	ZEND_ARG_TYPE_INFO(0, date_picker, IS_LONG, 0)
 ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdate_picker_set_selection_mode, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, date_picker, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, mode, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rdate_picker_get_selection_mode arginfo_Rdate_picker_is_open
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdate_picker_set_selection, 0, 7, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, date_picker, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, start_year, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, start_month, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, start_day, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, end_year, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, end_month, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, end_day, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdate_picker_get_selection, 0, 7, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, date_picker, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(1, start_year, IS_LONG, 1)
+	ZEND_ARG_TYPE_INFO(1, start_month, IS_LONG, 1)
+	ZEND_ARG_TYPE_INFO(1, start_day, IS_LONG, 1)
+	ZEND_ARG_TYPE_INFO(1, end_year, IS_LONG, 1)
+	ZEND_ARG_TYPE_INFO(1, end_month, IS_LONG, 1)
+	ZEND_ARG_TYPE_INFO(1, end_day, IS_LONG, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdate_picker_clear_selection, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, date_picker, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdate_picker_get_selection_instants, 0, 3, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, date_picker, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(1, start_utc, IS_DOUBLE, 1)
+	ZEND_ARG_TYPE_INFO(1, end_utc, IS_DOUBLE, 1)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rdate_picker_set_selection_callback arginfo_Rdate_picker_set_changed_callback
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdate_picker_set_month_count, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, date_picker, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, months, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rdate_picker_get_month_count arginfo_Rdate_picker_is_open
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdate_picker_set_selection_limits, 0, 3, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, date_picker, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, min_days, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, max_days, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdate_picker_set_placeholder, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, date_picker, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, text, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdate_picker_add_preset, 0, 8, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, date_picker, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, label, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(0, start_year, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, start_month, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, start_day, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, end_year, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, end_month, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, end_day, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rdate_picker_clear_presets arginfo_Rdate_picker_clear_selection
+
+#define arginfo_Rdate_picker_get_preset_count arginfo_Rdate_picker_is_open
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtime_picker_set_time, 0, 4, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, time_picker, IS_LONG, 0)
@@ -2484,6 +2560,8 @@ ZEND_FUNCTION(Rlabel_set_wrap);
 ZEND_FUNCTION(Rlabel_set_color);
 ZEND_FUNCTION(Rlabel_set_markdown);
 ZEND_FUNCTION(Rlabel_get_markdown);
+ZEND_FUNCTION(Rlabel_set_mermaid);
+ZEND_FUNCTION(Rlabel_get_mermaid);
 ZEND_FUNCTION(Rlabel_set_link_callback);
 ZEND_FUNCTION(Rlabel_get_plain_text);
 ZEND_FUNCTION(Rlabel_set_selectable);
@@ -2748,6 +2826,20 @@ ZEND_FUNCTION(Rdate_picker_set_time_zone);
 ZEND_FUNCTION(Rdate_picker_get_time_zone);
 ZEND_FUNCTION(Rdate_picker_set_instant);
 ZEND_FUNCTION(Rdate_picker_get_instant);
+ZEND_FUNCTION(Rdate_picker_set_selection_mode);
+ZEND_FUNCTION(Rdate_picker_get_selection_mode);
+ZEND_FUNCTION(Rdate_picker_set_selection);
+ZEND_FUNCTION(Rdate_picker_get_selection);
+ZEND_FUNCTION(Rdate_picker_clear_selection);
+ZEND_FUNCTION(Rdate_picker_get_selection_instants);
+ZEND_FUNCTION(Rdate_picker_set_selection_callback);
+ZEND_FUNCTION(Rdate_picker_set_month_count);
+ZEND_FUNCTION(Rdate_picker_get_month_count);
+ZEND_FUNCTION(Rdate_picker_set_selection_limits);
+ZEND_FUNCTION(Rdate_picker_set_placeholder);
+ZEND_FUNCTION(Rdate_picker_add_preset);
+ZEND_FUNCTION(Rdate_picker_clear_presets);
+ZEND_FUNCTION(Rdate_picker_get_preset_count);
 ZEND_FUNCTION(Rtime_picker_set_time);
 ZEND_FUNCTION(Rtime_picker_get_time);
 ZEND_FUNCTION(Rtime_picker_set_seconds_visible);
@@ -3027,6 +3119,8 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(Rlabel_set_color, arginfo_Rlabel_set_color)
 	ZEND_FE(Rlabel_set_markdown, arginfo_Rlabel_set_markdown)
 	ZEND_FE(Rlabel_get_markdown, arginfo_Rlabel_get_markdown)
+	ZEND_FE(Rlabel_set_mermaid, arginfo_Rlabel_set_mermaid)
+	ZEND_FE(Rlabel_get_mermaid, arginfo_Rlabel_get_mermaid)
 	ZEND_FE(Rlabel_set_link_callback, arginfo_Rlabel_set_link_callback)
 	ZEND_FE(Rlabel_get_plain_text, arginfo_Rlabel_get_plain_text)
 	ZEND_FE(Rlabel_set_selectable, arginfo_Rlabel_set_selectable)
@@ -3291,6 +3385,20 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(Rdate_picker_get_time_zone, arginfo_Rdate_picker_get_time_zone)
 	ZEND_FE(Rdate_picker_set_instant, arginfo_Rdate_picker_set_instant)
 	ZEND_FE(Rdate_picker_get_instant, arginfo_Rdate_picker_get_instant)
+	ZEND_FE(Rdate_picker_set_selection_mode, arginfo_Rdate_picker_set_selection_mode)
+	ZEND_FE(Rdate_picker_get_selection_mode, arginfo_Rdate_picker_get_selection_mode)
+	ZEND_FE(Rdate_picker_set_selection, arginfo_Rdate_picker_set_selection)
+	ZEND_FE(Rdate_picker_get_selection, arginfo_Rdate_picker_get_selection)
+	ZEND_FE(Rdate_picker_clear_selection, arginfo_Rdate_picker_clear_selection)
+	ZEND_FE(Rdate_picker_get_selection_instants, arginfo_Rdate_picker_get_selection_instants)
+	ZEND_FE(Rdate_picker_set_selection_callback, arginfo_Rdate_picker_set_selection_callback)
+	ZEND_FE(Rdate_picker_set_month_count, arginfo_Rdate_picker_set_month_count)
+	ZEND_FE(Rdate_picker_get_month_count, arginfo_Rdate_picker_get_month_count)
+	ZEND_FE(Rdate_picker_set_selection_limits, arginfo_Rdate_picker_set_selection_limits)
+	ZEND_FE(Rdate_picker_set_placeholder, arginfo_Rdate_picker_set_placeholder)
+	ZEND_FE(Rdate_picker_add_preset, arginfo_Rdate_picker_add_preset)
+	ZEND_FE(Rdate_picker_clear_presets, arginfo_Rdate_picker_clear_presets)
+	ZEND_FE(Rdate_picker_get_preset_count, arginfo_Rdate_picker_get_preset_count)
 	ZEND_FE(Rtime_picker_set_time, arginfo_Rtime_picker_set_time)
 	ZEND_FE(Rtime_picker_get_time, arginfo_Rtime_picker_get_time)
 	ZEND_FE(Rtime_picker_set_seconds_visible, arginfo_Rtime_picker_set_seconds_visible)
@@ -3662,6 +3770,8 @@ static void register_raven_controls_symbols(int module_number)
 	REGISTER_LONG_CONSTANT("R_TABLE_COLUMN_TEXT", R_TABLE_COLUMN_TEXT, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_TABLE_COLUMN_CHECK", R_TABLE_COLUMN_CHECK, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_TABLE_COLUMN_PROGRESS", R_TABLE_COLUMN_PROGRESS, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_DATE_SELECTION_SINGLE", R_DATE_SELECTION_SINGLE, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_DATE_SELECTION_RANGE", R_DATE_SELECTION_RANGE, CONST_PERSISTENT);
 }
 
 static zend_class_entry *register_class_RPdfPrintDesc(void)

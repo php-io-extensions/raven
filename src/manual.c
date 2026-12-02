@@ -473,6 +473,60 @@ ZEND_FUNCTION(Rpdf_document_save_memory)
 	Rmemory_free(r);
 }
 
+ZEND_FUNCTION(Rmermaid_view_to_svg)
+{
+	zend_long view;
+	uint32_t c_view;
+	zval *size;
+	size_t c_size = 0;
+	char *r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_ZVAL(size)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	r = Rmermaid_view_to_svg(c_view, &c_size);
+	raven_leave();
+	ZEND_TRY_ASSIGN_REF_LONG(size, (zend_long)c_size);
+	if (!r) {
+		RETURN_NULL();
+	}
+	RETVAL_STRINGL(r, c_size);
+	Rmemory_free(r);
+}
+
+ZEND_FUNCTION(Rmermaid_check_message)
+{
+	zend_string *source = NULL;
+	zval *size;
+	size_t c_size = 0;
+	char *r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_STR_OR_NULL(source)
+		Z_PARAM_ZVAL(size)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	r = Rmermaid_check_message(source ? ZSTR_VAL(source) : NULL, &c_size);
+	raven_leave();
+	ZEND_TRY_ASSIGN_REF_LONG(size, (zend_long)c_size);
+	if (!r) {
+		RETURN_NULL();
+	}
+	RETVAL_STRINGL(r, c_size);
+	Rmemory_free(r);
+}
+
 /* Pixels Raven allocated: width × height × 4 bytes, released with Rpixels_free. */
 static void raven_return_pixels(uint8_t *r, int width, int height, zval *return_value)
 {

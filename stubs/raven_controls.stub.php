@@ -526,6 +526,18 @@ const R_TABLE_COLUMN_CHECK = UNKNOWN;
  */
 const R_TABLE_COLUMN_PROGRESS = UNKNOWN;
 
+/**
+ * @var int
+ * @cvalue R_DATE_SELECTION_SINGLE
+ */
+const R_DATE_SELECTION_SINGLE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_DATE_SELECTION_RANGE
+ */
+const R_DATE_SELECTION_RANGE = UNKNOWN;
+
 final class RPdfPrintDesc
 {
     public int $window = 0;
@@ -618,6 +630,15 @@ function Rlabel_set_color(int $label, float $r, float $g, float $b, float $a): v
 function Rlabel_set_markdown(int $label, int $enabled): void {}
 
 function Rlabel_get_markdown(int $label): int {}
+
+/**
+ * Markdown: draws the blocks of code whose language is "mermaid"
+ * as diagrams (on by default; see MERMAID VIEW in raven_tools.h). Off,
+ * they are shown as code. A diagram wider than the label is scaled down.
+ */
+function Rlabel_set_mermaid(int $label, int $enabled): void {}
+
+function Rlabel_get_mermaid(int $label): int {}
 
 function Rlabel_set_link_callback(int $label, ?callable $callback, mixed $user_data): void {}
 
@@ -1623,6 +1644,76 @@ function Rdate_picker_set_instant(int $date_picker, float $utc): void {}
  * The first instant of the date in the zone: its midnight (or, where the clocks skip midnight, the time they go to).
  */
 function Rdate_picker_get_instant(int $date_picker): float {}
+
+/**
+ * One date (default) or a range of two. In the range mode the field
+ * shows "first – last" in the Format of the picker (the placeholder while
+ * there is no range) and the calendar shows two months unless
+ * Rdate_picker_set_month_count says another number.
+ */
+function Rdate_picker_set_selection_mode(int $date_picker, int $mode): void {}
+
+function Rdate_picker_get_selection_mode(int $date_picker): int {}
+
+/**
+ * Sets the range (no callback is called): the ends are swapped if the
+ * first is the later, and kept inside the bounds of Rdate_picker_set_range.
+ * The date (Rdate_picker_get_date) becomes the first day. Selection="YYYY-MM-DD/YYYY-MM-DD" in XML.
+ */
+function Rdate_picker_set_selection(int $date_picker, int $start_year, int $start_month, int $start_day, int $end_year, int $end_month, int $end_day): void {}
+
+/**
+ * The range, first and last day included; R_FALSE (and zeros) when there is none. Any pointer may be NULL.
+ */
+function Rdate_picker_get_selection(int $date_picker, ?int &$start_year, ?int &$start_month, ?int &$start_day, ?int &$end_year, ?int &$end_month, ?int &$end_day): int {}
+
+/**
+ * No range any more: the field shows its placeholder.
+ */
+function Rdate_picker_clear_selection(int $date_picker): void {}
+
+/**
+ * The range as instants of the time zone of the picker: the first
+ * instant of the first day, and the first instant of the day after the
+ * last one (an end excluded, so that the range holds its last day whole).
+ * R_FALSE (and zeros) when there is no range.
+ */
+function Rdate_picker_get_selection_instants(int $date_picker, ?float &$start_utc, ?float &$end_utc): int {}
+
+function Rdate_picker_set_selection_callback(int $date_picker, ?callable $callback, mixed $user_data): void {}
+
+/**
+ * The months the calendar shows side by side, 1 to 3; 0 (default): 2 for a range, 1 for a date. Months="2" in XML.
+ */
+function Rdate_picker_set_month_count(int $date_picker, int $months): void {}
+
+/**
+ * The months the calendar shows (the default resolved).
+ */
+function Rdate_picker_get_month_count(int $date_picker): int {}
+
+/**
+ * The fewest and the most days a range chosen by the user can have,
+ * both ends counted (2 days = 1 night); 0: no limit. The days that would
+ * break them cannot be clicked as the second end. MinDays, MaxDays in XML.
+ */
+function Rdate_picker_set_selection_limits(int $date_picker, int $min_days, int $max_days): void {}
+
+/**
+ * Shown, dimmed, while a range picker has no range; NULL: "Start date – End date" (Raven.DateRangePlaceholder).
+ */
+function Rdate_picker_set_placeholder(int $date_picker, ?string $text): void {}
+
+/**
+ * Adds a preset to the column at the left of the calendar: a click
+ * chooses its range at once. Presets="Today|Yesterday|Last7Days|Last30Days|ThisMonth|LastMonth"
+ * in XML adds those computed from the day they are used (their names: Raven.DatePresetToday...).
+ */
+function Rdate_picker_add_preset(int $date_picker, ?string $label, int $start_year, int $start_month, int $start_day, int $end_year, int $end_month, int $end_day): void {}
+
+function Rdate_picker_clear_presets(int $date_picker): void {}
+
+function Rdate_picker_get_preset_count(int $date_picker): int {}
 
 function Rtime_picker_set_time(int $time_picker, int $hour, int $minute, int $second): void {}
 

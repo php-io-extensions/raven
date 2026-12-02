@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 40db0028c5dd599e5fe270e0d19306185d6e0283 */
+ * Stub hash: 51c764b842c07d5d45d2cfb39513b37860bb5e10 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rcolor_picker_create, 0, 0, IS_LONG, 0)
 ZEND_END_ARG_INFO()
@@ -1063,6 +1063,90 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdiff_view_set_line_clicked_call
 	ZEND_ARG_TYPE_INFO(0, user_data, IS_MIXED, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmermaid_view_create, 0, 1, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, source, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmermaid_view_set_source, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, source, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmermaid_view_get_source, 0, 1, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmermaid_view_load_file, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, path, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmermaid_view_get_kind, 0, 1, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmermaid_view_get_error_line arginfo_Rmermaid_view_get_kind
+
+#define arginfo_Rmermaid_view_get_error arginfo_Rmermaid_view_get_source
+
+#define arginfo_Rmermaid_view_get_summary arginfo_Rmermaid_view_get_source
+
+#define arginfo_Rmermaid_view_get_node_count arginfo_Rmermaid_view_get_kind
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmermaid_view_get_node, 0, 8, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(1, id, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(1, label, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(1, x, IS_DOUBLE, 1)
+	ZEND_ARG_TYPE_INFO(1, y, IS_DOUBLE, 1)
+	ZEND_ARG_TYPE_INFO(1, width, IS_DOUBLE, 1)
+	ZEND_ARG_TYPE_INFO(1, height, IS_DOUBLE, 1)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmermaid_view_get_edge_count arginfo_Rmermaid_view_get_kind
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmermaid_view_get_edge, 0, 5, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(1, from, IS_LONG, 1)
+	ZEND_ARG_TYPE_INFO(1, to, IS_LONG, 1)
+	ZEND_ARG_TYPE_INFO(1, label, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmermaid_view_get_diagram_size, 0, 3, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(1, width, IS_DOUBLE, 1)
+	ZEND_ARG_TYPE_INFO(1, height, IS_DOUBLE, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmermaid_view_set_fit, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, fit, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmermaid_view_get_fit arginfo_Rmermaid_view_get_kind
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmermaid_view_set_zoom, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, zoom, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmermaid_view_get_zoom, 0, 1, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmermaid_view_get_scale arginfo_Rmermaid_view_get_zoom
+
+#define arginfo_Rmermaid_view_save_png arginfo_Rmermaid_view_load_file
+
+#define arginfo_Rmermaid_view_save_svg arginfo_Rmermaid_view_load_file
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmermaid_check, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, source, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(1, error_line, IS_LONG, 1)
+ZEND_END_ARG_INFO()
+
 ZEND_FUNCTION(Rcolor_picker_create);
 ZEND_FUNCTION(Rcolor_picker_set_color);
 ZEND_FUNCTION(Rcolor_picker_get_color);
@@ -1293,6 +1377,27 @@ ZEND_FUNCTION(Rdiff_view_add_annotation);
 ZEND_FUNCTION(Rdiff_view_clear_annotations);
 ZEND_FUNCTION(Rdiff_view_get_selected_text);
 ZEND_FUNCTION(Rdiff_view_set_line_clicked_callback);
+ZEND_FUNCTION(Rmermaid_view_create);
+ZEND_FUNCTION(Rmermaid_view_set_source);
+ZEND_FUNCTION(Rmermaid_view_get_source);
+ZEND_FUNCTION(Rmermaid_view_load_file);
+ZEND_FUNCTION(Rmermaid_view_get_kind);
+ZEND_FUNCTION(Rmermaid_view_get_error_line);
+ZEND_FUNCTION(Rmermaid_view_get_error);
+ZEND_FUNCTION(Rmermaid_view_get_summary);
+ZEND_FUNCTION(Rmermaid_view_get_node_count);
+ZEND_FUNCTION(Rmermaid_view_get_node);
+ZEND_FUNCTION(Rmermaid_view_get_edge_count);
+ZEND_FUNCTION(Rmermaid_view_get_edge);
+ZEND_FUNCTION(Rmermaid_view_get_diagram_size);
+ZEND_FUNCTION(Rmermaid_view_set_fit);
+ZEND_FUNCTION(Rmermaid_view_get_fit);
+ZEND_FUNCTION(Rmermaid_view_set_zoom);
+ZEND_FUNCTION(Rmermaid_view_get_zoom);
+ZEND_FUNCTION(Rmermaid_view_get_scale);
+ZEND_FUNCTION(Rmermaid_view_save_png);
+ZEND_FUNCTION(Rmermaid_view_save_svg);
+ZEND_FUNCTION(Rmermaid_check);
 
 static const zend_function_entry ext_functions[] = {
 	ZEND_FE(Rcolor_picker_create, arginfo_Rcolor_picker_create)
@@ -1525,6 +1630,27 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(Rdiff_view_clear_annotations, arginfo_Rdiff_view_clear_annotations)
 	ZEND_FE(Rdiff_view_get_selected_text, arginfo_Rdiff_view_get_selected_text)
 	ZEND_FE(Rdiff_view_set_line_clicked_callback, arginfo_Rdiff_view_set_line_clicked_callback)
+	ZEND_FE(Rmermaid_view_create, arginfo_Rmermaid_view_create)
+	ZEND_FE(Rmermaid_view_set_source, arginfo_Rmermaid_view_set_source)
+	ZEND_FE(Rmermaid_view_get_source, arginfo_Rmermaid_view_get_source)
+	ZEND_FE(Rmermaid_view_load_file, arginfo_Rmermaid_view_load_file)
+	ZEND_FE(Rmermaid_view_get_kind, arginfo_Rmermaid_view_get_kind)
+	ZEND_FE(Rmermaid_view_get_error_line, arginfo_Rmermaid_view_get_error_line)
+	ZEND_FE(Rmermaid_view_get_error, arginfo_Rmermaid_view_get_error)
+	ZEND_FE(Rmermaid_view_get_summary, arginfo_Rmermaid_view_get_summary)
+	ZEND_FE(Rmermaid_view_get_node_count, arginfo_Rmermaid_view_get_node_count)
+	ZEND_FE(Rmermaid_view_get_node, arginfo_Rmermaid_view_get_node)
+	ZEND_FE(Rmermaid_view_get_edge_count, arginfo_Rmermaid_view_get_edge_count)
+	ZEND_FE(Rmermaid_view_get_edge, arginfo_Rmermaid_view_get_edge)
+	ZEND_FE(Rmermaid_view_get_diagram_size, arginfo_Rmermaid_view_get_diagram_size)
+	ZEND_FE(Rmermaid_view_set_fit, arginfo_Rmermaid_view_set_fit)
+	ZEND_FE(Rmermaid_view_get_fit, arginfo_Rmermaid_view_get_fit)
+	ZEND_FE(Rmermaid_view_set_zoom, arginfo_Rmermaid_view_set_zoom)
+	ZEND_FE(Rmermaid_view_get_zoom, arginfo_Rmermaid_view_get_zoom)
+	ZEND_FE(Rmermaid_view_get_scale, arginfo_Rmermaid_view_get_scale)
+	ZEND_FE(Rmermaid_view_save_png, arginfo_Rmermaid_view_save_png)
+	ZEND_FE(Rmermaid_view_save_svg, arginfo_Rmermaid_view_save_svg)
+	ZEND_FE(Rmermaid_check, arginfo_Rmermaid_check)
 	ZEND_FE_END
 };
 
@@ -1563,4 +1689,12 @@ static void register_raven_tools_symbols(int module_number)
 	REGISTER_LONG_CONSTANT("R_DIFF_IGNORE_TRAILING_SPACE", R_DIFF_IGNORE_TRAILING_SPACE, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_DIFF_IGNORE_SPACE", R_DIFF_IGNORE_SPACE, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_DIFF_IGNORE_CASE", R_DIFF_IGNORE_CASE, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MERMAID_NONE", R_MERMAID_NONE, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MERMAID_FLOWCHART", R_MERMAID_FLOWCHART, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MERMAID_SEQUENCE", R_MERMAID_SEQUENCE, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MERMAID_STATE", R_MERMAID_STATE, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MERMAID_PIE", R_MERMAID_PIE, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MERMAID_FIT_WIDTH", R_MERMAID_FIT_WIDTH, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MERMAID_FIT_NONE", R_MERMAID_FIT_NONE, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MERMAID_FIT_CONTAIN", R_MERMAID_FIT_CONTAIN, CONST_PERSISTENT);
 }

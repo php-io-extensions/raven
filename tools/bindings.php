@@ -29,6 +29,8 @@ return [
         'Rpdf_document_save_memory' => 'returns Raven memory released with Rmemory_free',
         'Rclipboard_get_data' => 'returns Raven memory released with Rmemory_free',
         'Rdiff_unified' => 'returns Raven memory released with Rmemory_free',
+        'Rmermaid_view_to_svg' => 'returns Raven memory released with Rmemory_free',
+        'Rmermaid_check_message' => 'returns Raven memory released with Rmemory_free',
         'Rwindow_capture' => 'returns pixels released with Rpixels_free',
         'Rimage_decode' => 'returns pixels released with Rpixels_free',
         'Rimage_decode_frame' => 'returns pixels released with Rpixels_free',
