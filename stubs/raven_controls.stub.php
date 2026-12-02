@@ -2496,7 +2496,7 @@ function Rmap_view_set_tile_cancel_callback(int $map, ?callable $callback, mixed
  * (they are copied; any size, shown at the tile size). Thread-safe: from
  * another thread it is applied on the UI thread during the next frame.
  */
-function Rmap_view_set_tile(int $map, int $z, int $x, int $y, string $rgba, int $width, int $height): void {}
+function Rmap_view_set_tile(int $map, int $z, int $x, int $y, string|int $rgba, int $width, int $height): void {}
 
 /**
  * A tile as the bytes of an image file (PNG, JPEG...), decoded on the calling thread. Thread-safe.
@@ -2738,7 +2738,7 @@ function Rpdf_document_draw_paragraph(int $document, float $x, float $y, float $
  * A picture of RGBA8 pixels stretched over a rectangle. A width or
  * height of 0 keeps the proportions of the picture; both 0: 96 pixels per inch.
  */
-function Rpdf_document_draw_image(int $document, float $x, float $y, float $width, float $height, string $rgba, int $pixels_width, int $pixels_height): void {}
+function Rpdf_document_draw_image(int $document, float $x, float $y, float $width, float $height, string|int $rgba, int $pixels_width, int $pixels_height): void {}
 
 /**
  * What a window shows (Rwindow_capture), as a picture: a report of

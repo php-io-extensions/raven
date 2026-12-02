@@ -878,7 +878,8 @@ ZEND_FUNCTION(Rwindow_set_icon)
 {
 	zend_long window;
 	uint32_t c_window;
-	zend_string *rgba;
+	zend_string *rgba = NULL;
+	zend_long rgba_address = 0;
 	zend_long width;
 	int c_width;
 	zend_long height;
@@ -886,7 +887,7 @@ ZEND_FUNCTION(Rwindow_set_icon)
 
 	ZEND_PARSE_PARAMETERS_START(4, 4)
 		Z_PARAM_LONG(window)
-		Z_PARAM_STR(rgba)
+		Z_PARAM_STR_OR_LONG(rgba, rgba_address)
 		Z_PARAM_LONG(width)
 		Z_PARAM_LONG(height)
 	ZEND_PARSE_PARAMETERS_END();
@@ -901,14 +902,18 @@ ZEND_FUNCTION(Rwindow_set_icon)
 		RETURN_THROWS();
 	}
 
-	if (!raven_arg_bytes(rgba, 2, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
+	if (!rgba && rgba_address <= 0) {
+		zend_argument_value_error(2, "must be a string of pixels or an address greater than 0");
+		RETURN_THROWS();
+	}
+	if (rgba && !raven_arg_bytes(rgba, 2, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
 		RETURN_THROWS();
 	}
 
 	if (!raven_enter()) {
 		RETURN_THROWS();
 	}
-	Rwindow_set_icon(c_window, (const uint8_t *)ZSTR_VAL(rgba), c_width, c_height);
+	Rwindow_set_icon(c_window, (rgba ? (const uint8_t *)ZSTR_VAL(rgba) : (const uint8_t *)(uintptr_t)rgba_address), c_width, c_height);
 	raven_leave();
 }
 
@@ -2706,14 +2711,15 @@ ZEND_FUNCTION(Rdrag_begin_external)
 
 ZEND_FUNCTION(Rdrag_set_image)
 {
-	zend_string *rgba;
+	zend_string *rgba = NULL;
+	zend_long rgba_address = 0;
 	zend_long width;
 	int c_width;
 	zend_long height;
 	int c_height;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_STR(rgba)
+		Z_PARAM_STR_OR_LONG(rgba, rgba_address)
 		Z_PARAM_LONG(width)
 		Z_PARAM_LONG(height)
 	ZEND_PARSE_PARAMETERS_END();
@@ -2725,14 +2731,18 @@ ZEND_FUNCTION(Rdrag_set_image)
 		RETURN_THROWS();
 	}
 
-	if (!raven_arg_bytes(rgba, 1, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
+	if (!rgba && rgba_address <= 0) {
+		zend_argument_value_error(1, "must be a string of pixels or an address greater than 0");
+		RETURN_THROWS();
+	}
+	if (rgba && !raven_arg_bytes(rgba, 1, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
 		RETURN_THROWS();
 	}
 
 	if (!raven_enter()) {
 		RETURN_THROWS();
 	}
-	Rdrag_set_image((const uint8_t *)ZSTR_VAL(rgba), c_width, c_height);
+	Rdrag_set_image((rgba ? (const uint8_t *)ZSTR_VAL(rgba) : (const uint8_t *)(uintptr_t)rgba_address), c_width, c_height);
 	raven_leave();
 }
 

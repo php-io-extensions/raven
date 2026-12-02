@@ -43,7 +43,7 @@ function Rimage_decode_frame(string $data, int $data_size, int $frame, ?int &$wi
 
 function Rclipboard_get_image(?int &$width, ?int &$height): ?string {}
 
-function Rimage_encode_png(string $rgba, int $width, int $height, ?int &$size): ?string {}
+function Rimage_encode_png(string|int $rgba, int $width, int $height, ?int &$size): ?string {}
 
 /** fn(mixed $user_data): void, both */
 function Rvulkan_set_queue_lock_callbacks(?callable $lock, ?callable $unlock, mixed $user_data): void {}

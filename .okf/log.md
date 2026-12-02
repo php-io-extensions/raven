@@ -2,6 +2,8 @@
 
 ## 2026-12-02
 
+* **Changed**: ext-posi is a declared test-only dependency: `require-dev` and `suggest` in composer.json, the README's test section, the build runbook and the top of `tests/GuardTest.php` say the suite uses it to allocate the memory its address tests hand over and the package does not. CI checks out and builds `php-io-extensions/posi` (its default branch; the tests need only `posi_mem_alloc`, `posi_mem_write` and `posi_mem_free`, which it has had since before `memcpy`) and loads it beside the module.
+* **Changed**: a pixel buffer may be an address. The generator's `const uint8_t*` RGBA shape is `string|int` in the ten functions that take it, and the manual `Rimage_encode_png` the same way: a string is checked as before; an int is read in place, trusted; 0 or a negative address is refused by name. `tests/GuardTest.php` covers the address form (with ext-posi loaded), the string form and both refusals, for textures and for `Rimage_encode_png`.
 * **Synced**: Raven main `0151adfbe5eee222376fe10a91ad190cf1bdac1f` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,677 `RAVEN_API` functions, 1,672 bound (1,649 generated, 23 manual). PR #305 (vanedaltro/feat/date-range-picker): DatePicker range selection (`Rdate_picker_set_selection_mode`, `Rdate_picker_set_selection`, `RDateSelectionCallback`, presets, month count, MinDays/MaxDays). `config.m4` unchanged (no new library sources). All 14 new functions generated; no new manuals. Suite 85 passed (870 assertions).
 
 ## 2026-12-01

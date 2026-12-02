@@ -19,6 +19,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check out ext-posi
+        # Test-only: the address tests allocate their memory with ext-posi. The package does not use it.
+        uses: actions/checkout@v4
+        with:
+          repository: php-io-extensions/posi
+          path: posi
+
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -30,6 +37,13 @@ jobs:
       - name: X11 headers
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libx11-dev pkg-config
+
+      - name: Build ext-posi
+        working-directory: posi
+        run: |
+          phpize
+          ./configure --enable-posi
+          make -j"$(nproc 2>/dev/null || sysctl -n hw.ncpu)"
 
       - name: Build
         # Raven is vendored under lib/raven/ and compiled into the module; Vulkan is loaded at run time.
@@ -50,4 +64,5 @@ jobs:
           composer install --no-interaction --no-progress
           mkdir -p "$RUNNER_TEMP/php-ini"
           echo "extension=$PWD/modules/raven.so" > "$RUNNER_TEMP/php-ini/raven.ini"
+          echo "extension=$PWD/posi/modules/posi.so" > "$RUNNER_TEMP/php-ini/posi.ini"
           PHP_INI_SCAN_DIR=":$RUNNER_TEMP/php-ini" php -d memory_limit=128M vendor/bin/pest --ci

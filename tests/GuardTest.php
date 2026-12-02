@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+// Test-only dependency: the address cases below allocate their memory with ext-posi
+// (posi_mem_alloc, posi_mem_write, posi_mem_free). The package itself does not use it;
+// without it those cases are skipped with a message naming ext-posi.
+
 it('range-checks narrow C integers', function (): void {
     expect(fn () => Rwidget_is_valid(-1))->toThrow(ValueError::class)
         ->and(fn () => Rwidget_is_valid(1 << 33))->toThrow(ValueError::class)
@@ -17,6 +21,64 @@ it('checks RGBA buffers against width × height × 4', function (): void {
     Rpdf_document_add_page($doc, 200.0, 200.0);
     expect(fn () => Rpdf_document_draw_image($doc, 0.0, 0.0, 10.0, 10.0, str_repeat("\0", 15), 2, 2))->toThrow(ValueError::class);
     Rpdf_document_delete($doc);
+});
+
+it('makes and updates a texture from an address', function (): void {
+    $pixels = posi_mem_alloc(16);
+    posi_mem_write($pixels, str_repeat("\x10\x20\x30\xff", 4));
+
+    $tex = Rtexture_create_from_pixels($pixels, 2, 2);
+    Rtexture_get_size($tex, $w, $h);
+    Rtexture_update($tex, $pixels, 2, 2);
+    Rtexture_get_size($tex, $updatedWidth, $updatedHeight);
+    posi_mem_free($pixels);
+
+    expect([$w, $h])->toBe([2, 2])
+        ->and([$updatedWidth, $updatedHeight])->toBe([2, 2]);
+})->skip(! function_exists('posi_mem_alloc'), 'needs ext-posi for a native address');
+
+it('encodes a PNG from an address as from the same pixels in a string', function (): void {
+    $bytes = str_repeat("\x10\x20\x30\xff", 4);
+    $pixels = posi_mem_alloc(16);
+    posi_mem_write($pixels, $bytes);
+
+    $fromAddress = Rimage_encode_png($pixels, 2, 2, $addressSize);
+    posi_mem_free($pixels);
+
+    expect($fromAddress)->toBe(Rimage_encode_png($bytes, 2, 2, $stringSize))
+        ->and($addressSize)->toBe($stringSize);
+})->skip(! function_exists('posi_mem_alloc'), 'needs ext-posi for a native address');
+
+it('still makes and updates a texture from a string of pixels', function (): void {
+    $tex = Rtexture_create_from_pixels(str_repeat("\x10\x20\x30\xff", 4), 2, 2);
+    Rtexture_update($tex, str_repeat("\xff", 16), 2, 2);
+    Rtexture_get_size($tex, $w, $h);
+
+    expect([$w, $h])->toBe([2, 2]);
+});
+
+it('refuses the address 0 for pixels', function (): void {
+    expect(fn () => Rtexture_create_from_pixels(0, 2, 2))
+        ->toThrow(ValueError::class, 'Rtexture_create_from_pixels(): Argument #1 ($rgba) must be a string of pixels or an address greater than 0');
+});
+
+it('refuses a negative address for pixels', function (): void {
+    expect(fn () => Rtexture_update(1, -16, 2, 2))
+        ->toThrow(ValueError::class, 'Rtexture_update(): Argument #2 ($rgba) must be a string of pixels or an address greater than 0');
+});
+
+it('still encodes a PNG from a string of pixels', function (): void {
+    $png = Rimage_encode_png(str_repeat("\x10\x20\x30\xff", 4), 2, 2, $size);
+
+    expect(substr($png, 0, 8))->toBe("\x89PNG\r\n\x1a\n")
+        ->and($size)->toBe(strlen($png));
+});
+
+it('refuses the address 0 and a negative address for PNG pixels', function (): void {
+    expect(fn () => Rimage_encode_png(0, 2, 2, $size))
+        ->toThrow(ValueError::class, 'Rimage_encode_png(): Argument #1 ($rgba) must be a string of pixels or an address greater than 0')
+        ->and(fn () => Rimage_encode_png(-16, 2, 2, $size))
+        ->toThrow(ValueError::class, 'Rimage_encode_png(): Argument #1 ($rgba) must be a string of pixels or an address greater than 0');
 });
 
 it('checks sized script text against the given size', function (): void {

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 62f62b7e05e461a630bbd516cf886b712a3cc997 */
+ * Stub hash: e0fefee8e50ab693e7f7bdc9d32718f3a774d9da */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtest_set_deterministic, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, enabled, IS_LONG, 0)
@@ -104,8 +104,8 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtest_expect_golden, 0, 4, IS_LO
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtest_compare_pixels, 0, 7, IS_LONG, 0)
-	ZEND_ARG_TYPE_INFO(0, actual, IS_STRING, 0)
-	ZEND_ARG_TYPE_INFO(0, expected, IS_STRING, 0)
+	ZEND_ARG_TYPE_MASK(0, actual, MAY_BE_STRING|MAY_BE_LONG, NULL)
+	ZEND_ARG_TYPE_MASK(0, expected, MAY_BE_STRING|MAY_BE_LONG, NULL)
 	ZEND_ARG_TYPE_INFO(0, width, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, height, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, channel_tolerance, IS_LONG, 0)

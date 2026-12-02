@@ -430,7 +430,8 @@ ZEND_FUNCTION(Rtexture_create_from_url_async)
 
 ZEND_FUNCTION(Rtexture_create_from_pixels)
 {
-	zend_string *rgba;
+	zend_string *rgba = NULL;
+	zend_long rgba_address = 0;
 	zend_long width;
 	int c_width;
 	zend_long height;
@@ -438,7 +439,7 @@ ZEND_FUNCTION(Rtexture_create_from_pixels)
 	Rid ret;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_STR(rgba)
+		Z_PARAM_STR_OR_LONG(rgba, rgba_address)
 		Z_PARAM_LONG(width)
 		Z_PARAM_LONG(height)
 	ZEND_PARSE_PARAMETERS_END();
@@ -450,14 +451,18 @@ ZEND_FUNCTION(Rtexture_create_from_pixels)
 		RETURN_THROWS();
 	}
 
-	if (!raven_arg_bytes(rgba, 1, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
+	if (!rgba && rgba_address <= 0) {
+		zend_argument_value_error(1, "must be a string of pixels or an address greater than 0");
+		RETURN_THROWS();
+	}
+	if (rgba && !raven_arg_bytes(rgba, 1, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
 		RETURN_THROWS();
 	}
 
 	if (!raven_enter()) {
 		RETURN_THROWS();
 	}
-	ret = Rtexture_create_from_pixels((const uint8_t *)ZSTR_VAL(rgba), c_width, c_height);
+	ret = Rtexture_create_from_pixels((rgba ? (const uint8_t *)ZSTR_VAL(rgba) : (const uint8_t *)(uintptr_t)rgba_address), c_width, c_height);
 	raven_leave();
 	RETURN_LONG((zend_long)ret);
 }
@@ -466,7 +471,8 @@ ZEND_FUNCTION(Rtexture_update)
 {
 	zend_long texture;
 	uint32_t c_texture;
-	zend_string *rgba;
+	zend_string *rgba = NULL;
+	zend_long rgba_address = 0;
 	zend_long width;
 	int c_width;
 	zend_long height;
@@ -474,7 +480,7 @@ ZEND_FUNCTION(Rtexture_update)
 
 	ZEND_PARSE_PARAMETERS_START(4, 4)
 		Z_PARAM_LONG(texture)
-		Z_PARAM_STR(rgba)
+		Z_PARAM_STR_OR_LONG(rgba, rgba_address)
 		Z_PARAM_LONG(width)
 		Z_PARAM_LONG(height)
 	ZEND_PARSE_PARAMETERS_END();
@@ -489,14 +495,18 @@ ZEND_FUNCTION(Rtexture_update)
 		RETURN_THROWS();
 	}
 
-	if (!raven_arg_bytes(rgba, 2, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
+	if (!rgba && rgba_address <= 0) {
+		zend_argument_value_error(2, "must be a string of pixels or an address greater than 0");
+		RETURN_THROWS();
+	}
+	if (rgba && !raven_arg_bytes(rgba, 2, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
 		RETURN_THROWS();
 	}
 
 	if (!raven_enter()) {
 		RETURN_THROWS();
 	}
-	Rtexture_update(c_texture, (const uint8_t *)ZSTR_VAL(rgba), c_width, c_height);
+	Rtexture_update(c_texture, (rgba ? (const uint8_t *)ZSTR_VAL(rgba) : (const uint8_t *)(uintptr_t)rgba_address), c_width, c_height);
 	raven_leave();
 }
 
@@ -547,7 +557,8 @@ ZEND_FUNCTION(Rimage_decode_info)
 ZEND_FUNCTION(Rimage_save_png)
 {
 	zend_string *path = NULL;
-	zend_string *rgba;
+	zend_string *rgba = NULL;
+	zend_long rgba_address = 0;
 	zend_long width;
 	int c_width;
 	zend_long height;
@@ -556,7 +567,7 @@ ZEND_FUNCTION(Rimage_save_png)
 
 	ZEND_PARSE_PARAMETERS_START(4, 4)
 		Z_PARAM_STR_OR_NULL(path)
-		Z_PARAM_STR(rgba)
+		Z_PARAM_STR_OR_LONG(rgba, rgba_address)
 		Z_PARAM_LONG(width)
 		Z_PARAM_LONG(height)
 	ZEND_PARSE_PARAMETERS_END();
@@ -568,14 +579,18 @@ ZEND_FUNCTION(Rimage_save_png)
 		RETURN_THROWS();
 	}
 
-	if (!raven_arg_bytes(rgba, 2, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
+	if (!rgba && rgba_address <= 0) {
+		zend_argument_value_error(2, "must be a string of pixels or an address greater than 0");
+		RETURN_THROWS();
+	}
+	if (rgba && !raven_arg_bytes(rgba, 2, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
 		RETURN_THROWS();
 	}
 
 	if (!raven_enter()) {
 		RETURN_THROWS();
 	}
-	ret = Rimage_save_png(path ? ZSTR_VAL(path) : NULL, (const uint8_t *)ZSTR_VAL(rgba), c_width, c_height);
+	ret = Rimage_save_png(path ? ZSTR_VAL(path) : NULL, (rgba ? (const uint8_t *)ZSTR_VAL(rgba) : (const uint8_t *)(uintptr_t)rgba_address), c_width, c_height);
 	raven_leave();
 	RETURN_LONG((zend_long)ret);
 }

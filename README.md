@@ -152,6 +152,8 @@ Arguments that do not fit the C type are a `ValueError` or `TypeError` before Ra
 
 ## Running the test suite
 
+The suite needs ext-posi for its memory tests; the package itself does not use it. ext-posi allocates the memory those tests hand over as an address, and without it they are skipped with a message naming ext-posi.
+
 ```bash
 composer install
 XDEBUG_MODE=off php -d memory_limit=128M vendor/bin/pest

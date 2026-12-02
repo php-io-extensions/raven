@@ -1374,7 +1374,7 @@ function Rwindow_begin_resize(int $window, int $edge): void {}
  * RGBA8 pixels; NULL goes back to the default: on Windows the first icon
  * of the executable, when it has one. Windows and X11.
  */
-function Rwindow_set_icon(int $window, string $rgba, int $width, int $height): void {}
+function Rwindow_set_icon(int $window, string|int $rgba, int $width, int $height): void {}
 
 function Rwindow_set_clear_color(int $window, float $r, float $g, float $b, float $a): void {}
 
@@ -1772,7 +1772,7 @@ function Rdrag_begin_external(int $source, array $items, int $count, int $operat
  * Rdrag_begin_external. Without it the system chooses: the picture
  * dragged, the icons of the files, or a generic one.
  */
-function Rdrag_set_image(string $rgba, int $width, int $height): void {}
+function Rdrag_set_image(string|int $rgba, int $width, int $height): void {}
 
 /**
  * R_TRUE when the window system lets Raven drag data out of its windows (Rdrag_begin_external).

@@ -1181,7 +1181,8 @@ ZEND_FUNCTION(Rclipboard_has_data)
 
 ZEND_FUNCTION(Rclipboard_set_image)
 {
-	zend_string *rgba;
+	zend_string *rgba = NULL;
+	zend_long rgba_address = 0;
 	zend_long width;
 	int c_width;
 	zend_long height;
@@ -1191,7 +1192,7 @@ ZEND_FUNCTION(Rclipboard_set_image)
 	int ret;
 
 	ZEND_PARSE_PARAMETERS_START(4, 4)
-		Z_PARAM_STR(rgba)
+		Z_PARAM_STR_OR_LONG(rgba, rgba_address)
 		Z_PARAM_LONG(width)
 		Z_PARAM_LONG(height)
 		Z_PARAM_LONG(stride)
@@ -1207,12 +1208,16 @@ ZEND_FUNCTION(Rclipboard_set_image)
 		RETURN_THROWS();
 	}
 
-	{
+	if (!rgba && rgba_address <= 0) {
+		zend_argument_value_error(1, "must be a string of pixels or an address greater than 0");
+		RETURN_THROWS();
+	}
+	if (c_stride < 0) {
+		zend_argument_value_error(1, "stride must be greater than or equal to 0");
+		RETURN_THROWS();
+	}
+	if (rgba) {
 		uint64_t rgba_row = 0, rgba_need = 0;
-		if (c_stride < 0) {
-			zend_argument_value_error(1, "stride must be greater than or equal to 0");
-			RETURN_THROWS();
-		}
 		rgba_row = c_stride == 0 ? (c_width < 0 ? 0 : (uint64_t)c_width * 4u) : (uint64_t)c_stride;
 		if (c_height > 0 && __builtin_mul_overflow(rgba_row, (uint64_t)c_height, &rgba_need)) {
 			zend_argument_value_error(1, "must hold stride x height bytes, whose size overflows");
@@ -1226,7 +1231,7 @@ ZEND_FUNCTION(Rclipboard_set_image)
 	if (!raven_enter()) {
 		RETURN_THROWS();
 	}
-	ret = Rclipboard_set_image((const uint8_t *)ZSTR_VAL(rgba), c_width, c_height, c_stride);
+	ret = Rclipboard_set_image((rgba ? (const uint8_t *)ZSTR_VAL(rgba) : (const uint8_t *)(uintptr_t)rgba_address), c_width, c_height, c_stride);
 	raven_leave();
 	RETURN_LONG((zend_long)ret);
 }

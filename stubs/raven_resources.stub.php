@@ -180,13 +180,13 @@ function Rtexture_create_from_url_async(?string $url): int {}
 /**
  * Creates a texture from tightly packed RGBA8 pixels (straight alpha). Its filter is R_FILTER_LINEAR.
  */
-function Rtexture_create_from_pixels(string $rgba, int $width, int $height): int {}
+function Rtexture_create_from_pixels(string|int $rgba, int $width, int $height): int {}
 
 /**
  * Replaces the pixels of a texture. The size may change. Use it to
  * show frames produced on the CPU or read back from another renderer.
  */
-function Rtexture_update(int $texture, string $rgba, int $width, int $height): void {}
+function Rtexture_update(int $texture, string|int $rgba, int $width, int $height): void {}
 
 /**
  * Reads what an image file in memory holds without keeping its
@@ -202,7 +202,7 @@ function Rimage_decode_info(string $data, int $data_size, ?int &$width, ?int &$h
  * of Rwindow_capture, a picture made by the application. Thread-safe.
  * Returns R_FALSE when the file cannot be written.
  */
-function Rimage_save_png(?string $path, string $rgba, int $width, int $height): int {}
+function Rimage_save_png(?string $path, string|int $rgba, int $width, int $height): int {}
 
 /**
  * Returns R_TRUE once an asynchronous texture is decoded (or failed).

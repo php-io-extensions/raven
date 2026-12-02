@@ -437,7 +437,7 @@ function Rtray_is_valid(int $tray): int {}
  * The picture, from tightly packed RGBA8 pixels (straight alpha);
  * the system scales it (16 to 32 pixels square fit everywhere). Copied.
  */
-function Rtray_set_icon(int $tray, string $rgba, int $width, int $height): void {}
+function Rtray_set_icon(int $tray, string|int $rgba, int $width, int $height): void {}
 
 /**
  * The text shown when the pointer rests on the icon (and its title for the Linux panels).

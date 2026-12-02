@@ -622,8 +622,10 @@ ZEND_FUNCTION(Rtest_expect_golden)
 
 ZEND_FUNCTION(Rtest_compare_pixels)
 {
-	zend_string *actual;
-	zend_string *expected;
+	zend_string *actual = NULL;
+	zend_long actual_address = 0;
+	zend_string *expected = NULL;
+	zend_long expected_address = 0;
 	zend_long width;
 	int c_width;
 	zend_long height;
@@ -638,8 +640,8 @@ ZEND_FUNCTION(Rtest_compare_pixels)
 	int ret;
 
 	ZEND_PARSE_PARAMETERS_START(7, 7)
-		Z_PARAM_STR(actual)
-		Z_PARAM_STR(expected)
+		Z_PARAM_STR_OR_LONG(actual, actual_address)
+		Z_PARAM_STR_OR_LONG(expected, expected_address)
 		Z_PARAM_LONG(width)
 		Z_PARAM_LONG(height)
 		Z_PARAM_LONG(channel_tolerance)
@@ -657,10 +659,18 @@ ZEND_FUNCTION(Rtest_compare_pixels)
 		RETURN_THROWS();
 	}
 
-	if (!raven_arg_bytes(actual, 1, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
+	if (!actual && actual_address <= 0) {
+		zend_argument_value_error(1, "must be a string of pixels or an address greater than 0");
 		RETURN_THROWS();
 	}
-	if (!raven_arg_bytes(expected, 2, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
+	if (actual && !raven_arg_bytes(actual, 1, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
+		RETURN_THROWS();
+	}
+	if (!expected && expected_address <= 0) {
+		zend_argument_value_error(2, "must be a string of pixels or an address greater than 0");
+		RETURN_THROWS();
+	}
+	if (expected && !raven_arg_bytes(expected, 2, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
 		RETURN_THROWS();
 	}
 	{
@@ -683,7 +693,7 @@ ZEND_FUNCTION(Rtest_compare_pixels)
 		}
 		RETURN_THROWS();
 	}
-	ret = Rtest_compare_pixels((const uint8_t *)ZSTR_VAL(actual), (const uint8_t *)ZSTR_VAL(expected), c_width, c_height, c_channel_tolerance, &c_max_channel_difference, c_diff_rgba);
+	ret = Rtest_compare_pixels((actual ? (const uint8_t *)ZSTR_VAL(actual) : (const uint8_t *)(uintptr_t)actual_address), (expected ? (const uint8_t *)ZSTR_VAL(expected) : (const uint8_t *)(uintptr_t)expected_address), c_width, c_height, c_channel_tolerance, &c_max_channel_difference, c_diff_rgba);
 	raven_leave();
 	ZEND_TRY_ASSIGN_REF_LONG(max_channel_difference, (zend_long)c_max_channel_difference);
 	if (diff_rgba_str) {

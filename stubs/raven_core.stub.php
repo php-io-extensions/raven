@@ -581,7 +581,7 @@ function Rclipboard_has_data(?string $mime): int {}
  * and mail paste it.
  * Returns R_FALSE when it could not be put there.
  */
-function Rclipboard_set_image(string $rgba, int $width, int $height, int $stride): int {}
+function Rclipboard_set_image(string|int $rgba, int $width, int $height, int $stride): int {}
 
 /**
  * Returns R_TRUE when the clipboard holds a picture Rclipboard_get_image can read.

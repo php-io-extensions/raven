@@ -657,7 +657,8 @@ ZEND_FUNCTION(Rclipboard_get_image)
 
 ZEND_FUNCTION(Rimage_encode_png)
 {
-	zend_string *rgba;
+	zend_string *rgba = NULL;
+	zend_long rgba_address = 0;
 	zend_long width, height;
 	int c_width, c_height;
 	zval *size;
@@ -665,7 +666,7 @@ ZEND_FUNCTION(Rimage_encode_png)
 	uint8_t *r;
 
 	ZEND_PARSE_PARAMETERS_START(4, 4)
-		Z_PARAM_STR(rgba)
+		Z_PARAM_STR_OR_LONG(rgba, rgba_address)
 		Z_PARAM_LONG(width)
 		Z_PARAM_LONG(height)
 		Z_PARAM_ZVAL(size)
@@ -674,13 +675,17 @@ ZEND_FUNCTION(Rimage_encode_png)
 	if (!raven_arg_int(width, 2, &c_width) || !raven_arg_int(height, 3, &c_height)) {
 		RETURN_THROWS();
 	}
-	if (!raven_arg_bytes(rgba, 1, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
+	if (!rgba && rgba_address <= 0) {
+		zend_argument_value_error(1, "must be a string of pixels or an address greater than 0");
+		RETURN_THROWS();
+	}
+	if (rgba && !raven_arg_bytes(rgba, 1, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
 		RETURN_THROWS();
 	}
 	if (!raven_enter()) {
 		RETURN_THROWS();
 	}
-	r = Rimage_encode_png((const uint8_t *)ZSTR_VAL(rgba), c_width, c_height, &c_size);
+	r = Rimage_encode_png((rgba ? (const uint8_t *)ZSTR_VAL(rgba) : (const uint8_t *)(uintptr_t)rgba_address), c_width, c_height, &c_size);
 	raven_leave();
 	ZEND_TRY_ASSIGN_REF_LONG(size, (zend_long)c_size);
 	if (!r) {

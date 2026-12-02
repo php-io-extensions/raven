@@ -12937,7 +12937,8 @@ ZEND_FUNCTION(Rmap_view_set_tile)
 	int c_x;
 	zend_long y;
 	int c_y;
-	zend_string *rgba;
+	zend_string *rgba = NULL;
+	zend_long rgba_address = 0;
 	zend_long width;
 	int c_width;
 	zend_long height;
@@ -12948,7 +12949,7 @@ ZEND_FUNCTION(Rmap_view_set_tile)
 		Z_PARAM_LONG(z)
 		Z_PARAM_LONG(x)
 		Z_PARAM_LONG(y)
-		Z_PARAM_STR(rgba)
+		Z_PARAM_STR_OR_LONG(rgba, rgba_address)
 		Z_PARAM_LONG(width)
 		Z_PARAM_LONG(height)
 	ZEND_PARSE_PARAMETERS_END();
@@ -12972,14 +12973,18 @@ ZEND_FUNCTION(Rmap_view_set_tile)
 		RETURN_THROWS();
 	}
 
-	if (!raven_arg_bytes(rgba, 5, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
+	if (!rgba && rgba_address <= 0) {
+		zend_argument_value_error(5, "must be a string of pixels or an address greater than 0");
+		RETURN_THROWS();
+	}
+	if (rgba && !raven_arg_bytes(rgba, 5, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
 		RETURN_THROWS();
 	}
 
 	if (!raven_enter()) {
 		RETURN_THROWS();
 	}
-	Rmap_view_set_tile(c_map, c_z, c_x, c_y, (const uint8_t *)ZSTR_VAL(rgba), c_width, c_height);
+	Rmap_view_set_tile(c_map, c_z, c_x, c_y, (rgba ? (const uint8_t *)ZSTR_VAL(rgba) : (const uint8_t *)(uintptr_t)rgba_address), c_width, c_height);
 	raven_leave();
 }
 
@@ -14544,7 +14549,8 @@ ZEND_FUNCTION(Rpdf_document_draw_image)
 	double y;
 	double width;
 	double height;
-	zend_string *rgba;
+	zend_string *rgba = NULL;
+	zend_long rgba_address = 0;
 	zend_long pixels_width;
 	int c_pixels_width;
 	zend_long pixels_height;
@@ -14556,7 +14562,7 @@ ZEND_FUNCTION(Rpdf_document_draw_image)
 		Z_PARAM_DOUBLE(y)
 		Z_PARAM_DOUBLE(width)
 		Z_PARAM_DOUBLE(height)
-		Z_PARAM_STR(rgba)
+		Z_PARAM_STR_OR_LONG(rgba, rgba_address)
 		Z_PARAM_LONG(pixels_width)
 		Z_PARAM_LONG(pixels_height)
 	ZEND_PARSE_PARAMETERS_END();
@@ -14571,14 +14577,18 @@ ZEND_FUNCTION(Rpdf_document_draw_image)
 		RETURN_THROWS();
 	}
 
-	if (!raven_arg_bytes(rgba, 6, c_pixels_width < 0 ? 0 : (uint64_t)c_pixels_width, c_pixels_height < 0 ? 0 : (uint64_t)c_pixels_height, 4, "width x height RGBA pixels")) {
+	if (!rgba && rgba_address <= 0) {
+		zend_argument_value_error(6, "must be a string of pixels or an address greater than 0");
+		RETURN_THROWS();
+	}
+	if (rgba && !raven_arg_bytes(rgba, 6, c_pixels_width < 0 ? 0 : (uint64_t)c_pixels_width, c_pixels_height < 0 ? 0 : (uint64_t)c_pixels_height, 4, "width x height RGBA pixels")) {
 		RETURN_THROWS();
 	}
 
 	if (!raven_enter()) {
 		RETURN_THROWS();
 	}
-	Rpdf_document_draw_image(c_document, (float)x, (float)y, (float)width, (float)height, (const uint8_t *)ZSTR_VAL(rgba), c_pixels_width, c_pixels_height);
+	Rpdf_document_draw_image(c_document, (float)x, (float)y, (float)width, (float)height, (rgba ? (const uint8_t *)ZSTR_VAL(rgba) : (const uint8_t *)(uintptr_t)rgba_address), c_pixels_width, c_pixels_height);
 	raven_leave();
 }
 

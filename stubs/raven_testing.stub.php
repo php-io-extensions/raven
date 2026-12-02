@@ -227,7 +227,7 @@ function Rtest_expect_golden(int $target, ?string $golden_path, ?RGoldenOptions 
  * Returns The number of pixels farther apart than `channel_tolerance`;
  * -1 when an image is missing.
  */
-function Rtest_compare_pixels(string $actual, string $expected, int $width, int $height, int $channel_tolerance, ?int &$max_channel_difference, ?string &$diff_rgba): int {}
+function Rtest_compare_pixels(string|int $actual, string|int $expected, int $width, int $height, int $channel_tolerance, ?int &$max_channel_difference, ?string &$diff_rgba): int {}
 
 /**
  * The widgets as JSON, what a test, a script or an agent reads of
