@@ -23,6 +23,7 @@ void raven_cb_RComboBoxChangedCallback_0(Rid combo_box, int index, void * user_d
 void raven_cb_RComboBoxTextCallback_0(Rid combo_box, const char * text, void * user_data);
 void raven_cb_RCompletionCallback_0(Rid editor, const char * prefix, void * user_data);
 void raven_cb_RDateChangedCallback_0(Rid date_picker, int year, int month, int day, void * user_data);
+void raven_cb_RDateSelectionCallback_0(Rid date_picker, int start_year, int start_month, int start_day, int end_year, int end_month, int end_day, void * user_data);
 void raven_cb_RDeviceCallback_0(RDeviceResult result, const RPickedFile * files, int count, void * user_data);
 void raven_cb_RDeviceResetCallback_0(void * user_data);
 void raven_cb_RDialogClosedCallback_0(Rid content, int result, void * user_data);

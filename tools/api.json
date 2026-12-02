@@ -10557,6 +10557,268 @@
             ],
             "doc": "The first instant of the date in the zone: its midnight (or, where the clocks skip midnight, the time they go to)."
         },
+        "Rdate_picker_set_selection_mode": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "date_picker",
+                    "type": "Rid"
+                },
+                {
+                    "name": "mode",
+                    "type": "RDateSelectionMode"
+                }
+            ],
+            "doc": "One date (default) or a range of two. In the range mode the field\nshows \"first \u2013 last\" in the Format of the picker (the placeholder while\nthere is no range) and the calendar shows two months unless\nRdate_picker_set_month_count says another number."
+        },
+        "Rdate_picker_get_selection_mode": {
+            "header": "raven_controls.h",
+            "ret": "RDateSelectionMode",
+            "params": [
+                {
+                    "name": "date_picker",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rdate_picker_set_selection": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "date_picker",
+                    "type": "Rid"
+                },
+                {
+                    "name": "start_year",
+                    "type": "int"
+                },
+                {
+                    "name": "start_month",
+                    "type": "int"
+                },
+                {
+                    "name": "start_day",
+                    "type": "int"
+                },
+                {
+                    "name": "end_year",
+                    "type": "int"
+                },
+                {
+                    "name": "end_month",
+                    "type": "int"
+                },
+                {
+                    "name": "end_day",
+                    "type": "int"
+                }
+            ],
+            "doc": "Sets the range (no callback is called): the ends are swapped if the\nfirst is the later, and kept inside the bounds of Rdate_picker_set_range.\nThe date (Rdate_picker_get_date) becomes the first day. Selection=\"YYYY-MM-DD/YYYY-MM-DD\" in XML."
+        },
+        "Rdate_picker_get_selection": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "date_picker",
+                    "type": "Rid"
+                },
+                {
+                    "name": "start_year",
+                    "type": "int *"
+                },
+                {
+                    "name": "start_month",
+                    "type": "int *"
+                },
+                {
+                    "name": "start_day",
+                    "type": "int *"
+                },
+                {
+                    "name": "end_year",
+                    "type": "int *"
+                },
+                {
+                    "name": "end_month",
+                    "type": "int *"
+                },
+                {
+                    "name": "end_day",
+                    "type": "int *"
+                }
+            ],
+            "doc": "The range, first and last day included; R_FALSE (and zeros) when there is none. Any pointer may be NULL."
+        },
+        "Rdate_picker_clear_selection": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "date_picker",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "No range any more: the field shows its placeholder."
+        },
+        "Rdate_picker_get_selection_instants": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "date_picker",
+                    "type": "Rid"
+                },
+                {
+                    "name": "start_utc",
+                    "type": "double *"
+                },
+                {
+                    "name": "end_utc",
+                    "type": "double *"
+                }
+            ],
+            "doc": "The range as instants of the time zone of the picker: the first\ninstant of the first day, and the first instant of the day after the\nlast one (an end excluded, so that the range holds its last day whole).\nR_FALSE (and zeros) when there is no range."
+        },
+        "Rdate_picker_set_selection_callback": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "date_picker",
+                    "type": "Rid"
+                },
+                {
+                    "name": "callback",
+                    "type": "RDateSelectionCallback"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "Rdate_picker_set_month_count": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "date_picker",
+                    "type": "Rid"
+                },
+                {
+                    "name": "months",
+                    "type": "int"
+                }
+            ],
+            "doc": "The months the calendar shows side by side, 1 to 3; 0 (default): 2 for a range, 1 for a date. Months=\"2\" in XML."
+        },
+        "Rdate_picker_get_month_count": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "date_picker",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The months the calendar shows (the default resolved)."
+        },
+        "Rdate_picker_set_selection_limits": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "date_picker",
+                    "type": "Rid"
+                },
+                {
+                    "name": "min_days",
+                    "type": "int"
+                },
+                {
+                    "name": "max_days",
+                    "type": "int"
+                }
+            ],
+            "doc": "The fewest and the most days a range chosen by the user can have,\nboth ends counted (2 days = 1 night); 0: no limit. The days that would\nbreak them cannot be clicked as the second end. MinDays, MaxDays in XML."
+        },
+        "Rdate_picker_set_placeholder": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "date_picker",
+                    "type": "Rid"
+                },
+                {
+                    "name": "text",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Shown, dimmed, while a range picker has no range; NULL: \"Start date \u2013 End date\" (Raven.DateRangePlaceholder)."
+        },
+        "Rdate_picker_add_preset": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "date_picker",
+                    "type": "Rid"
+                },
+                {
+                    "name": "label",
+                    "type": "const char *"
+                },
+                {
+                    "name": "start_year",
+                    "type": "int"
+                },
+                {
+                    "name": "start_month",
+                    "type": "int"
+                },
+                {
+                    "name": "start_day",
+                    "type": "int"
+                },
+                {
+                    "name": "end_year",
+                    "type": "int"
+                },
+                {
+                    "name": "end_month",
+                    "type": "int"
+                },
+                {
+                    "name": "end_day",
+                    "type": "int"
+                }
+            ],
+            "doc": "Adds a preset to the column at the left of the calendar: a click\nchooses its range at once. Presets=\"Today|Yesterday|Last7Days|Last30Days|ThisMonth|LastMonth\"\nin XML adds those computed from the day they are used (their names: Raven.DatePresetToday...)."
+        },
+        "Rdate_picker_clear_presets": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "date_picker",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rdate_picker_get_preset_count": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "date_picker",
+                    "type": "Rid"
+                }
+            ]
+        },
         "Rtime_picker_set_time": {
             "header": "raven_controls.h",
             "ret": "void",
@@ -27779,6 +28041,13 @@
                 "R_TABLE_COLUMN_PROGRESS"
             ]
         },
+        "RDateSelectionMode": {
+            "header": "raven_controls.h",
+            "constants": [
+                "R_DATE_SELECTION_SINGLE",
+                "R_DATE_SELECTION_RANGE"
+            ]
+        },
         "RSyntax": {
             "header": "raven_text_editor.h",
             "constants": [
@@ -29138,6 +29407,44 @@
                 },
                 {
                     "name": "day",
+                    "type": "int"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RDateSelectionCallback": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "date_picker",
+                    "type": "Rid"
+                },
+                {
+                    "name": "start_year",
+                    "type": "int"
+                },
+                {
+                    "name": "start_month",
+                    "type": "int"
+                },
+                {
+                    "name": "start_day",
+                    "type": "int"
+                },
+                {
+                    "name": "end_year",
+                    "type": "int"
+                },
+                {
+                    "name": "end_month",
+                    "type": "int"
+                },
+                {
+                    "name": "end_day",
                     "type": "int"
                 },
                 {

@@ -27,6 +27,8 @@ it('initialises headless on the null backend and reports it', function (): void 
         ->and(R_MERMAID_NONE)->toBe(0x0CF0)
         ->and(R_MERMAID_FLOWCHART)->toBe(R_MERMAID_NONE + 1)
         ->and(R_MERMAID_FIT_WIDTH)->toBe(0x0CF8)
+        ->and(R_DATE_SELECTION_SINGLE)->toBe(0x0D00)
+        ->and(R_DATE_SELECTION_RANGE)->toBe(R_DATE_SELECTION_SINGLE + 1)
         ->and(R_REMEMBER_DEFAULT)->toBe(0x0D10)
         ->and(R_REMEMBER_ALWAYS)->toBe(R_REMEMBER_DEFAULT + 1)
         ->and(R_REMEMBER_NEVER)->toBe(R_REMEMBER_ALWAYS + 1)

@@ -381,6 +381,35 @@ void raven_cb_RDateChangedCallback_0(Rid date_picker, int year, int month, int d
 	zval_ptr_dtor(&args[4]);
 }
 
+void raven_cb_RDateSelectionCallback_0(Rid date_picker, int start_year, int start_month, int start_day, int end_year, int end_month, int end_day, void * user_data)
+{
+	raven_slot *slot = user_data;
+	if (!slot || !raven_on_owner_thread()) {
+		return;
+	}
+	zval args[8], rv;
+	ZVAL_LONG(&args[0], (zend_long)date_picker);
+	ZVAL_LONG(&args[1], (zend_long)start_year);
+	ZVAL_LONG(&args[2], (zend_long)start_month);
+	ZVAL_LONG(&args[3], (zend_long)start_day);
+	ZVAL_LONG(&args[4], (zend_long)end_year);
+	ZVAL_LONG(&args[5], (zend_long)end_month);
+	ZVAL_LONG(&args[6], (zend_long)end_day);
+	ZVAL_COPY(&args[7], &slot->user_data);
+	bool invoked = raven_invoke(slot, 0, &rv, 8, args);
+	if (invoked) {
+		zval_ptr_dtor(&rv);
+	}
+	zval_ptr_dtor(&args[0]);
+	zval_ptr_dtor(&args[1]);
+	zval_ptr_dtor(&args[2]);
+	zval_ptr_dtor(&args[3]);
+	zval_ptr_dtor(&args[4]);
+	zval_ptr_dtor(&args[5]);
+	zval_ptr_dtor(&args[6]);
+	zval_ptr_dtor(&args[7]);
+}
+
 void raven_cb_RDeviceCallback_0(RDeviceResult result, const RPickedFile * files, int count, void * user_data)
 {
 	raven_slot *slot = user_data;

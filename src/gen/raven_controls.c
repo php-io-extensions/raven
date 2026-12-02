@@ -7162,6 +7162,440 @@ ZEND_FUNCTION(Rdate_picker_get_instant)
 	RETURN_DOUBLE((double)ret);
 }
 
+ZEND_FUNCTION(Rdate_picker_set_selection_mode)
+{
+	zend_long date_picker;
+	uint32_t c_date_picker;
+	zend_long mode;
+	int c_mode;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(date_picker)
+		Z_PARAM_LONG(mode)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(date_picker, 1, &c_date_picker)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(mode, 2, &c_mode)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rdate_picker_set_selection_mode(c_date_picker, (RDateSelectionMode)c_mode);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rdate_picker_get_selection_mode)
+{
+	zend_long date_picker;
+	uint32_t c_date_picker;
+	RDateSelectionMode ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(date_picker)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(date_picker, 1, &c_date_picker)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rdate_picker_get_selection_mode(c_date_picker);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rdate_picker_set_selection)
+{
+	zend_long date_picker;
+	uint32_t c_date_picker;
+	zend_long start_year;
+	int c_start_year;
+	zend_long start_month;
+	int c_start_month;
+	zend_long start_day;
+	int c_start_day;
+	zend_long end_year;
+	int c_end_year;
+	zend_long end_month;
+	int c_end_month;
+	zend_long end_day;
+	int c_end_day;
+
+	ZEND_PARSE_PARAMETERS_START(7, 7)
+		Z_PARAM_LONG(date_picker)
+		Z_PARAM_LONG(start_year)
+		Z_PARAM_LONG(start_month)
+		Z_PARAM_LONG(start_day)
+		Z_PARAM_LONG(end_year)
+		Z_PARAM_LONG(end_month)
+		Z_PARAM_LONG(end_day)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(date_picker, 1, &c_date_picker)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(start_year, 2, &c_start_year)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(start_month, 3, &c_start_month)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(start_day, 4, &c_start_day)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(end_year, 5, &c_end_year)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(end_month, 6, &c_end_month)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(end_day, 7, &c_end_day)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rdate_picker_set_selection(c_date_picker, c_start_year, c_start_month, c_start_day, c_end_year, c_end_month, c_end_day);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rdate_picker_get_selection)
+{
+	zend_long date_picker;
+	uint32_t c_date_picker;
+	zval *start_year;
+	int c_start_year = 0;
+	zval *start_month;
+	int c_start_month = 0;
+	zval *start_day;
+	int c_start_day = 0;
+	zval *end_year;
+	int c_end_year = 0;
+	zval *end_month;
+	int c_end_month = 0;
+	zval *end_day;
+	int c_end_day = 0;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(7, 7)
+		Z_PARAM_LONG(date_picker)
+		Z_PARAM_ZVAL(start_year)
+		Z_PARAM_ZVAL(start_month)
+		Z_PARAM_ZVAL(start_day)
+		Z_PARAM_ZVAL(end_year)
+		Z_PARAM_ZVAL(end_month)
+		Z_PARAM_ZVAL(end_day)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(date_picker, 1, &c_date_picker)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rdate_picker_get_selection(c_date_picker, &c_start_year, &c_start_month, &c_start_day, &c_end_year, &c_end_month, &c_end_day);
+	raven_leave();
+	ZEND_TRY_ASSIGN_REF_LONG(start_year, (zend_long)c_start_year);
+	ZEND_TRY_ASSIGN_REF_LONG(start_month, (zend_long)c_start_month);
+	ZEND_TRY_ASSIGN_REF_LONG(start_day, (zend_long)c_start_day);
+	ZEND_TRY_ASSIGN_REF_LONG(end_year, (zend_long)c_end_year);
+	ZEND_TRY_ASSIGN_REF_LONG(end_month, (zend_long)c_end_month);
+	ZEND_TRY_ASSIGN_REF_LONG(end_day, (zend_long)c_end_day);
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rdate_picker_clear_selection)
+{
+	zend_long date_picker;
+	uint32_t c_date_picker;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(date_picker)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(date_picker, 1, &c_date_picker)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rdate_picker_clear_selection(c_date_picker);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rdate_picker_get_selection_instants)
+{
+	zend_long date_picker;
+	uint32_t c_date_picker;
+	zval *start_utc;
+	double c_start_utc = 0;
+	zval *end_utc;
+	double c_end_utc = 0;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(date_picker)
+		Z_PARAM_ZVAL(start_utc)
+		Z_PARAM_ZVAL(end_utc)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(date_picker, 1, &c_date_picker)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rdate_picker_get_selection_instants(c_date_picker, &c_start_utc, &c_end_utc);
+	raven_leave();
+	ZEND_TRY_ASSIGN_REF_DOUBLE(start_utc, (double)c_start_utc);
+	ZEND_TRY_ASSIGN_REF_DOUBLE(end_utc, (double)c_end_utc);
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rdate_picker_set_selection_callback)
+{
+	zend_long date_picker;
+	uint32_t c_date_picker;
+	zend_fcall_info fci_callback = empty_fcall_info;
+	zend_fcall_info_cache fcc_callback = empty_fcall_info_cache;
+	zval *user_data;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(date_picker)
+		Z_PARAM_FUNC_OR_NULL(fci_callback, fcc_callback)
+		Z_PARAM_ZVAL(user_data)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(date_picker, 1, &c_date_picker)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_owner_check()) {
+		RETURN_THROWS();
+	}
+	raven_slot *slot = raven_slot_new(ZEND_FCI_INITIALIZED(fci_callback) ? &fci_callback.function_name : NULL, NULL, user_data, c_date_picker);
+	zend_string *key = raven_slot_key("Rdate_picker_set_selection_callback", 1, (unsigned long)c_date_picker);
+	raven_slot_register(key, slot);
+	zend_string_release(key);
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rdate_picker_set_selection_callback(c_date_picker, ZEND_FCI_INITIALIZED(fci_callback) ? raven_cb_RDateSelectionCallback_0 : NULL, slot);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rdate_picker_set_month_count)
+{
+	zend_long date_picker;
+	uint32_t c_date_picker;
+	zend_long months;
+	int c_months;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(date_picker)
+		Z_PARAM_LONG(months)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(date_picker, 1, &c_date_picker)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(months, 2, &c_months)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rdate_picker_set_month_count(c_date_picker, c_months);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rdate_picker_get_month_count)
+{
+	zend_long date_picker;
+	uint32_t c_date_picker;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(date_picker)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(date_picker, 1, &c_date_picker)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rdate_picker_get_month_count(c_date_picker);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rdate_picker_set_selection_limits)
+{
+	zend_long date_picker;
+	uint32_t c_date_picker;
+	zend_long min_days;
+	int c_min_days;
+	zend_long max_days;
+	int c_max_days;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(date_picker)
+		Z_PARAM_LONG(min_days)
+		Z_PARAM_LONG(max_days)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(date_picker, 1, &c_date_picker)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(min_days, 2, &c_min_days)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(max_days, 3, &c_max_days)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rdate_picker_set_selection_limits(c_date_picker, c_min_days, c_max_days);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rdate_picker_set_placeholder)
+{
+	zend_long date_picker;
+	uint32_t c_date_picker;
+	zend_string *text = NULL;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(date_picker)
+		Z_PARAM_STR_OR_NULL(text)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(date_picker, 1, &c_date_picker)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rdate_picker_set_placeholder(c_date_picker, text ? ZSTR_VAL(text) : NULL);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rdate_picker_add_preset)
+{
+	zend_long date_picker;
+	uint32_t c_date_picker;
+	zend_string *label = NULL;
+	zend_long start_year;
+	int c_start_year;
+	zend_long start_month;
+	int c_start_month;
+	zend_long start_day;
+	int c_start_day;
+	zend_long end_year;
+	int c_end_year;
+	zend_long end_month;
+	int c_end_month;
+	zend_long end_day;
+	int c_end_day;
+
+	ZEND_PARSE_PARAMETERS_START(8, 8)
+		Z_PARAM_LONG(date_picker)
+		Z_PARAM_STR_OR_NULL(label)
+		Z_PARAM_LONG(start_year)
+		Z_PARAM_LONG(start_month)
+		Z_PARAM_LONG(start_day)
+		Z_PARAM_LONG(end_year)
+		Z_PARAM_LONG(end_month)
+		Z_PARAM_LONG(end_day)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(date_picker, 1, &c_date_picker)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(start_year, 3, &c_start_year)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(start_month, 4, &c_start_month)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(start_day, 5, &c_start_day)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(end_year, 6, &c_end_year)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(end_month, 7, &c_end_month)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(end_day, 8, &c_end_day)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rdate_picker_add_preset(c_date_picker, label ? ZSTR_VAL(label) : NULL, c_start_year, c_start_month, c_start_day, c_end_year, c_end_month, c_end_day);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rdate_picker_clear_presets)
+{
+	zend_long date_picker;
+	uint32_t c_date_picker;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(date_picker)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(date_picker, 1, &c_date_picker)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rdate_picker_clear_presets(c_date_picker);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rdate_picker_get_preset_count)
+{
+	zend_long date_picker;
+	uint32_t c_date_picker;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(date_picker)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(date_picker, 1, &c_date_picker)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rdate_picker_get_preset_count(c_date_picker);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
 ZEND_FUNCTION(Rtime_picker_set_time)
 {
 	zend_long time_picker;

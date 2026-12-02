@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-02
+
+* **Synced**: Raven main `0151adfbe5eee222376fe10a91ad190cf1bdac1f` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,677 `RAVEN_API` functions, 1,672 bound (1,649 generated, 23 manual). PR #305 (vanedaltro/feat/date-range-picker): DatePicker range selection (`Rdate_picker_set_selection_mode`, `Rdate_picker_set_selection`, `RDateSelectionCallback`, presets, month count, MinDays/MaxDays). `config.m4` unchanged (no new library sources). All 14 new functions generated; no new manuals. Suite 85 passed (870 assertions).
+
 ## 2026-12-01
 
 * **Synced**: Raven main `f79f60ea1cf40e4442a2108b57370b79a642cd2e` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,663 `RAVEN_API` functions, 1,658 bound (1,635 generated, 23 manual). PR #311 (vanedaltro/feat/window-state, closes #310): remembered windows and layout (`Rapp_set_id`, `Rwindow_set_remember`, `Rstate_*`, `RRemember`), plus platform monitors/normal bounds/frames (`488e9aa`). `config.m4` compiles `src/widget/window_state.c`. All 15 new functions generated; no new manuals. Suite 81 passed (823 assertions).
