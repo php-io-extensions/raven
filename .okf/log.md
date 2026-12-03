@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03
+
+* **Synced**: Raven main `8c580a7d02d607d7a8a6f33424193feb03ae43fd` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,708 `RAVEN_API` functions, 1,703 bound (1,680 generated, 23 manual). PR #289 (vanedaltro/feat/tree-table): `R_WIDGET_TREE_TABLE`, `Rtree_table_*` (add/insert/remove/move node, expand, virtual four-callback trees, XML `TreeTable`). `config.m4` compiles `src/widgets/tree_table.c`. Generator: slots hold up to eight callables (`raven_slot_new_n`) so `Rtree_table_set_virtual` is generated. All 31 new functions generated; no new manuals. Suite 89 passed (966 assertions).
+
 ## 2026-12-02
 
 * **Synced**: Raven main `0151adfbe5eee222376fe10a91ad190cf1bdac1f` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,677 `RAVEN_API` functions, 1,672 bound (1,649 generated, 23 manual). PR #305 (vanedaltro/feat/date-range-picker): DatePicker range selection (`Rdate_picker_set_selection_mode`, `Rdate_picker_set_selection`, `RDateSelectionCallback`, presets, month count, MinDays/MaxDays). `config.m4` unchanged (no new library sources). All 14 new functions generated; no new manuals. Suite 85 passed (870 assertions).

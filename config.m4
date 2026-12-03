@@ -65,7 +65,7 @@ if test "$PHP_RAVEN" != "no"; then
     src/widgets/menu.c src/widgets/progress_bar.c src/widgets/slider.c src/widgets/spin_box.c \
     src/widgets/syntax.c src/widgets/text_editor.c src/widgets/header_bar.c src/widgets/file_browser.c \
     src/widgets/dialogs.c src/widgets/dock_area.c src/widgets/island.c src/widgets/text_input.c \
-    src/widgets/tree_view.c src/widgets/viewport.c src/widgets/table.c src/widgets/date_picker.c \
+    src/widgets/tree_view.c src/widgets/viewport.c src/widgets/table.c src/widgets/tree_table.c src/widgets/date_picker.c \
     src/widgets/time_picker.c src/widgets/toast.c src/widgets/breadcrumb.c src/widgets/rating.c \
     src/widgets/pagination.c src/widgets/plot.c src/widgets/pdf_view.c \
     src/widgets/chart.c src/widgets/map_view.c src/widgets/carousel.c \

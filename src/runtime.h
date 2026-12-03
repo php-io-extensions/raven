@@ -80,16 +80,19 @@ bool raven_arg_strings(HashTable *ht, uint32_t arg_num, int count, const char **
 bool raven_arg_structs(HashTable *ht, uint32_t arg_num, int count, const raven_struct *s, void **out, raven_arena *arena);
 
 /* ------------------------------------------------------------------------------------------------
- * Held callables. A slot keeps one or two callables and the user data of one Raven registration;
- * its address is the user_data Raven gets back.
+ * Held callables. A slot keeps up to RAVEN_SLOT_FNS callables and the user data of one Raven
+ * registration; its address is the user_data Raven gets back. Two is the usual setter
+ * (Rxml_register_widget_class); four is Rtree_table_set_virtual.
  * --------------------------------------------------------------------------------------------- */
+
+#define RAVEN_SLOT_FNS 8
 
 typedef struct raven_slot {
 	uint32_t refcount;
 	Rid owner;                   /* the Rid the registration belongs to; 0: global */
 	zend_string *key;            /* NULL until registered */
-	zval fn[2];
-	zend_fcall_info_cache fcc[2];
+	zval fn[RAVEN_SLOT_FNS];
+	zend_fcall_info_cache fcc[RAVEN_SLOT_FNS];
 	zval user_data;
 	zend_string *ret_str;        /* the last string a callable returned, kept for Raven */
 	zval keep;                   /* the last object a callable filled, kept for Raven */
@@ -97,8 +100,11 @@ typedef struct raven_slot {
 	bool once;                   /* removed from the table after its callable ran */
 } raven_slot;
 
-/* A slot for the callables (either may be NULL); NULL when both are (the registration is cleared). */
+/* A slot for the callables (any may be NULL); NULL when every callable is (the registration is
+ * cleared). raven_slot_new is the two-callable form the generator uses for one- and two-callback
+ * setters. raven_slot_new_n holds n callables (n <= RAVEN_SLOT_FNS). */
 raven_slot *raven_slot_new(zval *fn0, zval *fn1, zval *user_data, Rid owner);
+raven_slot *raven_slot_new_n(uint32_t n, zval **fns, zval *user_data, Rid owner);
 /* Puts `slot` in the table under `key`, releasing what was there. slot NULL removes the key. */
 void raven_slot_register(zend_string *key, raven_slot *slot);
 void raven_slot_addref(raven_slot *slot);

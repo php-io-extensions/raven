@@ -570,18 +570,27 @@ void raven_owner_release(void)
  * Slots
  * --------------------------------------------------------------------------------------------- */
 
-raven_slot *raven_slot_new(zval *fn0, zval *fn1, zval *user_data, Rid owner)
+raven_slot *raven_slot_new_n(uint32_t n, zval **fns, zval *user_data, Rid owner)
 {
-	if ((!fn0 || Z_TYPE_P(fn0) == IS_NULL) && (!fn1 || Z_TYPE_P(fn1) == IS_NULL)) {
+	if (n > RAVEN_SLOT_FNS) {
+		n = RAVEN_SLOT_FNS;
+	}
+	int any = 0;
+	for (uint32_t i = 0; i < n; i++) {
+		if (fns[i] && Z_TYPE_P(fns[i]) != IS_NULL) {
+			any = 1;
+			break;
+		}
+	}
+	if (!any) {
 		return NULL;
 	}
 	raven_slot *slot = ecalloc(1, sizeof(*slot));
 	slot->refcount = 1;
 	slot->owner = owner;
-	zval *fns[2] = {fn0, fn1};
-	for (int i = 0; i < 2; i++) {
+	for (int i = 0; i < RAVEN_SLOT_FNS; i++) {
 		ZVAL_UNDEF(&slot->fn[i]);
-		if (fns[i] && Z_TYPE_P(fns[i]) != IS_NULL) {
+		if ((uint32_t)i < n && fns[i] && Z_TYPE_P(fns[i]) != IS_NULL) {
 			ZVAL_COPY(&slot->fn[i], fns[i]);
 			zend_is_callable_ex(&slot->fn[i], NULL, 0, NULL, &slot->fcc[i], NULL);
 		}
@@ -596,6 +605,12 @@ raven_slot *raven_slot_new(zval *fn0, zval *fn1, zval *user_data, Rid owner)
 	return slot;
 }
 
+raven_slot *raven_slot_new(zval *fn0, zval *fn1, zval *user_data, Rid owner)
+{
+	zval *fns[2] = {fn0, fn1};
+	return raven_slot_new_n(2, fns, user_data, owner);
+}
+
 void raven_slot_addref(raven_slot *slot)
 {
 	slot->refcount++;
@@ -606,7 +621,7 @@ void raven_slot_release(raven_slot *slot)
 	if (!slot || --slot->refcount > 0) {
 		return;
 	}
-	for (int i = 0; i < 2; i++) {
+	for (int i = 0; i < RAVEN_SLOT_FNS; i++) {
 		zval_ptr_dtor(&slot->fn[i]);
 	}
 	zval_ptr_dtor(&slot->user_data);
@@ -665,7 +680,7 @@ zend_string *raven_slot_key_str(const char *function, const char *name)
 bool raven_invoke(raven_slot *slot, int which, zval *retval, uint32_t argc, zval *argv)
 {
 	ZVAL_UNDEF(retval);
-	if (RAVEN_G(ending) || EG(exception) || Z_ISUNDEF(slot->fn[which])) {
+	if (which < 0 || which >= RAVEN_SLOT_FNS || RAVEN_G(ending) || EG(exception) || Z_ISUNDEF(slot->fn[which])) {
 		return false;
 	}
 	raven_slot_addref(slot);

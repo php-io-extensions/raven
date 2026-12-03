@@ -1591,6 +1591,162 @@ function Rtable_is_cell_checked(int $table, int $row, int $column): int {}
 function Rtable_set_cell_checked(int $table, int $row, int $column, int $checked): void {}
 
 /**
+ * Adds a node at the end of the children of `parent` (0: the top
+ * level), with its cells separated by '|' as in Rtable_add_row (NULL:
+ * empty). return The number naming the node (> 0), or 0 on error.
+ */
+function Rtree_table_add_node(int $tree_table, int $parent, ?string $cells): int {}
+
+/**
+ * Adds a node among the children of `parent` at `index` (from 0; -1 or past the end: last).
+ */
+function Rtree_table_insert_node(int $tree_table, int $parent, int $index, ?string $cells): int {}
+
+/**
+ * Removes a node and every node under it.
+ */
+function Rtree_table_remove_node(int $tree_table, int $node): void {}
+
+/**
+ * Moves a node, with its subtree, among the children of `parent` at
+ * `index` (-1: last). A node cannot go under itself. return R_TRUE when moved.
+ */
+function Rtree_table_move_node(int $tree_table, int $node, int $parent, int $index): int {}
+
+/**
+ * R_TRUE for a node of the tree table (0, the root, included). Virtual: a node expanded or shown.
+ */
+function Rtree_table_is_node_valid(int $tree_table, int $node): int {}
+
+/**
+ * Stored nodes, shown or not (the root not counted).
+ */
+function Rtree_table_get_node_count(int $tree_table): int {}
+
+/**
+ * The parent of a node (0 at the top level), -1 for none. Virtual: of a node expanded or shown.
+ */
+function Rtree_table_get_parent(int $tree_table, int $node): int {}
+
+/**
+ * Children of a node (0: the top-level nodes). Virtual: asks the application.
+ */
+function Rtree_table_get_child_count(int $tree_table, int $node): int {}
+
+/**
+ * The child of a node at `index`, or 0. Virtual: asks the application.
+ */
+function Rtree_table_get_child(int $tree_table, int $node, int $index): int {}
+
+/**
+ * Level of a node: 0 at the top, -1 for none. Virtual: of a node expanded or shown.
+ */
+function Rtree_table_get_depth(int $tree_table, int $node): int {}
+
+/**
+ * The text of a cell of a stored node, shown or not.
+ */
+function Rtree_table_set_node_cell(int $tree_table, int $node, int $column, ?string $text): void {}
+
+/**
+ * The text of a cell of a node (virtual: asks the application). "" for none.
+ */
+function Rtree_table_get_node_cell(int $tree_table, int $node, int $column): ?string {}
+
+/**
+ * An icon before the text of the first column (Ricon_get("folder"), any texture), R_INVALID_ID for none.
+ */
+function Rtree_table_set_node_icon(int $tree_table, int $node, int $texture): void {}
+
+function Rtree_table_get_node_icon(int $tree_table, int $node): int {}
+
+/**
+ * A stored node shows a chevron before it has children
+ * (HasChildren="true"): opening it calls the expanded callback, where the
+ * application adds them (now, or later when they are loaded).
+ */
+function Rtree_table_set_node_has_children(int $tree_table, int $node, int $has_children): void {}
+
+/**
+ * Opens or closes a node (a node inside a closed one keeps the state it is given).
+ */
+function Rtree_table_set_expanded(int $tree_table, int $node, int $expanded): void {}
+
+function Rtree_table_is_expanded(int $tree_table, int $node): int {}
+
+/**
+ * Opens a node and every node under it (0: the whole tree). Virtual: asks for every node under it.
+ */
+function Rtree_table_expand_all(int $tree_table, int $node): void {}
+
+/**
+ * Closes a node and every node under it (0: the whole tree).
+ */
+function Rtree_table_collapse_all(int $tree_table, int $node): void {}
+
+/**
+ * The node shown at a row, 0 for none.
+ */
+function Rtree_table_get_row_node(int $tree_table, int $row): int {}
+
+/**
+ * The row a node is shown at, -1 when it is inside a closed node (or does not exist).
+ */
+function Rtree_table_get_node_row(int $tree_table, int $node): int {}
+
+/**
+ * Opens the parents of a stored node and scrolls to it.
+ */
+function Rtree_table_reveal_node(int $tree_table, int $node): void {}
+
+/**
+ * Reveals a node and makes it the selection (0: none); the selection callback is not called.
+ */
+function Rtree_table_select_node(int $tree_table, int $node): void {}
+
+/**
+ * The node of the selected row (the last one clicked in multiple selection), 0 for none.
+ */
+function Rtree_table_get_selected_node(int $tree_table): int {}
+
+/**
+ * Called when the user or the application opens or closes a node (lazy loading).
+ */
+function Rtree_table_set_expanded_callback(int $tree_table, ?callable $callback, mixed $user_data): void {}
+
+/**
+ * Makes the tree virtual: the stored nodes are removed and the
+ * application gives the tree with the callbacks, asked for the rows
+ * drawn only. `has_children` may be NULL (the count is asked then).
+ * `child_count` NULL makes the tree stored again, empty.
+ */
+function Rtree_table_set_virtual(int $tree_table, ?callable $child_count, ?callable $child, ?callable $has_children, ?callable $cell_text, mixed $user_data): void {}
+
+/**
+ * Virtual tree: the icons of the nodes.
+ */
+function Rtree_table_set_icon_callback(int $tree_table, ?callable $callback, mixed $user_data): void {}
+
+/**
+ * Virtual tree: the children of `node` changed (0: anything, after a
+ * sort for instance). Their counts are asked again; the nodes that were
+ * open stay open, found again by their numbers.
+ */
+function Rtree_table_refresh(int $tree_table, int $node): void {}
+
+/**
+ * Vertical lines that join the children of a node (GuideLines="true").
+ */
+function Rtree_table_set_guide_lines(int $tree_table, int $visible): void {}
+
+function Rtree_table_get_guide_lines(int $tree_table): int {}
+
+/**
+ * Typing the first letters of a name goes to it (TypeSearch, on by default).
+ */
+function Rtree_table_set_type_search(int $tree_table, int $enabled): void {}
+
+/**
  * Sets the date (today when the picker is created). An invalid date is refused.
  */
 function Rdate_picker_set_date(int $date_picker, int $year, int $month, int $day): void {}

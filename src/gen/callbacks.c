@@ -2120,6 +2120,151 @@ void raven_cb_RTreeEventCallback_0(Rid tree_view, Rid item, void * user_data)
 	zval_ptr_dtor(&args[2]);
 }
 
+int raven_cb_RTreeTableChildCallback_1(Rid tree_table, int parent, int index, void * user_data)
+{
+	raven_slot *slot = user_data;
+	if (!slot || !raven_on_owner_thread()) {
+		return 0;
+	}
+	int result = 0;
+	zval args[4], rv;
+	ZVAL_LONG(&args[0], (zend_long)tree_table);
+	ZVAL_LONG(&args[1], (zend_long)parent);
+	ZVAL_LONG(&args[2], (zend_long)index);
+	ZVAL_COPY(&args[3], &slot->user_data);
+	bool invoked = raven_invoke(slot, 1, &rv, 4, args);
+	if (invoked) {
+		result = (int)raven_return_long(&rv, "RTreeTableChildCallback");
+	}
+	if (invoked) {
+		zval_ptr_dtor(&rv);
+	}
+	zval_ptr_dtor(&args[0]);
+	zval_ptr_dtor(&args[1]);
+	zval_ptr_dtor(&args[2]);
+	zval_ptr_dtor(&args[3]);
+	return result;
+}
+
+int raven_cb_RTreeTableChildCountCallback_0(Rid tree_table, int node, void * user_data)
+{
+	raven_slot *slot = user_data;
+	if (!slot || !raven_on_owner_thread()) {
+		return 0;
+	}
+	int result = 0;
+	zval args[3], rv;
+	ZVAL_LONG(&args[0], (zend_long)tree_table);
+	ZVAL_LONG(&args[1], (zend_long)node);
+	ZVAL_COPY(&args[2], &slot->user_data);
+	bool invoked = raven_invoke(slot, 0, &rv, 3, args);
+	if (invoked) {
+		result = (int)raven_return_long(&rv, "RTreeTableChildCountCallback");
+	}
+	if (invoked) {
+		zval_ptr_dtor(&rv);
+	}
+	zval_ptr_dtor(&args[0]);
+	zval_ptr_dtor(&args[1]);
+	zval_ptr_dtor(&args[2]);
+	return result;
+}
+
+void raven_cb_RTreeTableExpandCallback_0(Rid tree_table, int node, int expanded, void * user_data)
+{
+	raven_slot *slot = user_data;
+	if (!slot || !raven_on_owner_thread()) {
+		return;
+	}
+	zval args[4], rv;
+	ZVAL_LONG(&args[0], (zend_long)tree_table);
+	ZVAL_LONG(&args[1], (zend_long)node);
+	ZVAL_LONG(&args[2], (zend_long)expanded);
+	ZVAL_COPY(&args[3], &slot->user_data);
+	bool invoked = raven_invoke(slot, 0, &rv, 4, args);
+	if (invoked) {
+		zval_ptr_dtor(&rv);
+	}
+	zval_ptr_dtor(&args[0]);
+	zval_ptr_dtor(&args[1]);
+	zval_ptr_dtor(&args[2]);
+	zval_ptr_dtor(&args[3]);
+}
+
+int raven_cb_RTreeTableHasChildrenCallback_2(Rid tree_table, int node, void * user_data)
+{
+	raven_slot *slot = user_data;
+	if (!slot || !raven_on_owner_thread()) {
+		return 0;
+	}
+	int result = 0;
+	zval args[3], rv;
+	ZVAL_LONG(&args[0], (zend_long)tree_table);
+	ZVAL_LONG(&args[1], (zend_long)node);
+	ZVAL_COPY(&args[2], &slot->user_data);
+	bool invoked = raven_invoke(slot, 2, &rv, 3, args);
+	if (invoked) {
+		result = (int)raven_return_long(&rv, "RTreeTableHasChildrenCallback");
+	}
+	if (invoked) {
+		zval_ptr_dtor(&rv);
+	}
+	zval_ptr_dtor(&args[0]);
+	zval_ptr_dtor(&args[1]);
+	zval_ptr_dtor(&args[2]);
+	return result;
+}
+
+Rid raven_cb_RTreeTableNodeIconCallback_0(Rid tree_table, int node, void * user_data)
+{
+	raven_slot *slot = user_data;
+	if (!slot || !raven_on_owner_thread()) {
+		return 0;
+	}
+	Rid result = 0;
+	zval args[3], rv;
+	ZVAL_LONG(&args[0], (zend_long)tree_table);
+	ZVAL_LONG(&args[1], (zend_long)node);
+	ZVAL_COPY(&args[2], &slot->user_data);
+	bool invoked = raven_invoke(slot, 0, &rv, 3, args);
+	if (invoked) {
+		result = (Rid)raven_return_long(&rv, "RTreeTableNodeIconCallback");
+	}
+	if (invoked) {
+		zval_ptr_dtor(&rv);
+	}
+	zval_ptr_dtor(&args[0]);
+	zval_ptr_dtor(&args[1]);
+	zval_ptr_dtor(&args[2]);
+	return result;
+}
+
+const char * raven_cb_RTreeTableNodeTextCallback_3(Rid tree_table, int node, int column, void * user_data)
+{
+	raven_slot *slot = user_data;
+	if (!slot || !raven_on_owner_thread()) {
+		return NULL;
+	}
+	const char * result = 0;
+	zval args[4], rv;
+	ZVAL_LONG(&args[0], (zend_long)tree_table);
+	ZVAL_LONG(&args[1], (zend_long)node);
+	ZVAL_LONG(&args[2], (zend_long)column);
+	ZVAL_COPY(&args[3], &slot->user_data);
+	bool invoked = raven_invoke(slot, 3, &rv, 4, args);
+	if (invoked) {
+		result = raven_slot_return_string(slot, &rv, "RTreeTableNodeTextCallback");
+	}
+	if (invoked) {
+		zval_ptr_dtor(&rv);
+	}
+	zval_ptr_dtor(&args[0]);
+	zval_ptr_dtor(&args[1]);
+	zval_ptr_dtor(&args[2]);
+	zval_ptr_dtor(&args[3]);
+	return result;
+}
+
 void raven_cb_RViewportResizeCallback_0(Rid viewport, int width, int height, void * user_data)
 {
 	raven_slot *slot = user_data;

@@ -99,6 +99,12 @@ int raven_cb_RTouchCallback_0(Rid widget, const RTouchEvent * event, void * user
 void raven_cb_RTrayClickedCallback_0(Rid tray, RMouseButton button, void * user_data);
 void raven_cb_RTreeContextCallback_0(Rid tree_view, Rid item, float x, float y, void * user_data);
 void raven_cb_RTreeEventCallback_0(Rid tree_view, Rid item, void * user_data);
+int raven_cb_RTreeTableChildCallback_1(Rid tree_table, int parent, int index, void * user_data);
+int raven_cb_RTreeTableChildCountCallback_0(Rid tree_table, int node, void * user_data);
+void raven_cb_RTreeTableExpandCallback_0(Rid tree_table, int node, int expanded, void * user_data);
+int raven_cb_RTreeTableHasChildrenCallback_2(Rid tree_table, int node, void * user_data);
+Rid raven_cb_RTreeTableNodeIconCallback_0(Rid tree_table, int node, void * user_data);
+const char * raven_cb_RTreeTableNodeTextCallback_3(Rid tree_table, int node, int column, void * user_data);
 void raven_cb_RViewportResizeCallback_0(Rid viewport, int width, int height, void * user_data);
 void raven_cb_RWidgetDestroyCallback_0(Rid widget, void * user_data);
 int raven_cb_RWidgetEventCallback_0(Rid widget, const REvent * event, void * user_data);

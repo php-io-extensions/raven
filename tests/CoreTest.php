@@ -24,6 +24,7 @@ it('initialises headless on the null backend and reports it', function (): void 
         ->and(R_WIDGET_SYSTEM_WEB_VIEW)->toBe(R_WIDGET_CAROUSEL + 1)
         ->and(R_WIDGET_DIFF_VIEW)->toBe(R_WIDGET_SYSTEM_WEB_VIEW + 1)
         ->and(R_WIDGET_MERMAID_VIEW)->toBe(R_WIDGET_DIFF_VIEW + 1)
+        ->and(R_WIDGET_TREE_TABLE)->toBe(R_WIDGET_MERMAID_VIEW + 1)
         ->and(R_MERMAID_NONE)->toBe(0x0CF0)
         ->and(R_MERMAID_FLOWCHART)->toBe(R_MERMAID_NONE + 1)
         ->and(R_MERMAID_FIT_WIDTH)->toBe(0x0CF8)

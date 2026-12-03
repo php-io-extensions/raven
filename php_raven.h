@@ -6,8 +6,8 @@ extern zend_module_entry raven_module_entry;
 
 #define PHP_RAVEN_VERSION "0.11.0"
 
-/* Raven main 0151adf (library 0.3.1). Vendored unchanged. */
-#define PHP_RAVEN_UPSTREAM_COMMIT "0151adfbe5eee222376fe10a91ad190cf1bdac1f"
+/* Raven main 8c580a7 (library 0.3.1). Vendored unchanged. */
+#define PHP_RAVEN_UPSTREAM_COMMIT "8c580a7d02d607d7a8a6f33424193feb03ae43fd"
 
 /* Khronos Vulkan-Headers tag v1.3.290, the tag Raven's CMake fetches when no Vulkan SDK is found. */
 #define PHP_RAVEN_VULKAN_HEADERS_COMMIT "b379292b2ab6df5771ba9870d53cf8b2c9295daf"

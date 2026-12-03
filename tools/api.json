@@ -10342,6 +10342,528 @@
             ],
             "doc": "Stored rows: writes \"1\" or \"0\" in the cell (no callback is called)."
         },
+        "Rtree_table_add_node": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "parent",
+                    "type": "int"
+                },
+                {
+                    "name": "cells",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Adds a node at the end of the children of `parent` (0: the top\nlevel), with its cells separated by '|' as in Rtable_add_row (NULL:\nempty). return The number naming the node (> 0), or 0 on error."
+        },
+        "Rtree_table_insert_node": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "parent",
+                    "type": "int"
+                },
+                {
+                    "name": "index",
+                    "type": "int"
+                },
+                {
+                    "name": "cells",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Adds a node among the children of `parent` at `index` (from 0; -1 or past the end: last)."
+        },
+        "Rtree_table_remove_node": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "Removes a node and every node under it."
+        },
+        "Rtree_table_move_node": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "parent",
+                    "type": "int"
+                },
+                {
+                    "name": "index",
+                    "type": "int"
+                }
+            ],
+            "doc": "Moves a node, with its subtree, among the children of `parent` at\n`index` (-1: last). A node cannot go under itself. return R_TRUE when moved."
+        },
+        "Rtree_table_is_node_valid": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "R_TRUE for a node of the tree table (0, the root, included). Virtual: a node expanded or shown."
+        },
+        "Rtree_table_get_node_count": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Stored nodes, shown or not (the root not counted)."
+        },
+        "Rtree_table_get_parent": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "The parent of a node (0 at the top level), -1 for none. Virtual: of a node expanded or shown."
+        },
+        "Rtree_table_get_child_count": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "Children of a node (0: the top-level nodes). Virtual: asks the application."
+        },
+        "Rtree_table_get_child": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "index",
+                    "type": "int"
+                }
+            ],
+            "doc": "The child of a node at `index`, or 0. Virtual: asks the application."
+        },
+        "Rtree_table_get_depth": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "Level of a node: 0 at the top, -1 for none. Virtual: of a node expanded or shown."
+        },
+        "Rtree_table_set_node_cell": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "column",
+                    "type": "int"
+                },
+                {
+                    "name": "text",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "The text of a cell of a stored node, shown or not."
+        },
+        "Rtree_table_get_node_cell": {
+            "header": "raven_controls.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "column",
+                    "type": "int"
+                }
+            ],
+            "doc": "The text of a cell of a node (virtual: asks the application). \"\" for none."
+        },
+        "Rtree_table_set_node_icon": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "texture",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "An icon before the text of the first column (Ricon_get(\"folder\"), any texture), R_INVALID_ID for none."
+        },
+        "Rtree_table_get_node_icon": {
+            "header": "raven_controls.h",
+            "ret": "Rid",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ]
+        },
+        "Rtree_table_set_node_has_children": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "has_children",
+                    "type": "int"
+                }
+            ],
+            "doc": "A stored node shows a chevron before it has children\n(HasChildren=\"true\"): opening it calls the expanded callback, where the\napplication adds them (now, or later when they are loaded)."
+        },
+        "Rtree_table_set_expanded": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "expanded",
+                    "type": "int"
+                }
+            ],
+            "doc": "Opens or closes a node (a node inside a closed one keeps the state it is given)."
+        },
+        "Rtree_table_is_expanded": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ]
+        },
+        "Rtree_table_expand_all": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "Opens a node and every node under it (0: the whole tree). Virtual: asks for every node under it."
+        },
+        "Rtree_table_collapse_all": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "Closes a node and every node under it (0: the whole tree)."
+        },
+        "Rtree_table_get_row_node": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "row",
+                    "type": "int"
+                }
+            ],
+            "doc": "The node shown at a row, 0 for none."
+        },
+        "Rtree_table_get_node_row": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "The row a node is shown at, -1 when it is inside a closed node (or does not exist)."
+        },
+        "Rtree_table_reveal_node": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "Opens the parents of a stored node and scrolls to it."
+        },
+        "Rtree_table_select_node": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "Reveals a node and makes it the selection (0: none); the selection callback is not called."
+        },
+        "Rtree_table_get_selected_node": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The node of the selected row (the last one clicked in multiple selection), 0 for none."
+        },
+        "Rtree_table_set_expanded_callback": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "callback",
+                    "type": "RTreeTableExpandCallback"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ],
+            "doc": "Called when the user or the application opens or closes a node (lazy loading)."
+        },
+        "Rtree_table_set_virtual": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "child_count",
+                    "type": "RTreeTableChildCountCallback"
+                },
+                {
+                    "name": "child",
+                    "type": "RTreeTableChildCallback"
+                },
+                {
+                    "name": "has_children",
+                    "type": "RTreeTableHasChildrenCallback"
+                },
+                {
+                    "name": "cell_text",
+                    "type": "RTreeTableNodeTextCallback"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ],
+            "doc": "Makes the tree virtual: the stored nodes are removed and the\napplication gives the tree with the callbacks, asked for the rows\ndrawn only. `has_children` may be NULL (the count is asked then).\n`child_count` NULL makes the tree stored again, empty."
+        },
+        "Rtree_table_set_icon_callback": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "callback",
+                    "type": "RTreeTableNodeIconCallback"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ],
+            "doc": "Virtual tree: the icons of the nodes."
+        },
+        "Rtree_table_refresh": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "Virtual tree: the children of `node` changed (0: anything, after a\nsort for instance). Their counts are asked again; the nodes that were\nopen stay open, found again by their numbers."
+        },
+        "Rtree_table_set_guide_lines": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "visible",
+                    "type": "int"
+                }
+            ],
+            "doc": "Vertical lines that join the children of a node (GuideLines=\"true\")."
+        },
+        "Rtree_table_get_guide_lines": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rtree_table_set_type_search": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "enabled",
+                    "type": "int"
+                }
+            ],
+            "doc": "Typing the first letters of a name goes to it (TypeSearch, on by default)."
+        },
         "Rdate_picker_set_date": {
             "header": "raven_controls.h",
             "ret": "void",
@@ -27766,6 +28288,7 @@
                 "R_WIDGET_SYSTEM_WEB_VIEW",
                 "R_WIDGET_DIFF_VIEW",
                 "R_WIDGET_MERMAID_VIEW",
+                "R_WIDGET_TREE_TABLE",
                 "R_WIDGET_LAST_"
             ]
         },
@@ -29382,6 +29905,126 @@
                 {
                     "name": "text",
                     "type": "const char *"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RTreeTableExpandCallback": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "expanded",
+                    "type": "int"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RTreeTableChildCountCallback": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RTreeTableChildCallback": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "parent",
+                    "type": "int"
+                },
+                {
+                    "name": "index",
+                    "type": "int"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RTreeTableHasChildrenCallback": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RTreeTableNodeTextCallback": {
+            "header": "raven_controls.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "column",
+                    "type": "int"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RTreeTableNodeIconCallback": {
+            "header": "raven_controls.h",
+            "ret": "Rid",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
                 },
                 {
                     "name": "user_data",

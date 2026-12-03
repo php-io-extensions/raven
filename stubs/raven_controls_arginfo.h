@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 053633fef68af913ac2044ae9b06d36dc912bcd4 */
+ * Stub hash: ed636b97263dd8df0a2f9a6016ed0ca5d93a48cc */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rlabel_create, 0, 1, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, text, IS_STRING, 1)
@@ -1105,6 +1105,135 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtable_set_cell_checked, 0, 4, I
 	ZEND_ARG_TYPE_INFO(0, row, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, column, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, checked, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_add_node, 0, 3, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, parent, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, cells, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_insert_node, 0, 4, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, parent, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, cells, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_remove_node, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_move_node, 0, 4, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, parent, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_is_node_valid, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_get_node_count, 0, 1, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rtree_table_get_parent arginfo_Rtree_table_is_node_valid
+
+#define arginfo_Rtree_table_get_child_count arginfo_Rtree_table_is_node_valid
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_get_child, 0, 3, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rtree_table_get_depth arginfo_Rtree_table_is_node_valid
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_set_node_cell, 0, 4, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, column, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, text, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_get_node_cell, 0, 3, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, column, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_set_node_icon, 0, 3, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, texture, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rtree_table_get_node_icon arginfo_Rtree_table_is_node_valid
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_set_node_has_children, 0, 3, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, has_children, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_set_expanded, 0, 3, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, expanded, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rtree_table_is_expanded arginfo_Rtree_table_is_node_valid
+
+#define arginfo_Rtree_table_expand_all arginfo_Rtree_table_remove_node
+
+#define arginfo_Rtree_table_collapse_all arginfo_Rtree_table_remove_node
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_get_row_node, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, row, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rtree_table_get_node_row arginfo_Rtree_table_is_node_valid
+
+#define arginfo_Rtree_table_reveal_node arginfo_Rtree_table_remove_node
+
+#define arginfo_Rtree_table_select_node arginfo_Rtree_table_remove_node
+
+#define arginfo_Rtree_table_get_selected_node arginfo_Rtree_table_get_node_count
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_set_expanded_callback, 0, 3, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, callback, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, user_data, IS_MIXED, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_set_virtual, 0, 6, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, child_count, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, child, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, has_children, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, cell_text, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, user_data, IS_MIXED, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rtree_table_set_icon_callback arginfo_Rtree_table_set_expanded_callback
+
+#define arginfo_Rtree_table_refresh arginfo_Rtree_table_remove_node
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_set_guide_lines, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, visible, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rtree_table_get_guide_lines arginfo_Rtree_table_get_node_count
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_set_type_search, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, enabled, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdate_picker_set_date, 0, 4, IS_VOID, 0)
@@ -2813,6 +2942,37 @@ ZEND_FUNCTION(Rtable_set_column_kind);
 ZEND_FUNCTION(Rtable_get_column_kind);
 ZEND_FUNCTION(Rtable_is_cell_checked);
 ZEND_FUNCTION(Rtable_set_cell_checked);
+ZEND_FUNCTION(Rtree_table_add_node);
+ZEND_FUNCTION(Rtree_table_insert_node);
+ZEND_FUNCTION(Rtree_table_remove_node);
+ZEND_FUNCTION(Rtree_table_move_node);
+ZEND_FUNCTION(Rtree_table_is_node_valid);
+ZEND_FUNCTION(Rtree_table_get_node_count);
+ZEND_FUNCTION(Rtree_table_get_parent);
+ZEND_FUNCTION(Rtree_table_get_child_count);
+ZEND_FUNCTION(Rtree_table_get_child);
+ZEND_FUNCTION(Rtree_table_get_depth);
+ZEND_FUNCTION(Rtree_table_set_node_cell);
+ZEND_FUNCTION(Rtree_table_get_node_cell);
+ZEND_FUNCTION(Rtree_table_set_node_icon);
+ZEND_FUNCTION(Rtree_table_get_node_icon);
+ZEND_FUNCTION(Rtree_table_set_node_has_children);
+ZEND_FUNCTION(Rtree_table_set_expanded);
+ZEND_FUNCTION(Rtree_table_is_expanded);
+ZEND_FUNCTION(Rtree_table_expand_all);
+ZEND_FUNCTION(Rtree_table_collapse_all);
+ZEND_FUNCTION(Rtree_table_get_row_node);
+ZEND_FUNCTION(Rtree_table_get_node_row);
+ZEND_FUNCTION(Rtree_table_reveal_node);
+ZEND_FUNCTION(Rtree_table_select_node);
+ZEND_FUNCTION(Rtree_table_get_selected_node);
+ZEND_FUNCTION(Rtree_table_set_expanded_callback);
+ZEND_FUNCTION(Rtree_table_set_virtual);
+ZEND_FUNCTION(Rtree_table_set_icon_callback);
+ZEND_FUNCTION(Rtree_table_refresh);
+ZEND_FUNCTION(Rtree_table_set_guide_lines);
+ZEND_FUNCTION(Rtree_table_get_guide_lines);
+ZEND_FUNCTION(Rtree_table_set_type_search);
 ZEND_FUNCTION(Rdate_picker_set_date);
 ZEND_FUNCTION(Rdate_picker_get_date);
 ZEND_FUNCTION(Rdate_picker_set_range);
@@ -3372,6 +3532,37 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(Rtable_get_column_kind, arginfo_Rtable_get_column_kind)
 	ZEND_FE(Rtable_is_cell_checked, arginfo_Rtable_is_cell_checked)
 	ZEND_FE(Rtable_set_cell_checked, arginfo_Rtable_set_cell_checked)
+	ZEND_FE(Rtree_table_add_node, arginfo_Rtree_table_add_node)
+	ZEND_FE(Rtree_table_insert_node, arginfo_Rtree_table_insert_node)
+	ZEND_FE(Rtree_table_remove_node, arginfo_Rtree_table_remove_node)
+	ZEND_FE(Rtree_table_move_node, arginfo_Rtree_table_move_node)
+	ZEND_FE(Rtree_table_is_node_valid, arginfo_Rtree_table_is_node_valid)
+	ZEND_FE(Rtree_table_get_node_count, arginfo_Rtree_table_get_node_count)
+	ZEND_FE(Rtree_table_get_parent, arginfo_Rtree_table_get_parent)
+	ZEND_FE(Rtree_table_get_child_count, arginfo_Rtree_table_get_child_count)
+	ZEND_FE(Rtree_table_get_child, arginfo_Rtree_table_get_child)
+	ZEND_FE(Rtree_table_get_depth, arginfo_Rtree_table_get_depth)
+	ZEND_FE(Rtree_table_set_node_cell, arginfo_Rtree_table_set_node_cell)
+	ZEND_FE(Rtree_table_get_node_cell, arginfo_Rtree_table_get_node_cell)
+	ZEND_FE(Rtree_table_set_node_icon, arginfo_Rtree_table_set_node_icon)
+	ZEND_FE(Rtree_table_get_node_icon, arginfo_Rtree_table_get_node_icon)
+	ZEND_FE(Rtree_table_set_node_has_children, arginfo_Rtree_table_set_node_has_children)
+	ZEND_FE(Rtree_table_set_expanded, arginfo_Rtree_table_set_expanded)
+	ZEND_FE(Rtree_table_is_expanded, arginfo_Rtree_table_is_expanded)
+	ZEND_FE(Rtree_table_expand_all, arginfo_Rtree_table_expand_all)
+	ZEND_FE(Rtree_table_collapse_all, arginfo_Rtree_table_collapse_all)
+	ZEND_FE(Rtree_table_get_row_node, arginfo_Rtree_table_get_row_node)
+	ZEND_FE(Rtree_table_get_node_row, arginfo_Rtree_table_get_node_row)
+	ZEND_FE(Rtree_table_reveal_node, arginfo_Rtree_table_reveal_node)
+	ZEND_FE(Rtree_table_select_node, arginfo_Rtree_table_select_node)
+	ZEND_FE(Rtree_table_get_selected_node, arginfo_Rtree_table_get_selected_node)
+	ZEND_FE(Rtree_table_set_expanded_callback, arginfo_Rtree_table_set_expanded_callback)
+	ZEND_FE(Rtree_table_set_virtual, arginfo_Rtree_table_set_virtual)
+	ZEND_FE(Rtree_table_set_icon_callback, arginfo_Rtree_table_set_icon_callback)
+	ZEND_FE(Rtree_table_refresh, arginfo_Rtree_table_refresh)
+	ZEND_FE(Rtree_table_set_guide_lines, arginfo_Rtree_table_set_guide_lines)
+	ZEND_FE(Rtree_table_get_guide_lines, arginfo_Rtree_table_get_guide_lines)
+	ZEND_FE(Rtree_table_set_type_search, arginfo_Rtree_table_set_type_search)
 	ZEND_FE(Rdate_picker_set_date, arginfo_Rdate_picker_set_date)
 	ZEND_FE(Rdate_picker_get_date, arginfo_Rdate_picker_get_date)
 	ZEND_FE(Rdate_picker_set_range, arginfo_Rdate_picker_set_range)
