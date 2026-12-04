@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04
+
+* **Synced**: Raven main `324dc1b03b4420cb8bfefb99cfc06e48cde089dc` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,756 `RAVEN_API` functions, 1,751 bound (1,728 generated, 23 manual). PR #293 (vanedaltro/feat/rich-text): `R_WIDGET_RICH_TEXT_EDITOR`, `Rrich_text_editor_*`, `RRichTextStyle`, `RRichTextBlock`. PR #297 (deckyfx/window-list): `Rwindow_get_count`, `Rwindow_get_at`. `config.m4` compiles `src/widgets/rich_text.c` and `src/widgets/rich_text_doc.c`. All 48 new functions generated; no new manuals. Suite 94 passed (1,045 assertions).
+
 ## 2026-12-03
 
 * **Synced**: Raven main `8c580a7d02d607d7a8a6f33424193feb03ae43fd` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,708 `RAVEN_API` functions, 1,703 bound (1,680 generated, 23 manual). PR #289 (vanedaltro/feat/tree-table): `R_WIDGET_TREE_TABLE`, `Rtree_table_*` (add/insert/remove/move node, expand, virtual four-callback trees, XML `TreeTable`). `config.m4` compiles `src/widgets/tree_table.c`. Generator: slots hold up to eight callables (`raven_slot_new_n`) so `Rtree_table_set_virtual` is generated. All 31 new functions generated; no new manuals. Suite 89 passed (966 assertions).

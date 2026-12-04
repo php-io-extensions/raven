@@ -929,6 +929,23 @@
                 }
             ]
         },
+        "Rwindow_get_count": {
+            "header": "raven_window.h",
+            "ret": "int",
+            "params": [],
+            "doc": "Number of windows of the application: every window made with\nRwindow_create or from XML that is not destroyed yet, the hidden ones,\nthe splash screen, owned windows (Rwindow_set_owner), the floating\nwindows of dock areas and a window Raven opened to show a dialog\nincluded. The window of an inspector (Rwindow_get_inspector) and the\none that shows an island in the camera housing are not counted: they\nbelong to their window. A window is no longer counted from the moment\nit starts to be destroyed (Rwindow_destroy, closed, or with its\nowner). Menus, lists and popups are inside their window\n(Rwindow_get_popup_count)."
+        },
+        "Rwindow_get_at": {
+            "header": "raven_window.h",
+            "ret": "Rid",
+            "params": [
+                {
+                    "name": "index",
+                    "type": "int"
+                }
+            ],
+            "doc": "Returns The index-th window, from 0 to Rwindow_get_count() - 1, in the\norder they were created; R_INVALID_ID out of range. Destroying a window\nmoves the ones after it down, and takes the windows it owns with it:\nto destroy several, read the handles first, then destroy the ones that\nare still valid (Rwindow_is_valid)."
+        },
         "Rwindow_set_content": {
             "header": "raven_window.h",
             "ret": "void",
@@ -16985,6 +17002,648 @@
                 }
             ]
         },
+        "Rrich_text_editor_create": {
+            "header": "raven_text_editor.h",
+            "ret": "Rid",
+            "params": []
+        },
+        "Rrich_text_editor_set_markdown": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "markdown",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Replaces the document with Markdown (CommonMark: titles, lists, quotes, code, emphasis, links; <u> for underlined). Clears the history. XML: the text inside the element, or Markdown."
+        },
+        "Rrich_text_editor_get_markdown": {
+            "header": "raven_text_editor.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The document as Markdown; set_markdown gives the same document back. Valid until the next call."
+        },
+        "Rrich_text_editor_set_html": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "html",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Replaces the document with HTML, keeping what it can hold. Clears the history. XML: Html."
+        },
+        "Rrich_text_editor_get_html": {
+            "header": "raven_text_editor.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The document as HTML (a fragment: h1-h3, p, ul / ol / li, blockquote, pre, strong, em, u, s, code, a). Valid until the next call."
+        },
+        "Rrich_text_editor_set_text": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "text",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Replaces the document with plain text: a paragraph per line. Clears the history."
+        },
+        "Rrich_text_editor_get_text": {
+            "header": "raven_text_editor.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The text without its looks, a line per paragraph. Valid until the next call."
+        },
+        "Rrich_text_editor_insert_text": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "text",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Types plain text in place of the selection, as one step of the history (the changed callback is called)."
+        },
+        "Rrich_text_editor_insert_html": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "html",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Puts HTML in place of the selection, as pasting it would (one step of the history)."
+        },
+        "Rrich_text_editor_insert_markdown": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "markdown",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Puts Markdown in place of the selection (one step of the history)."
+        },
+        "Rrich_text_editor_get_paragraph_count": {
+            "header": "raven_text_editor.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_get_paragraph_text": {
+            "header": "raven_text_editor.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "paragraph",
+                    "type": "int"
+                }
+            ],
+            "doc": "The text of a paragraph, without its looks. Valid until the next call."
+        },
+        "Rrich_text_editor_get_paragraph_block": {
+            "header": "raven_text_editor.h",
+            "ret": "RRichTextBlock",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "paragraph",
+                    "type": "int"
+                }
+            ]
+        },
+        "Rrich_text_editor_get_paragraph_indent": {
+            "header": "raven_text_editor.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "paragraph",
+                    "type": "int"
+                }
+            ],
+            "doc": "How deep an item of a list is (0: not in another list)."
+        },
+        "Rrich_text_editor_get_style_at": {
+            "header": "raven_text_editor.h",
+            "ret": "Ruint",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "paragraph",
+                    "type": "int"
+                },
+                {
+                    "name": "offset",
+                    "type": "int"
+                }
+            ],
+            "doc": "The looks (RRichTextStyle) of the character at `offset` of a paragraph."
+        },
+        "Rrich_text_editor_set_selection": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "anchor_paragraph",
+                    "type": "int"
+                },
+                {
+                    "name": "anchor_offset",
+                    "type": "int"
+                },
+                {
+                    "name": "caret_paragraph",
+                    "type": "int"
+                },
+                {
+                    "name": "caret_offset",
+                    "type": "int"
+                }
+            ],
+            "doc": "Selects from the anchor to the caret (equal: no selection, the caret there)."
+        },
+        "Rrich_text_editor_get_selection": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "anchor_paragraph",
+                    "type": "int *"
+                },
+                {
+                    "name": "anchor_offset",
+                    "type": "int *"
+                },
+                {
+                    "name": "caret_paragraph",
+                    "type": "int *"
+                },
+                {
+                    "name": "caret_offset",
+                    "type": "int *"
+                }
+            ]
+        },
+        "Rrich_text_editor_select_all": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_get_selected_text": {
+            "header": "raven_text_editor.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The selected text, without its looks. Valid until the next call."
+        },
+        "Rrich_text_editor_set_style": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "style",
+                    "type": "Ruint"
+                },
+                {
+                    "name": "enabled",
+                    "type": "int"
+                }
+            ],
+            "doc": "Turns looks (RRichTextStyle, R_RICH_TEXT_LINK aside) on or off\nover the selection; with no selection, for what is typed next at the\ncaret."
+        },
+        "Rrich_text_editor_toggle_style": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "style",
+                    "type": "Ruint"
+                }
+            ],
+            "doc": "Turns a look off where all the selection has it, else on (Ctrl+B...)."
+        },
+        "Rrich_text_editor_get_style": {
+            "header": "raven_text_editor.h",
+            "ret": "Ruint",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The looks the whole selection has (with no selection: those\nthat what is typed will have), R_RICH_TEXT_LINK when some of it is a link."
+        },
+        "Rrich_text_editor_set_block": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "block",
+                    "type": "RRichTextBlock"
+                }
+            ],
+            "doc": "Makes the paragraphs of the selection of a kind. Lines of code lose their looks."
+        },
+        "Rrich_text_editor_get_block": {
+            "header": "raven_text_editor.h",
+            "ret": "RRichTextBlock",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The kind of the paragraph of the caret."
+        },
+        "Rrich_text_editor_indent": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "levels",
+                    "type": "int"
+                }
+            ],
+            "doc": "Indents (`levels` > 0) or outdents the items of lists of the selection (Tab, Shift+Tab)."
+        },
+        "Rrich_text_editor_set_link": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "url",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Makes the selection a link to `url` (NULL or \"\": no link any\nmore). With no selection: the link the caret is in; outside of any, the\naddress is typed as a link."
+        },
+        "Rrich_text_editor_get_link": {
+            "header": "raven_text_editor.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The address of the link at the caret (or at the start of the selection), NULL when there is none."
+        },
+        "Rrich_text_editor_edit_link": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Opens the bar where the address of the link of the selection is typed (Ctrl+K)."
+        },
+        "Rrich_text_editor_undo": {
+            "header": "raven_text_editor.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_redo": {
+            "header": "raven_text_editor.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_can_undo": {
+            "header": "raven_text_editor.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_can_redo": {
+            "header": "raven_text_editor.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_clear_history": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_set_read_only": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "read_only",
+                    "type": "int"
+                }
+            ],
+            "doc": "The text can be selected and copied, not changed; links follow on a plain click. XML: ReadOnly."
+        },
+        "Rrich_text_editor_is_read_only": {
+            "header": "raven_text_editor.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_set_placeholder": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "text",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Text shown while the document is empty. XML: Placeholder."
+        },
+        "Rrich_text_editor_set_toolbar": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "visible",
+                    "type": "int"
+                }
+            ],
+            "doc": "Shows or hides the toolbar (shown by default). XML: Toolbar."
+        },
+        "Rrich_text_editor_get_toolbar": {
+            "header": "raven_text_editor.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_set_markdown_shortcuts": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "enabled",
+                    "type": "int"
+                }
+            ],
+            "doc": "Formats what is typed as Markdown (\"# \", \"- \", **bold**...), on by default. XML: MarkdownShortcuts."
+        },
+        "Rrich_text_editor_set_spell_check": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "enabled",
+                    "type": "int"
+                }
+            ],
+            "doc": "Underlines the misspelled words (off by default; widgets/spelling.c, as TextEditor). XML: SpellCheck, SpellLanguage."
+        },
+        "Rrich_text_editor_set_spell_language": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "language",
+                    "type": "const char *"
+                }
+            ]
+        },
+        "Rrich_text_editor_set_font": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "font",
+                    "type": "Rid"
+                },
+                {
+                    "name": "size",
+                    "type": "float"
+                }
+            ],
+            "doc": "The font of the text (titles are made from it, code is in the monospace font) and its size (0: the theme's). XML: Font, TextSize."
+        },
+        "Rrich_text_editor_scroll_to_caret": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Scrolls so that the caret is seen."
+        },
+        "Rrich_text_editor_set_changed_callback": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "callback",
+                    "type": "RRichTextChangedCallback"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "Rrich_text_editor_set_selection_callback": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "callback",
+                    "type": "RRichTextChangedCallback"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ],
+            "doc": "Called when the selection or the caret moved (to update a toolbar of the application)."
+        },
+        "Rrich_text_editor_set_link_callback": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "callback",
+                    "type": "RRichTextLinkCallback"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
         "Rheader_bar_create": {
             "header": "raven_shell.h",
             "ret": "Rid",
@@ -28289,6 +28948,7 @@
                 "R_WIDGET_DIFF_VIEW",
                 "R_WIDGET_MERMAID_VIEW",
                 "R_WIDGET_TREE_TABLE",
+                "R_WIDGET_RICH_TEXT_EDITOR",
                 "R_WIDGET_LAST_"
             ]
         },
@@ -28625,6 +29285,30 @@
                 "R_MARKER_ERROR",
                 "R_MARKER_WARNING",
                 "R_MARKER_INFO"
+            ]
+        },
+        "RRichTextStyle": {
+            "header": "raven_text_editor.h",
+            "constants": [
+                "R_RICH_TEXT_BOLD",
+                "R_RICH_TEXT_ITALIC",
+                "R_RICH_TEXT_UNDERLINE",
+                "R_RICH_TEXT_STRIKETHROUGH",
+                "R_RICH_TEXT_CODE",
+                "R_RICH_TEXT_LINK"
+            ]
+        },
+        "RRichTextBlock": {
+            "header": "raven_text_editor.h",
+            "constants": [
+                "R_RICH_TEXT_PARAGRAPH",
+                "R_RICH_TEXT_HEADING_1",
+                "R_RICH_TEXT_HEADING_2",
+                "R_RICH_TEXT_HEADING_3",
+                "R_RICH_TEXT_BULLET_LIST",
+                "R_RICH_TEXT_NUMBERED_LIST",
+                "R_RICH_TEXT_QUOTE",
+                "R_RICH_TEXT_CODE_BLOCK"
             ]
         },
         "RHeaderButtons": {
@@ -30525,6 +31209,38 @@
                 {
                     "name": "editor",
                     "type": "Rid"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RRichTextChangedCallback": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RRichTextLinkCallback": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "url",
+                    "type": "const char *"
                 },
                 {
                     "name": "user_data",

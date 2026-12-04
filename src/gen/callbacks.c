@@ -1356,6 +1356,46 @@ void raven_cb_RRatingChangedCallback_0(Rid rating, float value, void * user_data
 	zval_ptr_dtor(&args[2]);
 }
 
+void raven_cb_RRichTextChangedCallback_0(Rid editor, void * user_data)
+{
+	raven_slot *slot = user_data;
+	if (!slot || !raven_on_owner_thread()) {
+		return;
+	}
+	zval args[2], rv;
+	ZVAL_LONG(&args[0], (zend_long)editor);
+	ZVAL_COPY(&args[1], &slot->user_data);
+	bool invoked = raven_invoke(slot, 0, &rv, 2, args);
+	if (invoked) {
+		zval_ptr_dtor(&rv);
+	}
+	zval_ptr_dtor(&args[0]);
+	zval_ptr_dtor(&args[1]);
+}
+
+void raven_cb_RRichTextLinkCallback_0(Rid editor, const char * url, void * user_data)
+{
+	raven_slot *slot = user_data;
+	if (!slot || !raven_on_owner_thread()) {
+		return;
+	}
+	zval args[3], rv;
+	ZVAL_LONG(&args[0], (zend_long)editor);
+	if (url) {
+		ZVAL_STRING(&args[1], url);
+	} else {
+		ZVAL_NULL(&args[1]);
+	}
+	ZVAL_COPY(&args[2], &slot->user_data);
+	bool invoked = raven_invoke(slot, 0, &rv, 3, args);
+	if (invoked) {
+		zval_ptr_dtor(&rv);
+	}
+	zval_ptr_dtor(&args[0]);
+	zval_ptr_dtor(&args[1]);
+	zval_ptr_dtor(&args[2]);
+}
+
 void raven_cb_RScriptDiagnosticCallback_0(RSeverity severity, const char * code, const char * file, int line, int column, const char * text, void * user_data)
 {
 	raven_slot *slot = user_data;

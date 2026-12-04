@@ -66,6 +66,8 @@ void raven_cb_RPlotDragLineCallback_0(Rid plot, int line, double value, void * u
 void raven_cb_RPlotSeriesCallback_0(Rid plot, int series, int visible, void * user_data);
 void raven_cb_RPlotViewCallback_0(Rid plot, void * user_data);
 void raven_cb_RRatingChangedCallback_0(Rid rating, float value, void * user_data);
+void raven_cb_RRichTextChangedCallback_0(Rid editor, void * user_data);
+void raven_cb_RRichTextLinkCallback_0(Rid editor, const char * url, void * user_data);
 void raven_cb_RScriptDiagnosticCallback_0(RSeverity severity, const char * code, const char * file, int line, int column, const char * text, void * user_data);
 void raven_cb_RScriptLogCallback_0(const char * message, void * user_data);
 void raven_cb_RSliderChangedCallback_0(Rid slider, float value, void * user_data);

@@ -360,6 +360,12 @@ const R_WIDGET_TREE_TABLE = UNKNOWN;
 
 /**
  * @var int
+ * @cvalue R_WIDGET_RICH_TEXT_EDITOR
+ */
+const R_WIDGET_RICH_TEXT_EDITOR = UNKNOWN;
+
+/**
+ * @var int
  * @cvalue R_WIDGET_LAST_
  */
 const R_WIDGET_LAST_ = UNKNOWN;

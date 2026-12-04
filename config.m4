@@ -71,6 +71,7 @@ if test "$PHP_RAVEN" != "no"; then
     src/widgets/chart.c src/widgets/map_view.c src/widgets/carousel.c \
     src/widgets/diff_view.c src/widgets/system_web_view.c src/widgets/spelling.c \
     src/widgets/mermaid_view.c \
+    src/widgets/rich_text.c src/widgets/rich_text_doc.c \
     src/widgets/pdf_document.c src/widgets/pdf_print.c \
     src/script/rs_common.c src/script/rs_builtins.c src/script/rs_lexer.c \
     src/script/rs_parser.c src/script/rs_checker.c src/script/rs_compiler.c \
