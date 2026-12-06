@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-06
+
+* **Synced**: Raven main `8c677ae5412538c68f5a85d264769a126c7f4051` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API unchanged: 1,756 `RAVEN_API` functions, 1,751 bound (1,728 generated, 23 manual). PR #320 (vanedaltro/fix/font-fuzz-crash): `src/render/font_raster.c` refuses a glyf or loca table at offset 0. PR #322 (vanedaltro/fix/gif-fuzz-timeout): `src/render/image_decode.c` bounds GIF pixels by data size. No header, CMake, or binding changes. Suite 94 passed (1,045 assertions).
+
 ## 2026-12-04
 
 * **Synced**: Raven main `324dc1b03b4420cb8bfefb99cfc06e48cde089dc` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,756 `RAVEN_API` functions, 1,751 bound (1,728 generated, 23 manual). PR #293 (vanedaltro/feat/rich-text): `R_WIDGET_RICH_TEXT_EDITOR`, `Rrich_text_editor_*`, `RRichTextStyle`, `RRichTextBlock`. PR #297 (deckyfx/window-list): `Rwindow_get_count`, `Rwindow_get_at`. `config.m4` compiles `src/widgets/rich_text.c` and `src/widgets/rich_text_doc.c`. All 48 new functions generated; no new manuals. Suite 94 passed (1,045 assertions).
