@@ -988,6 +988,25 @@ void raven_cb_RMeasureCallback_0(Rid widget, float * width, float * height, void
 	zval_ptr_dtor(&args[3]);
 }
 
+void raven_cb_RMediaEventCallback_0(Rid player, RMediaEvent event, void * user_data)
+{
+	raven_slot *slot = user_data;
+	if (!slot || !raven_on_owner_thread()) {
+		return;
+	}
+	zval args[3], rv;
+	ZVAL_LONG(&args[0], (zend_long)player);
+	ZVAL_LONG(&args[1], (zend_long)event);
+	ZVAL_COPY(&args[2], &slot->user_data);
+	bool invoked = raven_invoke(slot, 0, &rv, 3, args);
+	if (invoked) {
+		zval_ptr_dtor(&rv);
+	}
+	zval_ptr_dtor(&args[0]);
+	zval_ptr_dtor(&args[1]);
+	zval_ptr_dtor(&args[2]);
+}
+
 void raven_cb_RMenuItemClickedCallback_0(Rid item, void * user_data)
 {
 	raven_slot *slot = user_data;
@@ -2303,6 +2322,25 @@ const char * raven_cb_RTreeTableNodeTextCallback_3(Rid tree_table, int node, int
 	zval_ptr_dtor(&args[2]);
 	zval_ptr_dtor(&args[3]);
 	return result;
+}
+
+void raven_cb_RVideoViewFullscreenCallback_0(Rid view, int fullscreen, void * user_data)
+{
+	raven_slot *slot = user_data;
+	if (!slot || !raven_on_owner_thread()) {
+		return;
+	}
+	zval args[3], rv;
+	ZVAL_LONG(&args[0], (zend_long)view);
+	ZVAL_LONG(&args[1], (zend_long)fullscreen);
+	ZVAL_COPY(&args[2], &slot->user_data);
+	bool invoked = raven_invoke(slot, 0, &rv, 3, args);
+	if (invoked) {
+		zval_ptr_dtor(&rv);
+	}
+	zval_ptr_dtor(&args[0]);
+	zval_ptr_dtor(&args[1]);
+	zval_ptr_dtor(&args[2]);
 }
 
 void raven_cb_RViewportResizeCallback_0(Rid viewport, int width, int height, void * user_data)

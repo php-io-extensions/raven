@@ -49,6 +49,7 @@ void raven_cb_RMapMarkerCallback_0(Rid map, int marker, void * user_data);
 void raven_cb_RMapTileCallback_0(Rid map, int z, int x, int y, void * user_data);
 void raven_cb_RMapViewCallback_0(Rid map, double latitude, double longitude, double zoom, void * user_data);
 void raven_cb_RMeasureCallback_0(Rid widget, float * width, float * height, void * user_data);
+void raven_cb_RMediaEventCallback_0(Rid player, RMediaEvent event, void * user_data);
 void raven_cb_RMenuItemClickedCallback_0(Rid item, void * user_data);
 int raven_cb_RNodeGraphConnectCallback_0(Rid graph, int output_pin, int input_pin, void * user_data);
 void raven_cb_RNodeGraphContextCallback_0(Rid graph, int node, float x, float y, void * user_data);
@@ -107,6 +108,7 @@ void raven_cb_RTreeTableExpandCallback_0(Rid tree_table, int node, int expanded,
 int raven_cb_RTreeTableHasChildrenCallback_2(Rid tree_table, int node, void * user_data);
 Rid raven_cb_RTreeTableNodeIconCallback_0(Rid tree_table, int node, void * user_data);
 const char * raven_cb_RTreeTableNodeTextCallback_3(Rid tree_table, int node, int column, void * user_data);
+void raven_cb_RVideoViewFullscreenCallback_0(Rid view, int fullscreen, void * user_data);
 void raven_cb_RViewportResizeCallback_0(Rid viewport, int width, int height, void * user_data);
 void raven_cb_RWidgetDestroyCallback_0(Rid widget, void * user_data);
 int raven_cb_RWidgetEventCallback_0(Rid widget, const REvent * event, void * user_data);

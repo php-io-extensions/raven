@@ -14921,6 +14921,1032 @@ ZEND_FUNCTION(Rsystem_web_view_get_native_handle)
 	RETURN_LONG((zend_long)(uintptr_t)ret);
 }
 
+ZEND_FUNCTION(Rmedia_is_supported)
+{
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_is_supported();
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_get_backend_name)
+{
+	const char *ret;
+
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_get_backend_name();
+	raven_leave();
+	if (!ret) {
+		RETURN_NULL();
+	}
+	RETURN_STRING(ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_create)
+{
+	Rid ret;
+
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_create();
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_destroy)
+{
+	zend_long player;
+	uint32_t c_player;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_destroy(c_player);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_is_valid)
+{
+	zend_long player;
+	uint32_t c_player;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_is_valid(c_player);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_load_file)
+{
+	zend_long player;
+	uint32_t c_player;
+	zend_string *path = NULL;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(player)
+		Z_PARAM_STR_OR_NULL(path)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_load_file(c_player, path ? ZSTR_VAL(path) : NULL);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_load_url)
+{
+	zend_long player;
+	uint32_t c_player;
+	zend_string *url = NULL;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(player)
+		Z_PARAM_STR_OR_NULL(url)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_load_url(c_player, url ? ZSTR_VAL(url) : NULL);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_close)
+{
+	zend_long player;
+	uint32_t c_player;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_close(c_player);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_get_source)
+{
+	zend_long player;
+	uint32_t c_player;
+	const char *ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_source(c_player);
+	raven_leave();
+	if (!ret) {
+		RETURN_NULL();
+	}
+	RETURN_STRING(ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_play)
+{
+	zend_long player;
+	uint32_t c_player;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_play(c_player);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_pause)
+{
+	zend_long player;
+	uint32_t c_player;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_pause(c_player);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_stop)
+{
+	zend_long player;
+	uint32_t c_player;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_stop(c_player);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_seek)
+{
+	zend_long player;
+	uint32_t c_player;
+	double seconds;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(player)
+		Z_PARAM_DOUBLE(seconds)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_seek(c_player, seconds);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_get_state)
+{
+	zend_long player;
+	uint32_t c_player;
+	RMediaState ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_state(c_player);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_get_position)
+{
+	zend_long player;
+	uint32_t c_player;
+	double ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_position(c_player);
+	raven_leave();
+	RETURN_DOUBLE((double)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_get_duration)
+{
+	zend_long player;
+	uint32_t c_player;
+	double ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_duration(c_player);
+	raven_leave();
+	RETURN_DOUBLE((double)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_get_video_size)
+{
+	zend_long player;
+	uint32_t c_player;
+	zval *width;
+	int c_width = 0;
+	zval *height;
+	int c_height = 0;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(player)
+		Z_PARAM_ZVAL(width)
+		Z_PARAM_ZVAL(height)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_video_size(c_player, &c_width, &c_height);
+	raven_leave();
+	ZEND_TRY_ASSIGN_REF_LONG(width, (zend_long)c_width);
+	ZEND_TRY_ASSIGN_REF_LONG(height, (zend_long)c_height);
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_has_audio)
+{
+	zend_long player;
+	uint32_t c_player;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_has_audio(c_player);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_get_error)
+{
+	zend_long player;
+	uint32_t c_player;
+	const char *ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_error(c_player);
+	raven_leave();
+	if (!ret) {
+		RETURN_NULL();
+	}
+	RETURN_STRING(ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_set_volume)
+{
+	zend_long player;
+	uint32_t c_player;
+	double volume;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(player)
+		Z_PARAM_DOUBLE(volume)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_set_volume(c_player, (float)volume);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_get_volume)
+{
+	zend_long player;
+	uint32_t c_player;
+	float ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_volume(c_player);
+	raven_leave();
+	RETURN_DOUBLE((double)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_set_muted)
+{
+	zend_long player;
+	uint32_t c_player;
+	zend_long muted;
+	int c_muted;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(player)
+		Z_PARAM_LONG(muted)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(muted, 2, &c_muted)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_set_muted(c_player, c_muted);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_is_muted)
+{
+	zend_long player;
+	uint32_t c_player;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_is_muted(c_player);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_set_loop)
+{
+	zend_long player;
+	uint32_t c_player;
+	zend_long loop;
+	int c_loop;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(player)
+		Z_PARAM_LONG(loop)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(loop, 2, &c_loop)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_set_loop(c_player, c_loop);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_get_loop)
+{
+	zend_long player;
+	uint32_t c_player;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_loop(c_player);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_set_rate)
+{
+	zend_long player;
+	uint32_t c_player;
+	double rate;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(player)
+		Z_PARAM_DOUBLE(rate)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_set_rate(c_player, (float)rate);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_get_rate)
+{
+	zend_long player;
+	uint32_t c_player;
+	float ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_rate(c_player);
+	raven_leave();
+	RETURN_DOUBLE((double)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_get_texture)
+{
+	zend_long player;
+	uint32_t c_player;
+	Rid ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_texture(c_player);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_get_frame_count)
+{
+	zend_long player;
+	uint32_t c_player;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_frame_count(c_player);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_set_event_callback)
+{
+	zend_long player;
+	uint32_t c_player;
+	zend_fcall_info fci_callback = empty_fcall_info;
+	zend_fcall_info_cache fcc_callback = empty_fcall_info_cache;
+	zval *user_data;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(player)
+		Z_PARAM_FUNC_OR_NULL(fci_callback, fcc_callback)
+		Z_PARAM_ZVAL(user_data)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_owner_check()) {
+		RETURN_THROWS();
+	}
+	raven_slot *slot = raven_slot_new(ZEND_FCI_INITIALIZED(fci_callback) ? &fci_callback.function_name : NULL, NULL, user_data, c_player);
+	zend_string *key = raven_slot_key("Rmedia_player_set_event_callback", 1, (unsigned long)c_player);
+	raven_slot_register(key, slot);
+	zend_string_release(key);
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_set_event_callback(c_player, ZEND_FCI_INITIALIZED(fci_callback) ? raven_cb_RMediaEventCallback_0 : NULL, slot);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rsound_play)
+{
+	zend_string *path = NULL;
+	double volume;
+	Rid ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_STR_OR_NULL(path)
+		Z_PARAM_DOUBLE(volume)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rsound_play(path ? ZSTR_VAL(path) : NULL, (float)volume);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rsound_stop_all)
+{
+
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rsound_stop_all();
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rvideo_view_create)
+{
+	Rid ret;
+
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_create();
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rvideo_view_get_player)
+{
+	zend_long view;
+	uint32_t c_view;
+	Rid ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_get_player(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rvideo_view_load_file)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_string *path = NULL;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_STR_OR_NULL(path)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_load_file(c_view, path ? ZSTR_VAL(path) : NULL);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rvideo_view_load_url)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_string *url = NULL;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_STR_OR_NULL(url)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_load_url(c_view, url ? ZSTR_VAL(url) : NULL);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rvideo_view_set_autoplay)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_long autoplay;
+	int c_autoplay;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_LONG(autoplay)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(autoplay, 2, &c_autoplay)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rvideo_view_set_autoplay(c_view, c_autoplay);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rvideo_view_get_autoplay)
+{
+	zend_long view;
+	uint32_t c_view;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_get_autoplay(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rvideo_view_set_stretch)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_long stretch;
+	int c_stretch;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_LONG(stretch)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(stretch, 2, &c_stretch)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rvideo_view_set_stretch(c_view, (RStretch)c_stretch);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rvideo_view_get_stretch)
+{
+	zend_long view;
+	uint32_t c_view;
+	RStretch ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_get_stretch(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rvideo_view_set_controls)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_long shown;
+	int c_shown;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_LONG(shown)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(shown, 2, &c_shown)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rvideo_view_set_controls(c_view, c_shown);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rvideo_view_get_controls)
+{
+	zend_long view;
+	uint32_t c_view;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_get_controls(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rvideo_view_are_controls_visible)
+{
+	zend_long view;
+	uint32_t c_view;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_are_controls_visible(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rvideo_view_set_fullscreen_callback)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_fcall_info fci_callback = empty_fcall_info;
+	zend_fcall_info_cache fcc_callback = empty_fcall_info_cache;
+	zval *user_data;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(view)
+		Z_PARAM_FUNC_OR_NULL(fci_callback, fcc_callback)
+		Z_PARAM_ZVAL(user_data)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_owner_check()) {
+		RETURN_THROWS();
+	}
+	raven_slot *slot = raven_slot_new(ZEND_FCI_INITIALIZED(fci_callback) ? &fci_callback.function_name : NULL, NULL, user_data, c_view);
+	zend_string *key = raven_slot_key("Rvideo_view_set_fullscreen_callback", 1, (unsigned long)c_view);
+	raven_slot_register(key, slot);
+	zend_string_release(key);
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rvideo_view_set_fullscreen_callback(c_view, ZEND_FCI_INITIALIZED(fci_callback) ? raven_cb_RVideoViewFullscreenCallback_0 : NULL, slot);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rvideo_view_set_fullscreen)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_long fullscreen;
+	int c_fullscreen;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_LONG(fullscreen)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(fullscreen, 2, &c_fullscreen)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rvideo_view_set_fullscreen(c_view, c_fullscreen);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rvideo_view_is_fullscreen)
+{
+	zend_long view;
+	uint32_t c_view;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_is_fullscreen(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
 ZEND_FUNCTION(Rpdf_document_create)
 {
 	Rid ret;

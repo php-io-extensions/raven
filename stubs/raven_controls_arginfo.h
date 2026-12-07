@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: ed636b97263dd8df0a2f9a6016ed0ca5d93a48cc */
+ * Stub hash: 296f872d2fba6fd71a872d13f8a17f029f589050 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rlabel_create, 0, 1, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, text, IS_STRING, 1)
@@ -2496,6 +2496,157 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_Rsystem_web_view_get_native_handle arginfo_Rpdf_view_get_status
 
+#define arginfo_Rmedia_is_supported arginfo_Rspell_is_supported
+
+#define arginfo_Rmedia_get_backend_name arginfo_Rspell_get_language
+
+#define arginfo_Rmedia_player_create arginfo_Rspell_is_supported
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_destroy, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_is_valid, 0, 1, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_load_file, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, path, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_load_url, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, url, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_close arginfo_Rmedia_player_destroy
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_get_source, 0, 1, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_play arginfo_Rmedia_player_destroy
+
+#define arginfo_Rmedia_player_pause arginfo_Rmedia_player_destroy
+
+#define arginfo_Rmedia_player_stop arginfo_Rmedia_player_destroy
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_seek, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, seconds, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_get_state arginfo_Rmedia_player_is_valid
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_get_position, 0, 1, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_get_duration arginfo_Rmedia_player_get_position
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_get_video_size, 0, 3, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(1, width, IS_LONG, 1)
+	ZEND_ARG_TYPE_INFO(1, height, IS_LONG, 1)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_has_audio arginfo_Rmedia_player_is_valid
+
+#define arginfo_Rmedia_player_get_error arginfo_Rmedia_player_get_source
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_set_volume, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, volume, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_get_volume arginfo_Rmedia_player_get_position
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_set_muted, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, muted, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_is_muted arginfo_Rmedia_player_is_valid
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_set_loop, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, loop, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_get_loop arginfo_Rmedia_player_is_valid
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_set_rate, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, rate, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_get_rate arginfo_Rmedia_player_get_position
+
+#define arginfo_Rmedia_player_get_texture arginfo_Rmedia_player_is_valid
+
+#define arginfo_Rmedia_player_get_frame_count arginfo_Rmedia_player_is_valid
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_set_event_callback, 0, 3, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, callback, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, user_data, IS_MIXED, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rsound_play, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, path, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(0, volume, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rsound_stop_all, 0, 0, IS_VOID, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rvideo_view_create arginfo_Rspell_is_supported
+
+#define arginfo_Rvideo_view_get_player arginfo_Rpdf_view_get_status
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rvideo_view_load_file, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, path, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rvideo_view_load_url, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, url, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rvideo_view_set_autoplay, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, autoplay, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rvideo_view_get_autoplay arginfo_Rpdf_view_get_status
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rvideo_view_set_stretch, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, stretch, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rvideo_view_get_stretch arginfo_Rpdf_view_get_status
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rvideo_view_set_controls, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, shown, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rvideo_view_get_controls arginfo_Rpdf_view_get_status
+
+#define arginfo_Rvideo_view_are_controls_visible arginfo_Rpdf_view_get_status
+
+#define arginfo_Rvideo_view_set_fullscreen_callback arginfo_Rpdf_view_set_page_changed_callback
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rvideo_view_set_fullscreen, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, fullscreen, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rvideo_view_is_fullscreen arginfo_Rpdf_view_get_status
+
 #define arginfo_Rpdf_document_create arginfo_Rspell_is_supported
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rpdf_document_delete, 0, 1, IS_VOID, 0)
@@ -3238,6 +3389,52 @@ ZEND_FUNCTION(Rsystem_web_view_run_javascript);
 ZEND_FUNCTION(Rsystem_web_view_set_message_callback);
 ZEND_FUNCTION(Rsystem_web_view_set_event_callback);
 ZEND_FUNCTION(Rsystem_web_view_get_native_handle);
+ZEND_FUNCTION(Rmedia_is_supported);
+ZEND_FUNCTION(Rmedia_get_backend_name);
+ZEND_FUNCTION(Rmedia_player_create);
+ZEND_FUNCTION(Rmedia_player_destroy);
+ZEND_FUNCTION(Rmedia_player_is_valid);
+ZEND_FUNCTION(Rmedia_player_load_file);
+ZEND_FUNCTION(Rmedia_player_load_url);
+ZEND_FUNCTION(Rmedia_player_close);
+ZEND_FUNCTION(Rmedia_player_get_source);
+ZEND_FUNCTION(Rmedia_player_play);
+ZEND_FUNCTION(Rmedia_player_pause);
+ZEND_FUNCTION(Rmedia_player_stop);
+ZEND_FUNCTION(Rmedia_player_seek);
+ZEND_FUNCTION(Rmedia_player_get_state);
+ZEND_FUNCTION(Rmedia_player_get_position);
+ZEND_FUNCTION(Rmedia_player_get_duration);
+ZEND_FUNCTION(Rmedia_player_get_video_size);
+ZEND_FUNCTION(Rmedia_player_has_audio);
+ZEND_FUNCTION(Rmedia_player_get_error);
+ZEND_FUNCTION(Rmedia_player_set_volume);
+ZEND_FUNCTION(Rmedia_player_get_volume);
+ZEND_FUNCTION(Rmedia_player_set_muted);
+ZEND_FUNCTION(Rmedia_player_is_muted);
+ZEND_FUNCTION(Rmedia_player_set_loop);
+ZEND_FUNCTION(Rmedia_player_get_loop);
+ZEND_FUNCTION(Rmedia_player_set_rate);
+ZEND_FUNCTION(Rmedia_player_get_rate);
+ZEND_FUNCTION(Rmedia_player_get_texture);
+ZEND_FUNCTION(Rmedia_player_get_frame_count);
+ZEND_FUNCTION(Rmedia_player_set_event_callback);
+ZEND_FUNCTION(Rsound_play);
+ZEND_FUNCTION(Rsound_stop_all);
+ZEND_FUNCTION(Rvideo_view_create);
+ZEND_FUNCTION(Rvideo_view_get_player);
+ZEND_FUNCTION(Rvideo_view_load_file);
+ZEND_FUNCTION(Rvideo_view_load_url);
+ZEND_FUNCTION(Rvideo_view_set_autoplay);
+ZEND_FUNCTION(Rvideo_view_get_autoplay);
+ZEND_FUNCTION(Rvideo_view_set_stretch);
+ZEND_FUNCTION(Rvideo_view_get_stretch);
+ZEND_FUNCTION(Rvideo_view_set_controls);
+ZEND_FUNCTION(Rvideo_view_get_controls);
+ZEND_FUNCTION(Rvideo_view_are_controls_visible);
+ZEND_FUNCTION(Rvideo_view_set_fullscreen_callback);
+ZEND_FUNCTION(Rvideo_view_set_fullscreen);
+ZEND_FUNCTION(Rvideo_view_is_fullscreen);
 ZEND_FUNCTION(Rpdf_document_create);
 ZEND_FUNCTION(Rpdf_document_delete);
 ZEND_FUNCTION(Rpdf_document_set_title);
@@ -3828,6 +4025,52 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(Rsystem_web_view_set_message_callback, arginfo_Rsystem_web_view_set_message_callback)
 	ZEND_FE(Rsystem_web_view_set_event_callback, arginfo_Rsystem_web_view_set_event_callback)
 	ZEND_FE(Rsystem_web_view_get_native_handle, arginfo_Rsystem_web_view_get_native_handle)
+	ZEND_FE(Rmedia_is_supported, arginfo_Rmedia_is_supported)
+	ZEND_FE(Rmedia_get_backend_name, arginfo_Rmedia_get_backend_name)
+	ZEND_FE(Rmedia_player_create, arginfo_Rmedia_player_create)
+	ZEND_FE(Rmedia_player_destroy, arginfo_Rmedia_player_destroy)
+	ZEND_FE(Rmedia_player_is_valid, arginfo_Rmedia_player_is_valid)
+	ZEND_FE(Rmedia_player_load_file, arginfo_Rmedia_player_load_file)
+	ZEND_FE(Rmedia_player_load_url, arginfo_Rmedia_player_load_url)
+	ZEND_FE(Rmedia_player_close, arginfo_Rmedia_player_close)
+	ZEND_FE(Rmedia_player_get_source, arginfo_Rmedia_player_get_source)
+	ZEND_FE(Rmedia_player_play, arginfo_Rmedia_player_play)
+	ZEND_FE(Rmedia_player_pause, arginfo_Rmedia_player_pause)
+	ZEND_FE(Rmedia_player_stop, arginfo_Rmedia_player_stop)
+	ZEND_FE(Rmedia_player_seek, arginfo_Rmedia_player_seek)
+	ZEND_FE(Rmedia_player_get_state, arginfo_Rmedia_player_get_state)
+	ZEND_FE(Rmedia_player_get_position, arginfo_Rmedia_player_get_position)
+	ZEND_FE(Rmedia_player_get_duration, arginfo_Rmedia_player_get_duration)
+	ZEND_FE(Rmedia_player_get_video_size, arginfo_Rmedia_player_get_video_size)
+	ZEND_FE(Rmedia_player_has_audio, arginfo_Rmedia_player_has_audio)
+	ZEND_FE(Rmedia_player_get_error, arginfo_Rmedia_player_get_error)
+	ZEND_FE(Rmedia_player_set_volume, arginfo_Rmedia_player_set_volume)
+	ZEND_FE(Rmedia_player_get_volume, arginfo_Rmedia_player_get_volume)
+	ZEND_FE(Rmedia_player_set_muted, arginfo_Rmedia_player_set_muted)
+	ZEND_FE(Rmedia_player_is_muted, arginfo_Rmedia_player_is_muted)
+	ZEND_FE(Rmedia_player_set_loop, arginfo_Rmedia_player_set_loop)
+	ZEND_FE(Rmedia_player_get_loop, arginfo_Rmedia_player_get_loop)
+	ZEND_FE(Rmedia_player_set_rate, arginfo_Rmedia_player_set_rate)
+	ZEND_FE(Rmedia_player_get_rate, arginfo_Rmedia_player_get_rate)
+	ZEND_FE(Rmedia_player_get_texture, arginfo_Rmedia_player_get_texture)
+	ZEND_FE(Rmedia_player_get_frame_count, arginfo_Rmedia_player_get_frame_count)
+	ZEND_FE(Rmedia_player_set_event_callback, arginfo_Rmedia_player_set_event_callback)
+	ZEND_FE(Rsound_play, arginfo_Rsound_play)
+	ZEND_FE(Rsound_stop_all, arginfo_Rsound_stop_all)
+	ZEND_FE(Rvideo_view_create, arginfo_Rvideo_view_create)
+	ZEND_FE(Rvideo_view_get_player, arginfo_Rvideo_view_get_player)
+	ZEND_FE(Rvideo_view_load_file, arginfo_Rvideo_view_load_file)
+	ZEND_FE(Rvideo_view_load_url, arginfo_Rvideo_view_load_url)
+	ZEND_FE(Rvideo_view_set_autoplay, arginfo_Rvideo_view_set_autoplay)
+	ZEND_FE(Rvideo_view_get_autoplay, arginfo_Rvideo_view_get_autoplay)
+	ZEND_FE(Rvideo_view_set_stretch, arginfo_Rvideo_view_set_stretch)
+	ZEND_FE(Rvideo_view_get_stretch, arginfo_Rvideo_view_get_stretch)
+	ZEND_FE(Rvideo_view_set_controls, arginfo_Rvideo_view_set_controls)
+	ZEND_FE(Rvideo_view_get_controls, arginfo_Rvideo_view_get_controls)
+	ZEND_FE(Rvideo_view_are_controls_visible, arginfo_Rvideo_view_are_controls_visible)
+	ZEND_FE(Rvideo_view_set_fullscreen_callback, arginfo_Rvideo_view_set_fullscreen_callback)
+	ZEND_FE(Rvideo_view_set_fullscreen, arginfo_Rvideo_view_set_fullscreen)
+	ZEND_FE(Rvideo_view_is_fullscreen, arginfo_Rvideo_view_is_fullscreen)
 	ZEND_FE(Rpdf_document_create, arginfo_Rpdf_document_create)
 	ZEND_FE(Rpdf_document_delete, arginfo_Rpdf_document_delete)
 	ZEND_FE(Rpdf_document_set_title, arginfo_Rpdf_document_set_title)
@@ -3955,6 +4198,17 @@ static void register_raven_controls_symbols(int module_number)
 	REGISTER_LONG_CONSTANT("R_SYSTEM_WEB_VIEW_LOADING", R_SYSTEM_WEB_VIEW_LOADING, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_SYSTEM_WEB_VIEW_LOADED", R_SYSTEM_WEB_VIEW_LOADED, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_SYSTEM_WEB_VIEW_FAILED", R_SYSTEM_WEB_VIEW_FAILED, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_EMPTY", R_MEDIA_EMPTY, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_LOADING", R_MEDIA_LOADING, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_PAUSED", R_MEDIA_PAUSED, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_PLAYING", R_MEDIA_PLAYING, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_ENDED", R_MEDIA_ENDED, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_ERROR", R_MEDIA_ERROR, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_EVENT_STATE", R_MEDIA_EVENT_STATE, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_EVENT_LOADED", R_MEDIA_EVENT_LOADED, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_EVENT_TIME", R_MEDIA_EVENT_TIME, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_EVENT_ENDED", R_MEDIA_EVENT_ENDED, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_EVENT_ERROR", R_MEDIA_EVENT_ERROR, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_TABLE_SELECTION_SINGLE", R_TABLE_SELECTION_SINGLE, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_TABLE_SELECTION_MULTIPLE", R_TABLE_SELECTION_MULTIPLE, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_TABLE_SELECTION_NONE", R_TABLE_SELECTION_NONE, CONST_PERSISTENT);

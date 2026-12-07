@@ -1,11 +1,18 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 62f62b7e05e461a630bbd516cf886b712a3cc997 */
+ * Stub hash: 74375a752a77297faa19da49067b2c7f2d0adfff */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtest_set_deterministic, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, enabled, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtest_is_deterministic, 0, 0, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtest_set_fake_media, 0, 4, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, duration, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, width, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, height, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, fps, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtest_get_platform_tag, 0, 0, IS_STRING, 1)
@@ -150,6 +157,7 @@ ZEND_END_ARG_INFO()
 
 ZEND_FUNCTION(Rtest_set_deterministic);
 ZEND_FUNCTION(Rtest_is_deterministic);
+ZEND_FUNCTION(Rtest_set_fake_media);
 ZEND_FUNCTION(Rtest_get_platform_tag);
 ZEND_FUNCTION(Rtest_find);
 ZEND_FUNCTION(Rtest_click);
@@ -184,6 +192,7 @@ ZEND_METHOD(RGoldenResult, __construct);
 static const zend_function_entry ext_functions[] = {
 	ZEND_FE(Rtest_set_deterministic, arginfo_Rtest_set_deterministic)
 	ZEND_FE(Rtest_is_deterministic, arginfo_Rtest_is_deterministic)
+	ZEND_FE(Rtest_set_fake_media, arginfo_Rtest_set_fake_media)
 	ZEND_FE(Rtest_get_platform_tag, arginfo_Rtest_get_platform_tag)
 	ZEND_FE(Rtest_find, arginfo_Rtest_find)
 	ZEND_FE(Rtest_click, arginfo_Rtest_click)

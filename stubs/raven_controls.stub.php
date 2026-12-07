@@ -492,6 +492,72 @@ const R_SYSTEM_WEB_VIEW_FAILED = UNKNOWN;
 
 /**
  * @var int
+ * @cvalue R_MEDIA_EMPTY
+ */
+const R_MEDIA_EMPTY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_LOADING
+ */
+const R_MEDIA_LOADING = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_PAUSED
+ */
+const R_MEDIA_PAUSED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_PLAYING
+ */
+const R_MEDIA_PLAYING = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_ENDED
+ */
+const R_MEDIA_ENDED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_ERROR
+ */
+const R_MEDIA_ERROR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_EVENT_STATE
+ */
+const R_MEDIA_EVENT_STATE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_EVENT_LOADED
+ */
+const R_MEDIA_EVENT_LOADED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_EVENT_TIME
+ */
+const R_MEDIA_EVENT_TIME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_EVENT_ENDED
+ */
+const R_MEDIA_EVENT_ENDED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_EVENT_ERROR
+ */
+const R_MEDIA_EVENT_ERROR = UNKNOWN;
+
+/**
+ * @var int
  * @cvalue R_TABLE_SELECTION_SINGLE
  */
 const R_TABLE_SELECTION_SINGLE = UNKNOWN;
@@ -2808,6 +2874,223 @@ function Rsystem_web_view_set_event_callback(int $view, ?callable $callback, mix
  * where unsupported.
  */
 function Rsystem_web_view_get_native_handle(int $view): int {}
+
+/**
+ * Returns R_TRUE when the system can play media here (the framework is there).
+ */
+function Rmedia_is_supported(): int {}
+
+/**
+ * Returns The framework that plays: "AVFoundation", "Media Foundation", "GStreamer"; "" where none.
+ */
+function Rmedia_get_backend_name(): ?string {}
+
+/**
+ * A player with nothing loaded, for sound or for pictures drawn by the application.
+ */
+function Rmedia_player_create(): int {}
+
+/**
+ * Stops and deletes a player made by Rmedia_player_create (the one of a VideoView goes with it).
+ */
+function Rmedia_player_destroy(int $player): void {}
+
+/**
+ * Returns R_TRUE while the player exists (a sound of Rsound_play is gone once it ended).
+ */
+function Rmedia_player_is_valid(int $player): int {}
+
+/**
+ * Opens a file; it is then paused at its start (R_MEDIA_LOADING,
+ * then R_MEDIA_PAUSED). What was loaded before is stopped.
+ * Returns R_FALSE when it cannot even be opened (the state is then R_MEDIA_ERROR).
+ */
+function Rmedia_player_load_file(int $player, ?string $path): int {}
+
+/**
+ * Opens an address ("https://...", "file:///..."), where the system streams it.
+ */
+function Rmedia_player_load_url(int $player, ?string $url): int {}
+
+/**
+ * Stops and lets go of what is loaded (R_MEDIA_EMPTY).
+ */
+function Rmedia_player_close(int $player): void {}
+
+/**
+ * Returns The file or address loaded, "" when none.
+ */
+function Rmedia_player_get_source(int $player): ?string {}
+
+/**
+ * Plays. While it loads, it plays as soon as it can; at its end, it starts again.
+ */
+function Rmedia_player_play(int $player): void {}
+
+function Rmedia_player_pause(int $player): void {}
+
+/**
+ * Pauses and goes back to the start.
+ */
+function Rmedia_player_stop(int $player): void {}
+
+/**
+ * Goes to a time, in seconds from the start (playing or paused, it stays so).
+ */
+function Rmedia_player_seek(int $player, float $seconds): void {}
+
+function Rmedia_player_get_state(int $player): int {}
+
+/**
+ * Returns Seconds from the start.
+ */
+function Rmedia_player_get_position(int $player): float {}
+
+/**
+ * Returns Seconds; 0 while it loads, and for a live stream.
+ */
+function Rmedia_player_get_duration(int $player): float {}
+
+/**
+ * Returns R_TRUE when it has a picture; `width` and `height` (may be NULL) receive its size in pixels.
+ */
+function Rmedia_player_get_video_size(int $player, ?int &$width, ?int &$height): int {}
+
+function Rmedia_player_has_audio(int $player): int {}
+
+/**
+ * Returns Why it cannot be played, "" when all is well.
+ */
+function Rmedia_player_get_error(int $player): ?string {}
+
+/**
+ * The loudness, 0 (silent) to 1 (as recorded, the default).
+ */
+function Rmedia_player_set_volume(int $player, float $volume): void {}
+
+function Rmedia_player_get_volume(int $player): float {}
+
+function Rmedia_player_set_muted(int $player, int $muted): void {}
+
+function Rmedia_player_is_muted(int $player): int {}
+
+/**
+ * R_TRUE: at its end it starts again (R_MEDIA_EVENT_ENDED is not sent).
+ */
+function Rmedia_player_set_loop(int $player, int $loop): void {}
+
+function Rmedia_player_get_loop(int $player): int {}
+
+/**
+ * The speed: 1 normal, 0.5 half, 2 twice (0.25 to 4; the sound follows where the system can).
+ */
+function Rmedia_player_set_rate(int $player, float $rate): void {}
+
+function Rmedia_player_get_rate(int $player): float {}
+
+/**
+ * The picture of now, as a texture to draw (Rdraw_image, an
+ * Image): brought up to date by this call, so call it each time you
+ * draw, from the UI thread. The same texture all along, while the size of
+ * the picture stays the same. R_INVALID_ID before the first picture.
+ */
+function Rmedia_player_get_texture(int $player): int {}
+
+/**
+ * Returns The pictures taken from the stream since it was loaded (a measure of the frame rate, a test).
+ */
+function Rmedia_player_get_frame_count(int $player): int {}
+
+/**
+ * Called when the player changes; `player` is the player itself, even for the player of a VideoView.
+ */
+function Rmedia_player_set_event_callback(int $player, ?callable $callback, mixed $user_data): void {}
+
+/**
+ * Plays a sound once, for the interface (a click, a chime), and
+ * forgets it: the player it makes deletes itself at the end, or on an
+ * error. Several play at once.
+ * 0 to 1.
+ * Returns That player, valid until the sound ends (to stop it sooner);
+ * R_INVALID_ID when it cannot be played.
+ */
+function Rsound_play(?string $path, float $volume): int {}
+
+/**
+ * Stops every sound of Rsound_play.
+ */
+function Rsound_stop_all(): void {}
+
+/**
+ * VideoView: the picture of a media player, fitted in the widget as an
+ * Image (Rvideo_view_set_stretch), with controls over it when asked:
+ * play / pause, the time, a bar to go anywhere in it, the sound and its
+ * loudness, and full screen when the application handles it. The
+ * keyboard: Space or K plays and pauses, Left / Right go 5 seconds back
+ * and forth, Home / End to the start and the end, Up / Down change the
+ * loudness, M turns the sound off and on. A sound without picture shows
+ * its name. Where media cannot be played (Rmedia_is_supported) it shows
+ * why.
+ *
+ * The action of the widget (Rwidget_set_action, OnChanged in XML) is
+ * fired each time its state changes.
+ */
+function Rvideo_view_create(): int {}
+
+/**
+ * Returns Its player, for every Rmedia_player_* function (they also take the VideoView itself).
+ */
+function Rvideo_view_get_player(int $view): int {}
+
+/**
+ * Shortcuts for Rmedia_player_load_file / _load_url on its player; with AutoPlay, it plays.
+ */
+function Rvideo_view_load_file(int $view, ?string $path): int {}
+
+function Rvideo_view_load_url(int $view, ?string $url): int {}
+
+/**
+ * R_TRUE: what is loaded plays at once (XML AutoPlay). Default R_FALSE.
+ */
+function Rvideo_view_set_autoplay(int $view, int $autoplay): void {}
+
+function Rvideo_view_get_autoplay(int $view): int {}
+
+/**
+ * How the picture fills the widget, as an Image: R_STRETCH_FIT (the default) keeps all of it.
+ */
+function Rvideo_view_set_stretch(int $view, int $stretch): void {}
+
+function Rvideo_view_get_stretch(int $view): int {}
+
+/**
+ * R_TRUE shows the controls over the bottom of the picture (XML
+ * Controls): always while it does not play, while the pointer moves
+ * over it or the keyboard uses them; they hide 3 seconds after. Default R_FALSE.
+ */
+function Rvideo_view_set_controls(int $view, int $shown): void {}
+
+function Rvideo_view_get_controls(int $view): int {}
+
+/**
+ * Returns R_TRUE while the controls are shown (they hide while it plays).
+ */
+function Rvideo_view_are_controls_visible(int $view): int {}
+
+/**
+ * The controls get a full screen button, which calls this with
+ * the state asked for: the application gives the view the room (hides
+ * what is around it, makes its window fill the screen) and the button
+ * shows the way back. NULL removes the button.
+ */
+function Rvideo_view_set_fullscreen_callback(int $view, ?callable $callback, mixed $user_data): void {}
+
+/**
+ * The state the button shows (also set by its clicks).
+ */
+function Rvideo_view_set_fullscreen(int $view, int $fullscreen): void {}
+
+function Rvideo_view_is_fullscreen(int $view): int {}
 
 function Rpdf_document_create(): int {}
 

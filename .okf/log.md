@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07
+
+* **Synced**: Raven main `21e6f04d455ce5bcd9bf65248558831984e8f383` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,803 `RAVEN_API` functions, 1,798 bound (1,775 generated, 23 manual). PR #295 (vanedaltro/feat/media-playback): `R_WIDGET_VIDEO_VIEW`, `Rmedia_*`, `Rmedia_player_*`, `Rsound_*`, `Rvideo_view_*`, `Rtest_set_fake_media`, `RMediaState`, `RMediaEvent`. `config.m4` compiles `src/widgets/video_view.c` and `src/media/media.c`, plus `src/media/media_gstreamer.c` (`RAVEN_MEDIA_GSTREAMER`) on Linux and `src/media/media_avfoundation.m` (`RAVEN_MEDIA_AVFOUNDATION`, ARC) on macOS. GStreamer / AVFoundation are opened at run time; nothing extra is linked. All 47 new functions generated; no new manuals. Suite 97 passed (1,126 assertions).
+
 ## 2026-12-06
 
 * **Synced**: Raven main `8c677ae5412538c68f5a85d264769a126c7f4051` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API unchanged: 1,756 `RAVEN_API` functions, 1,751 bound (1,728 generated, 23 manual). PR #320 (vanedaltro/fix/font-fuzz-crash): `src/render/font_raster.c` refuses a glyf or loca table at offset 0. PR #322 (vanedaltro/fix/gif-fuzz-timeout): `src/render/image_decode.c` bounds GIF pixels by data size. No header, CMake, or binding changes. Suite 94 passed (1,045 assertions).

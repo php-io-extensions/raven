@@ -366,6 +366,12 @@ const R_WIDGET_RICH_TEXT_EDITOR = UNKNOWN;
 
 /**
  * @var int
+ * @cvalue R_WIDGET_VIDEO_VIEW
+ */
+const R_WIDGET_VIDEO_VIEW = UNKNOWN;
+
+/**
+ * @var int
  * @cvalue R_WIDGET_LAST_
  */
 const R_WIDGET_LAST_ = UNKNOWN;
