@@ -929,6 +929,23 @@
                 }
             ]
         },
+        "Rwindow_get_count": {
+            "header": "raven_window.h",
+            "ret": "int",
+            "params": [],
+            "doc": "Number of windows of the application: every window made with\nRwindow_create or from XML that is not destroyed yet, the hidden ones,\nthe splash screen, owned windows (Rwindow_set_owner), the floating\nwindows of dock areas and a window Raven opened to show a dialog\nincluded. The window of an inspector (Rwindow_get_inspector) and the\none that shows an island in the camera housing are not counted: they\nbelong to their window. A window is no longer counted from the moment\nit starts to be destroyed (Rwindow_destroy, closed, or with its\nowner). Menus, lists and popups are inside their window\n(Rwindow_get_popup_count)."
+        },
+        "Rwindow_get_at": {
+            "header": "raven_window.h",
+            "ret": "Rid",
+            "params": [
+                {
+                    "name": "index",
+                    "type": "int"
+                }
+            ],
+            "doc": "Returns The index-th window, from 0 to Rwindow_get_count() - 1, in the\norder they were created; R_INVALID_ID out of range. Destroying a window\nmoves the ones after it down, and takes the windows it owns with it:\nto destroy several, read the handles first, then destroy the ones that\nare still valid (Rwindow_is_valid)."
+        },
         "Rwindow_set_content": {
             "header": "raven_window.h",
             "ret": "void",
@@ -10342,6 +10359,528 @@
             ],
             "doc": "Stored rows: writes \"1\" or \"0\" in the cell (no callback is called)."
         },
+        "Rtree_table_add_node": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "parent",
+                    "type": "int"
+                },
+                {
+                    "name": "cells",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Adds a node at the end of the children of `parent` (0: the top\nlevel), with its cells separated by '|' as in Rtable_add_row (NULL:\nempty). return The number naming the node (> 0), or 0 on error."
+        },
+        "Rtree_table_insert_node": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "parent",
+                    "type": "int"
+                },
+                {
+                    "name": "index",
+                    "type": "int"
+                },
+                {
+                    "name": "cells",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Adds a node among the children of `parent` at `index` (from 0; -1 or past the end: last)."
+        },
+        "Rtree_table_remove_node": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "Removes a node and every node under it."
+        },
+        "Rtree_table_move_node": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "parent",
+                    "type": "int"
+                },
+                {
+                    "name": "index",
+                    "type": "int"
+                }
+            ],
+            "doc": "Moves a node, with its subtree, among the children of `parent` at\n`index` (-1: last). A node cannot go under itself. return R_TRUE when moved."
+        },
+        "Rtree_table_is_node_valid": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "R_TRUE for a node of the tree table (0, the root, included). Virtual: a node expanded or shown."
+        },
+        "Rtree_table_get_node_count": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Stored nodes, shown or not (the root not counted)."
+        },
+        "Rtree_table_get_parent": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "The parent of a node (0 at the top level), -1 for none. Virtual: of a node expanded or shown."
+        },
+        "Rtree_table_get_child_count": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "Children of a node (0: the top-level nodes). Virtual: asks the application."
+        },
+        "Rtree_table_get_child": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "index",
+                    "type": "int"
+                }
+            ],
+            "doc": "The child of a node at `index`, or 0. Virtual: asks the application."
+        },
+        "Rtree_table_get_depth": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "Level of a node: 0 at the top, -1 for none. Virtual: of a node expanded or shown."
+        },
+        "Rtree_table_set_node_cell": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "column",
+                    "type": "int"
+                },
+                {
+                    "name": "text",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "The text of a cell of a stored node, shown or not."
+        },
+        "Rtree_table_get_node_cell": {
+            "header": "raven_controls.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "column",
+                    "type": "int"
+                }
+            ],
+            "doc": "The text of a cell of a node (virtual: asks the application). \"\" for none."
+        },
+        "Rtree_table_set_node_icon": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "texture",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "An icon before the text of the first column (Ricon_get(\"folder\"), any texture), R_INVALID_ID for none."
+        },
+        "Rtree_table_get_node_icon": {
+            "header": "raven_controls.h",
+            "ret": "Rid",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ]
+        },
+        "Rtree_table_set_node_has_children": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "has_children",
+                    "type": "int"
+                }
+            ],
+            "doc": "A stored node shows a chevron before it has children\n(HasChildren=\"true\"): opening it calls the expanded callback, where the\napplication adds them (now, or later when they are loaded)."
+        },
+        "Rtree_table_set_expanded": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "expanded",
+                    "type": "int"
+                }
+            ],
+            "doc": "Opens or closes a node (a node inside a closed one keeps the state it is given)."
+        },
+        "Rtree_table_is_expanded": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ]
+        },
+        "Rtree_table_expand_all": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "Opens a node and every node under it (0: the whole tree). Virtual: asks for every node under it."
+        },
+        "Rtree_table_collapse_all": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "Closes a node and every node under it (0: the whole tree)."
+        },
+        "Rtree_table_get_row_node": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "row",
+                    "type": "int"
+                }
+            ],
+            "doc": "The node shown at a row, 0 for none."
+        },
+        "Rtree_table_get_node_row": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "The row a node is shown at, -1 when it is inside a closed node (or does not exist)."
+        },
+        "Rtree_table_reveal_node": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "Opens the parents of a stored node and scrolls to it."
+        },
+        "Rtree_table_select_node": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "Reveals a node and makes it the selection (0: none); the selection callback is not called."
+        },
+        "Rtree_table_get_selected_node": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The node of the selected row (the last one clicked in multiple selection), 0 for none."
+        },
+        "Rtree_table_set_expanded_callback": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "callback",
+                    "type": "RTreeTableExpandCallback"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ],
+            "doc": "Called when the user or the application opens or closes a node (lazy loading)."
+        },
+        "Rtree_table_set_virtual": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "child_count",
+                    "type": "RTreeTableChildCountCallback"
+                },
+                {
+                    "name": "child",
+                    "type": "RTreeTableChildCallback"
+                },
+                {
+                    "name": "has_children",
+                    "type": "RTreeTableHasChildrenCallback"
+                },
+                {
+                    "name": "cell_text",
+                    "type": "RTreeTableNodeTextCallback"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ],
+            "doc": "Makes the tree virtual: the stored nodes are removed and the\napplication gives the tree with the callbacks, asked for the rows\ndrawn only. `has_children` may be NULL (the count is asked then).\n`child_count` NULL makes the tree stored again, empty."
+        },
+        "Rtree_table_set_icon_callback": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "callback",
+                    "type": "RTreeTableNodeIconCallback"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ],
+            "doc": "Virtual tree: the icons of the nodes."
+        },
+        "Rtree_table_refresh": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                }
+            ],
+            "doc": "Virtual tree: the children of `node` changed (0: anything, after a\nsort for instance). Their counts are asked again; the nodes that were\nopen stay open, found again by their numbers."
+        },
+        "Rtree_table_set_guide_lines": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "visible",
+                    "type": "int"
+                }
+            ],
+            "doc": "Vertical lines that join the children of a node (GuideLines=\"true\")."
+        },
+        "Rtree_table_get_guide_lines": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rtree_table_set_type_search": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "enabled",
+                    "type": "int"
+                }
+            ],
+            "doc": "Typing the first letters of a name goes to it (TypeSearch, on by default)."
+        },
         "Rdate_picker_set_date": {
             "header": "raven_controls.h",
             "ret": "void",
@@ -14601,6 +15140,554 @@
             ],
             "doc": "The view of the system, to go further than these functions:\na WKWebView* on macOS and iOS, an ICoreWebView2* on Windows (NULL\nuntil WebView2 has made the view, a moment after it is created). NULL\nwhere unsupported."
         },
+        "Rmedia_is_supported": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [],
+            "doc": "Returns R_TRUE when the system can play media here (the framework is there)."
+        },
+        "Rmedia_get_backend_name": {
+            "header": "raven_controls.h",
+            "ret": "const char *",
+            "params": [],
+            "doc": "Returns The framework that plays: \"AVFoundation\", \"Media Foundation\", \"GStreamer\"; \"\" where none."
+        },
+        "Rmedia_player_create": {
+            "header": "raven_controls.h",
+            "ret": "Rid",
+            "params": [],
+            "doc": "A player with nothing loaded, for sound or for pictures drawn by the application."
+        },
+        "Rmedia_player_destroy": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Stops and deletes a player made by Rmedia_player_create (the one of a VideoView goes with it)."
+        },
+        "Rmedia_player_is_valid": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Returns R_TRUE while the player exists (a sound of Rsound_play is gone once it ended)."
+        },
+        "Rmedia_player_load_file": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                },
+                {
+                    "name": "path",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Opens a file; it is then paused at its start (R_MEDIA_LOADING,\nthen R_MEDIA_PAUSED). What was loaded before is stopped.\nReturns R_FALSE when it cannot even be opened (the state is then R_MEDIA_ERROR)."
+        },
+        "Rmedia_player_load_url": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                },
+                {
+                    "name": "url",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Opens an address (\"https://...\", \"file:///...\"), where the system streams it."
+        },
+        "Rmedia_player_close": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Stops and lets go of what is loaded (R_MEDIA_EMPTY)."
+        },
+        "Rmedia_player_get_source": {
+            "header": "raven_controls.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Returns The file or address loaded, \"\" when none."
+        },
+        "Rmedia_player_play": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Plays. While it loads, it plays as soon as it can; at its end, it starts again."
+        },
+        "Rmedia_player_pause": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rmedia_player_stop": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Pauses and goes back to the start."
+        },
+        "Rmedia_player_seek": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                },
+                {
+                    "name": "seconds",
+                    "type": "double"
+                }
+            ],
+            "doc": "Goes to a time, in seconds from the start (playing or paused, it stays so)."
+        },
+        "Rmedia_player_get_state": {
+            "header": "raven_controls.h",
+            "ret": "RMediaState",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rmedia_player_get_position": {
+            "header": "raven_controls.h",
+            "ret": "double",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Returns Seconds from the start."
+        },
+        "Rmedia_player_get_duration": {
+            "header": "raven_controls.h",
+            "ret": "double",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Returns Seconds; 0 while it loads, and for a live stream."
+        },
+        "Rmedia_player_get_video_size": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                },
+                {
+                    "name": "width",
+                    "type": "int *"
+                },
+                {
+                    "name": "height",
+                    "type": "int *"
+                }
+            ],
+            "doc": "Returns R_TRUE when it has a picture; `width` and `height` (may be NULL) receive its size in pixels."
+        },
+        "Rmedia_player_has_audio": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rmedia_player_get_error": {
+            "header": "raven_controls.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Returns Why it cannot be played, \"\" when all is well."
+        },
+        "Rmedia_player_set_volume": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                },
+                {
+                    "name": "volume",
+                    "type": "float"
+                }
+            ],
+            "doc": "The loudness, 0 (silent) to 1 (as recorded, the default)."
+        },
+        "Rmedia_player_get_volume": {
+            "header": "raven_controls.h",
+            "ret": "float",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rmedia_player_set_muted": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                },
+                {
+                    "name": "muted",
+                    "type": "int"
+                }
+            ]
+        },
+        "Rmedia_player_is_muted": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rmedia_player_set_loop": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                },
+                {
+                    "name": "loop",
+                    "type": "int"
+                }
+            ],
+            "doc": "R_TRUE: at its end it starts again (R_MEDIA_EVENT_ENDED is not sent)."
+        },
+        "Rmedia_player_get_loop": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rmedia_player_set_rate": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                },
+                {
+                    "name": "rate",
+                    "type": "float"
+                }
+            ],
+            "doc": "The speed: 1 normal, 0.5 half, 2 twice (0.25 to 4; the sound follows where the system can)."
+        },
+        "Rmedia_player_get_rate": {
+            "header": "raven_controls.h",
+            "ret": "float",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rmedia_player_get_texture": {
+            "header": "raven_controls.h",
+            "ret": "Rid",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The picture of now, as a texture to draw (Rdraw_image, an\nImage): brought up to date by this call, so call it each time you\ndraw, from the UI thread. The same texture all along, while the size of\nthe picture stays the same. R_INVALID_ID before the first picture."
+        },
+        "Rmedia_player_get_frame_count": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Returns The pictures taken from the stream since it was loaded (a measure of the frame rate, a test)."
+        },
+        "Rmedia_player_set_event_callback": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                },
+                {
+                    "name": "callback",
+                    "type": "RMediaEventCallback"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ],
+            "doc": "Called when the player changes; `player` is the player itself, even for the player of a VideoView."
+        },
+        "Rsound_play": {
+            "header": "raven_controls.h",
+            "ret": "Rid",
+            "params": [
+                {
+                    "name": "path",
+                    "type": "const char *"
+                },
+                {
+                    "name": "volume",
+                    "type": "float"
+                }
+            ],
+            "doc": "Plays a sound once, for the interface (a click, a chime), and\nforgets it: the player it makes deletes itself at the end, or on an\nerror. Several play at once.\n0 to 1.\nReturns That player, valid until the sound ends (to stop it sooner);\nR_INVALID_ID when it cannot be played."
+        },
+        "Rsound_stop_all": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [],
+            "doc": "Stops every sound of Rsound_play."
+        },
+        "Rvideo_view_create": {
+            "header": "raven_controls.h",
+            "ret": "Rid",
+            "params": [],
+            "doc": "VideoView: the picture of a media player, fitted in the widget as an\nImage (Rvideo_view_set_stretch), with controls over it when asked:\nplay / pause, the time, a bar to go anywhere in it, the sound and its\nloudness, and full screen when the application handles it. The\nkeyboard: Space or K plays and pauses, Left / Right go 5 seconds back\nand forth, Home / End to the start and the end, Up / Down change the\nloudness, M turns the sound off and on. A sound without picture shows\nits name. Where media cannot be played (Rmedia_is_supported) it shows\nwhy.\n\nThe action of the widget (Rwidget_set_action, OnChanged in XML) is\nfired each time its state changes."
+        },
+        "Rvideo_view_get_player": {
+            "header": "raven_controls.h",
+            "ret": "Rid",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Returns Its player, for every Rmedia_player_* function (they also take the VideoView itself)."
+        },
+        "Rvideo_view_load_file": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "path",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Shortcuts for Rmedia_player_load_file / _load_url on its player; with AutoPlay, it plays."
+        },
+        "Rvideo_view_load_url": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "url",
+                    "type": "const char *"
+                }
+            ]
+        },
+        "Rvideo_view_set_autoplay": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "autoplay",
+                    "type": "int"
+                }
+            ],
+            "doc": "R_TRUE: what is loaded plays at once (XML AutoPlay). Default R_FALSE."
+        },
+        "Rvideo_view_get_autoplay": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rvideo_view_set_stretch": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "stretch",
+                    "type": "RStretch"
+                }
+            ],
+            "doc": "How the picture fills the widget, as an Image: R_STRETCH_FIT (the default) keeps all of it."
+        },
+        "Rvideo_view_get_stretch": {
+            "header": "raven_controls.h",
+            "ret": "RStretch",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rvideo_view_set_controls": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "shown",
+                    "type": "int"
+                }
+            ],
+            "doc": "R_TRUE shows the controls over the bottom of the picture (XML\nControls): always while it does not play, while the pointer moves\nover it or the keyboard uses them; they hide 3 seconds after. Default R_FALSE."
+        },
+        "Rvideo_view_get_controls": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rvideo_view_are_controls_visible": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Returns R_TRUE while the controls are shown (they hide while it plays)."
+        },
+        "Rvideo_view_set_fullscreen_callback": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "callback",
+                    "type": "RVideoViewFullscreenCallback"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ],
+            "doc": "The controls get a full screen button, which calls this with\nthe state asked for: the application gives the view the room (hides\nwhat is around it, makes its window fill the screen) and the button\nshows the way back. NULL removes the button."
+        },
+        "Rvideo_view_set_fullscreen": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "fullscreen",
+                    "type": "int"
+                }
+            ],
+            "doc": "The state the button shows (also set by its clicks)."
+        },
+        "Rvideo_view_is_fullscreen": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                }
+            ]
+        },
         "Rpdf_document_create": {
             "header": "raven_controls.h",
             "ret": "Rid",
@@ -16456,6 +17543,648 @@
                 {
                     "name": "callback",
                     "type": "RTextEditorChangedCallback"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "Rrich_text_editor_create": {
+            "header": "raven_text_editor.h",
+            "ret": "Rid",
+            "params": []
+        },
+        "Rrich_text_editor_set_markdown": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "markdown",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Replaces the document with Markdown (CommonMark: titles, lists, quotes, code, emphasis, links; <u> for underlined). Clears the history. XML: the text inside the element, or Markdown."
+        },
+        "Rrich_text_editor_get_markdown": {
+            "header": "raven_text_editor.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The document as Markdown; set_markdown gives the same document back. Valid until the next call."
+        },
+        "Rrich_text_editor_set_html": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "html",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Replaces the document with HTML, keeping what it can hold. Clears the history. XML: Html."
+        },
+        "Rrich_text_editor_get_html": {
+            "header": "raven_text_editor.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The document as HTML (a fragment: h1-h3, p, ul / ol / li, blockquote, pre, strong, em, u, s, code, a). Valid until the next call."
+        },
+        "Rrich_text_editor_set_text": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "text",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Replaces the document with plain text: a paragraph per line. Clears the history."
+        },
+        "Rrich_text_editor_get_text": {
+            "header": "raven_text_editor.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The text without its looks, a line per paragraph. Valid until the next call."
+        },
+        "Rrich_text_editor_insert_text": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "text",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Types plain text in place of the selection, as one step of the history (the changed callback is called)."
+        },
+        "Rrich_text_editor_insert_html": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "html",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Puts HTML in place of the selection, as pasting it would (one step of the history)."
+        },
+        "Rrich_text_editor_insert_markdown": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "markdown",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Puts Markdown in place of the selection (one step of the history)."
+        },
+        "Rrich_text_editor_get_paragraph_count": {
+            "header": "raven_text_editor.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_get_paragraph_text": {
+            "header": "raven_text_editor.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "paragraph",
+                    "type": "int"
+                }
+            ],
+            "doc": "The text of a paragraph, without its looks. Valid until the next call."
+        },
+        "Rrich_text_editor_get_paragraph_block": {
+            "header": "raven_text_editor.h",
+            "ret": "RRichTextBlock",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "paragraph",
+                    "type": "int"
+                }
+            ]
+        },
+        "Rrich_text_editor_get_paragraph_indent": {
+            "header": "raven_text_editor.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "paragraph",
+                    "type": "int"
+                }
+            ],
+            "doc": "How deep an item of a list is (0: not in another list)."
+        },
+        "Rrich_text_editor_get_style_at": {
+            "header": "raven_text_editor.h",
+            "ret": "Ruint",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "paragraph",
+                    "type": "int"
+                },
+                {
+                    "name": "offset",
+                    "type": "int"
+                }
+            ],
+            "doc": "The looks (RRichTextStyle) of the character at `offset` of a paragraph."
+        },
+        "Rrich_text_editor_set_selection": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "anchor_paragraph",
+                    "type": "int"
+                },
+                {
+                    "name": "anchor_offset",
+                    "type": "int"
+                },
+                {
+                    "name": "caret_paragraph",
+                    "type": "int"
+                },
+                {
+                    "name": "caret_offset",
+                    "type": "int"
+                }
+            ],
+            "doc": "Selects from the anchor to the caret (equal: no selection, the caret there)."
+        },
+        "Rrich_text_editor_get_selection": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "anchor_paragraph",
+                    "type": "int *"
+                },
+                {
+                    "name": "anchor_offset",
+                    "type": "int *"
+                },
+                {
+                    "name": "caret_paragraph",
+                    "type": "int *"
+                },
+                {
+                    "name": "caret_offset",
+                    "type": "int *"
+                }
+            ]
+        },
+        "Rrich_text_editor_select_all": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_get_selected_text": {
+            "header": "raven_text_editor.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The selected text, without its looks. Valid until the next call."
+        },
+        "Rrich_text_editor_set_style": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "style",
+                    "type": "Ruint"
+                },
+                {
+                    "name": "enabled",
+                    "type": "int"
+                }
+            ],
+            "doc": "Turns looks (RRichTextStyle, R_RICH_TEXT_LINK aside) on or off\nover the selection; with no selection, for what is typed next at the\ncaret."
+        },
+        "Rrich_text_editor_toggle_style": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "style",
+                    "type": "Ruint"
+                }
+            ],
+            "doc": "Turns a look off where all the selection has it, else on (Ctrl+B...)."
+        },
+        "Rrich_text_editor_get_style": {
+            "header": "raven_text_editor.h",
+            "ret": "Ruint",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The looks the whole selection has (with no selection: those\nthat what is typed will have), R_RICH_TEXT_LINK when some of it is a link."
+        },
+        "Rrich_text_editor_set_block": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "block",
+                    "type": "RRichTextBlock"
+                }
+            ],
+            "doc": "Makes the paragraphs of the selection of a kind. Lines of code lose their looks."
+        },
+        "Rrich_text_editor_get_block": {
+            "header": "raven_text_editor.h",
+            "ret": "RRichTextBlock",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The kind of the paragraph of the caret."
+        },
+        "Rrich_text_editor_indent": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "levels",
+                    "type": "int"
+                }
+            ],
+            "doc": "Indents (`levels` > 0) or outdents the items of lists of the selection (Tab, Shift+Tab)."
+        },
+        "Rrich_text_editor_set_link": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "url",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Makes the selection a link to `url` (NULL or \"\": no link any\nmore). With no selection: the link the caret is in; outside of any, the\naddress is typed as a link."
+        },
+        "Rrich_text_editor_get_link": {
+            "header": "raven_text_editor.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "The address of the link at the caret (or at the start of the selection), NULL when there is none."
+        },
+        "Rrich_text_editor_edit_link": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Opens the bar where the address of the link of the selection is typed (Ctrl+K)."
+        },
+        "Rrich_text_editor_undo": {
+            "header": "raven_text_editor.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_redo": {
+            "header": "raven_text_editor.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_can_undo": {
+            "header": "raven_text_editor.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_can_redo": {
+            "header": "raven_text_editor.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_clear_history": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_set_read_only": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "read_only",
+                    "type": "int"
+                }
+            ],
+            "doc": "The text can be selected and copied, not changed; links follow on a plain click. XML: ReadOnly."
+        },
+        "Rrich_text_editor_is_read_only": {
+            "header": "raven_text_editor.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_set_placeholder": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "text",
+                    "type": "const char *"
+                }
+            ],
+            "doc": "Text shown while the document is empty. XML: Placeholder."
+        },
+        "Rrich_text_editor_set_toolbar": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "visible",
+                    "type": "int"
+                }
+            ],
+            "doc": "Shows or hides the toolbar (shown by default). XML: Toolbar."
+        },
+        "Rrich_text_editor_get_toolbar": {
+            "header": "raven_text_editor.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ]
+        },
+        "Rrich_text_editor_set_markdown_shortcuts": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "enabled",
+                    "type": "int"
+                }
+            ],
+            "doc": "Formats what is typed as Markdown (\"# \", \"- \", **bold**...), on by default. XML: MarkdownShortcuts."
+        },
+        "Rrich_text_editor_set_spell_check": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "enabled",
+                    "type": "int"
+                }
+            ],
+            "doc": "Underlines the misspelled words (off by default; widgets/spelling.c, as TextEditor). XML: SpellCheck, SpellLanguage."
+        },
+        "Rrich_text_editor_set_spell_language": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "language",
+                    "type": "const char *"
+                }
+            ]
+        },
+        "Rrich_text_editor_set_font": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "font",
+                    "type": "Rid"
+                },
+                {
+                    "name": "size",
+                    "type": "float"
+                }
+            ],
+            "doc": "The font of the text (titles are made from it, code is in the monospace font) and its size (0: the theme's). XML: Font, TextSize."
+        },
+        "Rrich_text_editor_scroll_to_caret": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                }
+            ],
+            "doc": "Scrolls so that the caret is seen."
+        },
+        "Rrich_text_editor_set_changed_callback": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "callback",
+                    "type": "RRichTextChangedCallback"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "Rrich_text_editor_set_selection_callback": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "callback",
+                    "type": "RRichTextChangedCallback"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ],
+            "doc": "Called when the selection or the caret moved (to update a toolbar of the application)."
+        },
+        "Rrich_text_editor_set_link_callback": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "callback",
+                    "type": "RRichTextLinkCallback"
                 },
                 {
                     "name": "user_data",
@@ -25169,6 +26898,29 @@
             "ret": "int",
             "params": []
         },
+        "Rtest_set_fake_media": {
+            "header": "raven_testing.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "duration",
+                    "type": "double"
+                },
+                {
+                    "name": "width",
+                    "type": "int"
+                },
+                {
+                    "name": "height",
+                    "type": "int"
+                },
+                {
+                    "name": "fps",
+                    "type": "double"
+                }
+            ],
+            "doc": "Media players (raven_controls.h, VIDEO AND SOUND) made from now\non play a fake clip instead of their file: `duration` seconds of\n`width` x `height` pictures, `fps` per second, computed from the time\n(the red channel of the top-left pixel is the number of the picture,\nmodulo 256), with a sound track. It plays on the clock of the\nanimations, so with Rtest_set_deterministic each frame is 1/60 s of\nit. It opens at the first frame after the load; a source whose name\ncontains \"invalid\" fails then, one that ends in .wav, .mp3, .m4a, .aac,\n.ogg or .flac has no picture. Rmedia_is_supported is then R_TRUE.\nA duration of 0 or less gives the media of the system back."
+        },
         "Rtest_get_platform_tag": {
             "header": "raven_testing.h",
             "ret": "const char *",
@@ -27766,6 +29518,9 @@
                 "R_WIDGET_SYSTEM_WEB_VIEW",
                 "R_WIDGET_DIFF_VIEW",
                 "R_WIDGET_MERMAID_VIEW",
+                "R_WIDGET_TREE_TABLE",
+                "R_WIDGET_RICH_TEXT_EDITOR",
+                "R_WIDGET_VIDEO_VIEW",
                 "R_WIDGET_LAST_"
             ]
         },
@@ -28025,6 +29780,27 @@
                 "R_SYSTEM_WEB_VIEW_FAILED"
             ]
         },
+        "RMediaState": {
+            "header": "raven_controls.h",
+            "constants": [
+                "R_MEDIA_EMPTY",
+                "R_MEDIA_LOADING",
+                "R_MEDIA_PAUSED",
+                "R_MEDIA_PLAYING",
+                "R_MEDIA_ENDED",
+                "R_MEDIA_ERROR"
+            ]
+        },
+        "RMediaEvent": {
+            "header": "raven_controls.h",
+            "constants": [
+                "R_MEDIA_EVENT_STATE",
+                "R_MEDIA_EVENT_LOADED",
+                "R_MEDIA_EVENT_TIME",
+                "R_MEDIA_EVENT_ENDED",
+                "R_MEDIA_EVENT_ERROR"
+            ]
+        },
         "RTableSelectionMode": {
             "header": "raven_controls.h",
             "constants": [
@@ -28102,6 +29878,30 @@
                 "R_MARKER_ERROR",
                 "R_MARKER_WARNING",
                 "R_MARKER_INFO"
+            ]
+        },
+        "RRichTextStyle": {
+            "header": "raven_text_editor.h",
+            "constants": [
+                "R_RICH_TEXT_BOLD",
+                "R_RICH_TEXT_ITALIC",
+                "R_RICH_TEXT_UNDERLINE",
+                "R_RICH_TEXT_STRIKETHROUGH",
+                "R_RICH_TEXT_CODE",
+                "R_RICH_TEXT_LINK"
+            ]
+        },
+        "RRichTextBlock": {
+            "header": "raven_text_editor.h",
+            "constants": [
+                "R_RICH_TEXT_PARAGRAPH",
+                "R_RICH_TEXT_HEADING_1",
+                "R_RICH_TEXT_HEADING_2",
+                "R_RICH_TEXT_HEADING_3",
+                "R_RICH_TEXT_BULLET_LIST",
+                "R_RICH_TEXT_NUMBERED_LIST",
+                "R_RICH_TEXT_QUOTE",
+                "R_RICH_TEXT_CODE_BLOCK"
             ]
         },
         "RHeaderButtons": {
@@ -29389,6 +31189,126 @@
                 }
             ]
         },
+        "RTreeTableExpandCallback": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "expanded",
+                    "type": "int"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RTreeTableChildCountCallback": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RTreeTableChildCallback": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "parent",
+                    "type": "int"
+                },
+                {
+                    "name": "index",
+                    "type": "int"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RTreeTableHasChildrenCallback": {
+            "header": "raven_controls.h",
+            "ret": "int",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RTreeTableNodeTextCallback": {
+            "header": "raven_controls.h",
+            "ret": "const char *",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "column",
+                    "type": "int"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RTreeTableNodeIconCallback": {
+            "header": "raven_controls.h",
+            "ret": "Rid",
+            "params": [
+                {
+                    "name": "tree_table",
+                    "type": "Rid"
+                },
+                {
+                    "name": "node",
+                    "type": "int"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
         "RDateChangedCallback": {
             "header": "raven_controls.h",
             "ret": "void",
@@ -29817,6 +31737,42 @@
                 }
             ]
         },
+        "RMediaEventCallback": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "player",
+                    "type": "Rid"
+                },
+                {
+                    "name": "event",
+                    "type": "RMediaEvent"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RVideoViewFullscreenCallback": {
+            "header": "raven_controls.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "view",
+                    "type": "Rid"
+                },
+                {
+                    "name": "fullscreen",
+                    "type": "int"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
         "RTextEditorZoomCallback": {
             "header": "raven_text_editor.h",
             "ret": "void",
@@ -29882,6 +31838,38 @@
                 {
                     "name": "editor",
                     "type": "Rid"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RRichTextChangedCallback": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RRichTextLinkCallback": {
+            "header": "raven_text_editor.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "editor",
+                    "type": "Rid"
+                },
+                {
+                    "name": "url",
+                    "type": "const char *"
                 },
                 {
                     "name": "user_data",

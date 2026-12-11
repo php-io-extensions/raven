@@ -492,6 +492,72 @@ const R_SYSTEM_WEB_VIEW_FAILED = UNKNOWN;
 
 /**
  * @var int
+ * @cvalue R_MEDIA_EMPTY
+ */
+const R_MEDIA_EMPTY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_LOADING
+ */
+const R_MEDIA_LOADING = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_PAUSED
+ */
+const R_MEDIA_PAUSED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_PLAYING
+ */
+const R_MEDIA_PLAYING = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_ENDED
+ */
+const R_MEDIA_ENDED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_ERROR
+ */
+const R_MEDIA_ERROR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_EVENT_STATE
+ */
+const R_MEDIA_EVENT_STATE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_EVENT_LOADED
+ */
+const R_MEDIA_EVENT_LOADED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_EVENT_TIME
+ */
+const R_MEDIA_EVENT_TIME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_EVENT_ENDED
+ */
+const R_MEDIA_EVENT_ENDED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_MEDIA_EVENT_ERROR
+ */
+const R_MEDIA_EVENT_ERROR = UNKNOWN;
+
+/**
+ * @var int
  * @cvalue R_TABLE_SELECTION_SINGLE
  */
 const R_TABLE_SELECTION_SINGLE = UNKNOWN;
@@ -1591,6 +1657,162 @@ function Rtable_is_cell_checked(int $table, int $row, int $column): int {}
 function Rtable_set_cell_checked(int $table, int $row, int $column, int $checked): void {}
 
 /**
+ * Adds a node at the end of the children of `parent` (0: the top
+ * level), with its cells separated by '|' as in Rtable_add_row (NULL:
+ * empty). return The number naming the node (> 0), or 0 on error.
+ */
+function Rtree_table_add_node(int $tree_table, int $parent, ?string $cells): int {}
+
+/**
+ * Adds a node among the children of `parent` at `index` (from 0; -1 or past the end: last).
+ */
+function Rtree_table_insert_node(int $tree_table, int $parent, int $index, ?string $cells): int {}
+
+/**
+ * Removes a node and every node under it.
+ */
+function Rtree_table_remove_node(int $tree_table, int $node): void {}
+
+/**
+ * Moves a node, with its subtree, among the children of `parent` at
+ * `index` (-1: last). A node cannot go under itself. return R_TRUE when moved.
+ */
+function Rtree_table_move_node(int $tree_table, int $node, int $parent, int $index): int {}
+
+/**
+ * R_TRUE for a node of the tree table (0, the root, included). Virtual: a node expanded or shown.
+ */
+function Rtree_table_is_node_valid(int $tree_table, int $node): int {}
+
+/**
+ * Stored nodes, shown or not (the root not counted).
+ */
+function Rtree_table_get_node_count(int $tree_table): int {}
+
+/**
+ * The parent of a node (0 at the top level), -1 for none. Virtual: of a node expanded or shown.
+ */
+function Rtree_table_get_parent(int $tree_table, int $node): int {}
+
+/**
+ * Children of a node (0: the top-level nodes). Virtual: asks the application.
+ */
+function Rtree_table_get_child_count(int $tree_table, int $node): int {}
+
+/**
+ * The child of a node at `index`, or 0. Virtual: asks the application.
+ */
+function Rtree_table_get_child(int $tree_table, int $node, int $index): int {}
+
+/**
+ * Level of a node: 0 at the top, -1 for none. Virtual: of a node expanded or shown.
+ */
+function Rtree_table_get_depth(int $tree_table, int $node): int {}
+
+/**
+ * The text of a cell of a stored node, shown or not.
+ */
+function Rtree_table_set_node_cell(int $tree_table, int $node, int $column, ?string $text): void {}
+
+/**
+ * The text of a cell of a node (virtual: asks the application). "" for none.
+ */
+function Rtree_table_get_node_cell(int $tree_table, int $node, int $column): ?string {}
+
+/**
+ * An icon before the text of the first column (Ricon_get("folder"), any texture), R_INVALID_ID for none.
+ */
+function Rtree_table_set_node_icon(int $tree_table, int $node, int $texture): void {}
+
+function Rtree_table_get_node_icon(int $tree_table, int $node): int {}
+
+/**
+ * A stored node shows a chevron before it has children
+ * (HasChildren="true"): opening it calls the expanded callback, where the
+ * application adds them (now, or later when they are loaded).
+ */
+function Rtree_table_set_node_has_children(int $tree_table, int $node, int $has_children): void {}
+
+/**
+ * Opens or closes a node (a node inside a closed one keeps the state it is given).
+ */
+function Rtree_table_set_expanded(int $tree_table, int $node, int $expanded): void {}
+
+function Rtree_table_is_expanded(int $tree_table, int $node): int {}
+
+/**
+ * Opens a node and every node under it (0: the whole tree). Virtual: asks for every node under it.
+ */
+function Rtree_table_expand_all(int $tree_table, int $node): void {}
+
+/**
+ * Closes a node and every node under it (0: the whole tree).
+ */
+function Rtree_table_collapse_all(int $tree_table, int $node): void {}
+
+/**
+ * The node shown at a row, 0 for none.
+ */
+function Rtree_table_get_row_node(int $tree_table, int $row): int {}
+
+/**
+ * The row a node is shown at, -1 when it is inside a closed node (or does not exist).
+ */
+function Rtree_table_get_node_row(int $tree_table, int $node): int {}
+
+/**
+ * Opens the parents of a stored node and scrolls to it.
+ */
+function Rtree_table_reveal_node(int $tree_table, int $node): void {}
+
+/**
+ * Reveals a node and makes it the selection (0: none); the selection callback is not called.
+ */
+function Rtree_table_select_node(int $tree_table, int $node): void {}
+
+/**
+ * The node of the selected row (the last one clicked in multiple selection), 0 for none.
+ */
+function Rtree_table_get_selected_node(int $tree_table): int {}
+
+/**
+ * Called when the user or the application opens or closes a node (lazy loading).
+ */
+function Rtree_table_set_expanded_callback(int $tree_table, ?callable $callback, mixed $user_data): void {}
+
+/**
+ * Makes the tree virtual: the stored nodes are removed and the
+ * application gives the tree with the callbacks, asked for the rows
+ * drawn only. `has_children` may be NULL (the count is asked then).
+ * `child_count` NULL makes the tree stored again, empty.
+ */
+function Rtree_table_set_virtual(int $tree_table, ?callable $child_count, ?callable $child, ?callable $has_children, ?callable $cell_text, mixed $user_data): void {}
+
+/**
+ * Virtual tree: the icons of the nodes.
+ */
+function Rtree_table_set_icon_callback(int $tree_table, ?callable $callback, mixed $user_data): void {}
+
+/**
+ * Virtual tree: the children of `node` changed (0: anything, after a
+ * sort for instance). Their counts are asked again; the nodes that were
+ * open stay open, found again by their numbers.
+ */
+function Rtree_table_refresh(int $tree_table, int $node): void {}
+
+/**
+ * Vertical lines that join the children of a node (GuideLines="true").
+ */
+function Rtree_table_set_guide_lines(int $tree_table, int $visible): void {}
+
+function Rtree_table_get_guide_lines(int $tree_table): int {}
+
+/**
+ * Typing the first letters of a name goes to it (TypeSearch, on by default).
+ */
+function Rtree_table_set_type_search(int $tree_table, int $enabled): void {}
+
+/**
  * Sets the date (today when the picker is created). An invalid date is refused.
  */
 function Rdate_picker_set_date(int $date_picker, int $year, int $month, int $day): void {}
@@ -2652,6 +2874,223 @@ function Rsystem_web_view_set_event_callback(int $view, ?callable $callback, mix
  * where unsupported.
  */
 function Rsystem_web_view_get_native_handle(int $view): int {}
+
+/**
+ * Returns R_TRUE when the system can play media here (the framework is there).
+ */
+function Rmedia_is_supported(): int {}
+
+/**
+ * Returns The framework that plays: "AVFoundation", "Media Foundation", "GStreamer"; "" where none.
+ */
+function Rmedia_get_backend_name(): ?string {}
+
+/**
+ * A player with nothing loaded, for sound or for pictures drawn by the application.
+ */
+function Rmedia_player_create(): int {}
+
+/**
+ * Stops and deletes a player made by Rmedia_player_create (the one of a VideoView goes with it).
+ */
+function Rmedia_player_destroy(int $player): void {}
+
+/**
+ * Returns R_TRUE while the player exists (a sound of Rsound_play is gone once it ended).
+ */
+function Rmedia_player_is_valid(int $player): int {}
+
+/**
+ * Opens a file; it is then paused at its start (R_MEDIA_LOADING,
+ * then R_MEDIA_PAUSED). What was loaded before is stopped.
+ * Returns R_FALSE when it cannot even be opened (the state is then R_MEDIA_ERROR).
+ */
+function Rmedia_player_load_file(int $player, ?string $path): int {}
+
+/**
+ * Opens an address ("https://...", "file:///..."), where the system streams it.
+ */
+function Rmedia_player_load_url(int $player, ?string $url): int {}
+
+/**
+ * Stops and lets go of what is loaded (R_MEDIA_EMPTY).
+ */
+function Rmedia_player_close(int $player): void {}
+
+/**
+ * Returns The file or address loaded, "" when none.
+ */
+function Rmedia_player_get_source(int $player): ?string {}
+
+/**
+ * Plays. While it loads, it plays as soon as it can; at its end, it starts again.
+ */
+function Rmedia_player_play(int $player): void {}
+
+function Rmedia_player_pause(int $player): void {}
+
+/**
+ * Pauses and goes back to the start.
+ */
+function Rmedia_player_stop(int $player): void {}
+
+/**
+ * Goes to a time, in seconds from the start (playing or paused, it stays so).
+ */
+function Rmedia_player_seek(int $player, float $seconds): void {}
+
+function Rmedia_player_get_state(int $player): int {}
+
+/**
+ * Returns Seconds from the start.
+ */
+function Rmedia_player_get_position(int $player): float {}
+
+/**
+ * Returns Seconds; 0 while it loads, and for a live stream.
+ */
+function Rmedia_player_get_duration(int $player): float {}
+
+/**
+ * Returns R_TRUE when it has a picture; `width` and `height` (may be NULL) receive its size in pixels.
+ */
+function Rmedia_player_get_video_size(int $player, ?int &$width, ?int &$height): int {}
+
+function Rmedia_player_has_audio(int $player): int {}
+
+/**
+ * Returns Why it cannot be played, "" when all is well.
+ */
+function Rmedia_player_get_error(int $player): ?string {}
+
+/**
+ * The loudness, 0 (silent) to 1 (as recorded, the default).
+ */
+function Rmedia_player_set_volume(int $player, float $volume): void {}
+
+function Rmedia_player_get_volume(int $player): float {}
+
+function Rmedia_player_set_muted(int $player, int $muted): void {}
+
+function Rmedia_player_is_muted(int $player): int {}
+
+/**
+ * R_TRUE: at its end it starts again (R_MEDIA_EVENT_ENDED is not sent).
+ */
+function Rmedia_player_set_loop(int $player, int $loop): void {}
+
+function Rmedia_player_get_loop(int $player): int {}
+
+/**
+ * The speed: 1 normal, 0.5 half, 2 twice (0.25 to 4; the sound follows where the system can).
+ */
+function Rmedia_player_set_rate(int $player, float $rate): void {}
+
+function Rmedia_player_get_rate(int $player): float {}
+
+/**
+ * The picture of now, as a texture to draw (Rdraw_image, an
+ * Image): brought up to date by this call, so call it each time you
+ * draw, from the UI thread. The same texture all along, while the size of
+ * the picture stays the same. R_INVALID_ID before the first picture.
+ */
+function Rmedia_player_get_texture(int $player): int {}
+
+/**
+ * Returns The pictures taken from the stream since it was loaded (a measure of the frame rate, a test).
+ */
+function Rmedia_player_get_frame_count(int $player): int {}
+
+/**
+ * Called when the player changes; `player` is the player itself, even for the player of a VideoView.
+ */
+function Rmedia_player_set_event_callback(int $player, ?callable $callback, mixed $user_data): void {}
+
+/**
+ * Plays a sound once, for the interface (a click, a chime), and
+ * forgets it: the player it makes deletes itself at the end, or on an
+ * error. Several play at once.
+ * 0 to 1.
+ * Returns That player, valid until the sound ends (to stop it sooner);
+ * R_INVALID_ID when it cannot be played.
+ */
+function Rsound_play(?string $path, float $volume): int {}
+
+/**
+ * Stops every sound of Rsound_play.
+ */
+function Rsound_stop_all(): void {}
+
+/**
+ * VideoView: the picture of a media player, fitted in the widget as an
+ * Image (Rvideo_view_set_stretch), with controls over it when asked:
+ * play / pause, the time, a bar to go anywhere in it, the sound and its
+ * loudness, and full screen when the application handles it. The
+ * keyboard: Space or K plays and pauses, Left / Right go 5 seconds back
+ * and forth, Home / End to the start and the end, Up / Down change the
+ * loudness, M turns the sound off and on. A sound without picture shows
+ * its name. Where media cannot be played (Rmedia_is_supported) it shows
+ * why.
+ *
+ * The action of the widget (Rwidget_set_action, OnChanged in XML) is
+ * fired each time its state changes.
+ */
+function Rvideo_view_create(): int {}
+
+/**
+ * Returns Its player, for every Rmedia_player_* function (they also take the VideoView itself).
+ */
+function Rvideo_view_get_player(int $view): int {}
+
+/**
+ * Shortcuts for Rmedia_player_load_file / _load_url on its player; with AutoPlay, it plays.
+ */
+function Rvideo_view_load_file(int $view, ?string $path): int {}
+
+function Rvideo_view_load_url(int $view, ?string $url): int {}
+
+/**
+ * R_TRUE: what is loaded plays at once (XML AutoPlay). Default R_FALSE.
+ */
+function Rvideo_view_set_autoplay(int $view, int $autoplay): void {}
+
+function Rvideo_view_get_autoplay(int $view): int {}
+
+/**
+ * How the picture fills the widget, as an Image: R_STRETCH_FIT (the default) keeps all of it.
+ */
+function Rvideo_view_set_stretch(int $view, int $stretch): void {}
+
+function Rvideo_view_get_stretch(int $view): int {}
+
+/**
+ * R_TRUE shows the controls over the bottom of the picture (XML
+ * Controls): always while it does not play, while the pointer moves
+ * over it or the keyboard uses them; they hide 3 seconds after. Default R_FALSE.
+ */
+function Rvideo_view_set_controls(int $view, int $shown): void {}
+
+function Rvideo_view_get_controls(int $view): int {}
+
+/**
+ * Returns R_TRUE while the controls are shown (they hide while it plays).
+ */
+function Rvideo_view_are_controls_visible(int $view): int {}
+
+/**
+ * The controls get a full screen button, which calls this with
+ * the state asked for: the application gives the view the room (hides
+ * what is around it, makes its window fill the screen) and the button
+ * shows the way back. NULL removes the button.
+ */
+function Rvideo_view_set_fullscreen_callback(int $view, ?callable $callback, mixed $user_data): void {}
+
+/**
+ * The state the button shows (also set by its clicks).
+ */
+function Rvideo_view_set_fullscreen(int $view, int $fullscreen): void {}
+
+function Rvideo_view_is_fullscreen(int $view): int {}
 
 function Rpdf_document_create(): int {}
 

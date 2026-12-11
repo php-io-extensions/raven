@@ -1,5 +1,21 @@
 # Log
 
+## 2026-12-07
+
+* **Synced**: Raven main `21e6f04d455ce5bcd9bf65248558831984e8f383` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,803 `RAVEN_API` functions, 1,798 bound (1,775 generated, 23 manual). PR #295 (vanedaltro/feat/media-playback): `R_WIDGET_VIDEO_VIEW`, `Rmedia_*`, `Rmedia_player_*`, `Rsound_*`, `Rvideo_view_*`, `Rtest_set_fake_media`, `RMediaState`, `RMediaEvent`. `config.m4` compiles `src/widgets/video_view.c` and `src/media/media.c`, plus `src/media/media_gstreamer.c` (`RAVEN_MEDIA_GSTREAMER`) on Linux and `src/media/media_avfoundation.m` (`RAVEN_MEDIA_AVFOUNDATION`, ARC) on macOS. GStreamer / AVFoundation are opened at run time; nothing extra is linked. All 47 new functions generated; no new manuals. Suite 97 passed (1,126 assertions).
+
+## 2026-12-06
+
+* **Synced**: Raven main `8c677ae5412538c68f5a85d264769a126c7f4051` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API unchanged: 1,756 `RAVEN_API` functions, 1,751 bound (1,728 generated, 23 manual). PR #320 (vanedaltro/fix/font-fuzz-crash): `src/render/font_raster.c` refuses a glyf or loca table at offset 0. PR #322 (vanedaltro/fix/gif-fuzz-timeout): `src/render/image_decode.c` bounds GIF pixels by data size. No header, CMake, or binding changes. Suite 94 passed (1,045 assertions).
+
+## 2026-12-04
+
+* **Synced**: Raven main `324dc1b03b4420cb8bfefb99cfc06e48cde089dc` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,756 `RAVEN_API` functions, 1,751 bound (1,728 generated, 23 manual). PR #293 (vanedaltro/feat/rich-text): `R_WIDGET_RICH_TEXT_EDITOR`, `Rrich_text_editor_*`, `RRichTextStyle`, `RRichTextBlock`. PR #297 (deckyfx/window-list): `Rwindow_get_count`, `Rwindow_get_at`. `config.m4` compiles `src/widgets/rich_text.c` and `src/widgets/rich_text_doc.c`. All 48 new functions generated; no new manuals. Suite 94 passed (1,045 assertions).
+
+## 2026-12-03
+
+* **Synced**: Raven main `8c580a7d02d607d7a8a6f33424193feb03ae43fd` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,708 `RAVEN_API` functions, 1,703 bound (1,680 generated, 23 manual). PR #289 (vanedaltro/feat/tree-table): `R_WIDGET_TREE_TABLE`, `Rtree_table_*` (add/insert/remove/move node, expand, virtual four-callback trees, XML `TreeTable`). `config.m4` compiles `src/widgets/tree_table.c`. Generator: slots hold up to eight callables (`raven_slot_new_n`) so `Rtree_table_set_virtual` is generated. All 31 new functions generated; no new manuals. Suite 89 passed (966 assertions).
+
 ## 2026-12-02
 
 * **Changed**: ext-posi is a declared test-only dependency: `require-dev` and `suggest` in composer.json, the README's test section, the build runbook and the top of `tests/GuardTest.php` say the suite uses it to allocate the memory its address tests hand over and the package does not. CI checks out and builds `php-io-extensions/posi` (its default branch; the tests need only `posi_mem_alloc`, `posi_mem_write` and `posi_mem_free`, which it has had since before `memcpy`) and loads it beside the module.

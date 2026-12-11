@@ -6792,6 +6792,917 @@ ZEND_FUNCTION(Rtable_set_cell_checked)
 	raven_leave();
 }
 
+ZEND_FUNCTION(Rtree_table_add_node)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long parent;
+	int c_parent;
+	zend_string *cells = NULL;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(parent)
+		Z_PARAM_STR_OR_NULL(cells)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(parent, 2, &c_parent)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rtree_table_add_node(c_tree_table, c_parent, cells ? ZSTR_VAL(cells) : NULL);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rtree_table_insert_node)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long parent;
+	int c_parent;
+	zend_long index;
+	int c_index;
+	zend_string *cells = NULL;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(parent)
+		Z_PARAM_LONG(index)
+		Z_PARAM_STR_OR_NULL(cells)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(parent, 2, &c_parent)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(index, 3, &c_index)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rtree_table_insert_node(c_tree_table, c_parent, c_index, cells ? ZSTR_VAL(cells) : NULL);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rtree_table_remove_node)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rtree_table_remove_node(c_tree_table, c_node);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rtree_table_move_node)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+	zend_long parent;
+	int c_parent;
+	zend_long index;
+	int c_index;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+		Z_PARAM_LONG(parent)
+		Z_PARAM_LONG(index)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(parent, 3, &c_parent)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(index, 4, &c_index)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rtree_table_move_node(c_tree_table, c_node, c_parent, c_index);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rtree_table_is_node_valid)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rtree_table_is_node_valid(c_tree_table, c_node);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rtree_table_get_node_count)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(tree_table)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rtree_table_get_node_count(c_tree_table);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rtree_table_get_parent)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rtree_table_get_parent(c_tree_table, c_node);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rtree_table_get_child_count)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rtree_table_get_child_count(c_tree_table, c_node);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rtree_table_get_child)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+	zend_long index;
+	int c_index;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+		Z_PARAM_LONG(index)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(index, 3, &c_index)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rtree_table_get_child(c_tree_table, c_node, c_index);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rtree_table_get_depth)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rtree_table_get_depth(c_tree_table, c_node);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rtree_table_set_node_cell)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+	zend_long column;
+	int c_column;
+	zend_string *text = NULL;
+
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+		Z_PARAM_LONG(column)
+		Z_PARAM_STR_OR_NULL(text)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(column, 3, &c_column)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rtree_table_set_node_cell(c_tree_table, c_node, c_column, text ? ZSTR_VAL(text) : NULL);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rtree_table_get_node_cell)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+	zend_long column;
+	int c_column;
+	const char *ret;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+		Z_PARAM_LONG(column)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(column, 3, &c_column)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rtree_table_get_node_cell(c_tree_table, c_node, c_column);
+	raven_leave();
+	if (!ret) {
+		RETURN_NULL();
+	}
+	RETURN_STRING(ret);
+}
+
+ZEND_FUNCTION(Rtree_table_set_node_icon)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+	zend_long texture;
+	uint32_t c_texture;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+		Z_PARAM_LONG(texture)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_u32(texture, 3, &c_texture)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rtree_table_set_node_icon(c_tree_table, c_node, c_texture);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rtree_table_get_node_icon)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+	Rid ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rtree_table_get_node_icon(c_tree_table, c_node);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rtree_table_set_node_has_children)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+	zend_long has_children;
+	int c_has_children;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+		Z_PARAM_LONG(has_children)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(has_children, 3, &c_has_children)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rtree_table_set_node_has_children(c_tree_table, c_node, c_has_children);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rtree_table_set_expanded)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+	zend_long expanded;
+	int c_expanded;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+		Z_PARAM_LONG(expanded)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(expanded, 3, &c_expanded)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rtree_table_set_expanded(c_tree_table, c_node, c_expanded);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rtree_table_is_expanded)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rtree_table_is_expanded(c_tree_table, c_node);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rtree_table_expand_all)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rtree_table_expand_all(c_tree_table, c_node);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rtree_table_collapse_all)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rtree_table_collapse_all(c_tree_table, c_node);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rtree_table_get_row_node)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long row;
+	int c_row;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(row)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(row, 2, &c_row)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rtree_table_get_row_node(c_tree_table, c_row);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rtree_table_get_node_row)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rtree_table_get_node_row(c_tree_table, c_node);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rtree_table_reveal_node)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rtree_table_reveal_node(c_tree_table, c_node);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rtree_table_select_node)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rtree_table_select_node(c_tree_table, c_node);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rtree_table_get_selected_node)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(tree_table)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rtree_table_get_selected_node(c_tree_table);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rtree_table_set_expanded_callback)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_fcall_info fci_callback = empty_fcall_info;
+	zend_fcall_info_cache fcc_callback = empty_fcall_info_cache;
+	zval *user_data;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_FUNC_OR_NULL(fci_callback, fcc_callback)
+		Z_PARAM_ZVAL(user_data)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_owner_check()) {
+		RETURN_THROWS();
+	}
+	raven_slot *slot = raven_slot_new(ZEND_FCI_INITIALIZED(fci_callback) ? &fci_callback.function_name : NULL, NULL, user_data, c_tree_table);
+	zend_string *key = raven_slot_key("Rtree_table_set_expanded_callback", 1, (unsigned long)c_tree_table);
+	raven_slot_register(key, slot);
+	zend_string_release(key);
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rtree_table_set_expanded_callback(c_tree_table, ZEND_FCI_INITIALIZED(fci_callback) ? raven_cb_RTreeTableExpandCallback_0 : NULL, slot);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rtree_table_set_virtual)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_fcall_info fci_child_count = empty_fcall_info;
+	zend_fcall_info_cache fcc_child_count = empty_fcall_info_cache;
+	zend_fcall_info fci_child = empty_fcall_info;
+	zend_fcall_info_cache fcc_child = empty_fcall_info_cache;
+	zend_fcall_info fci_has_children = empty_fcall_info;
+	zend_fcall_info_cache fcc_has_children = empty_fcall_info_cache;
+	zend_fcall_info fci_cell_text = empty_fcall_info;
+	zend_fcall_info_cache fcc_cell_text = empty_fcall_info_cache;
+	zval *user_data;
+
+	ZEND_PARSE_PARAMETERS_START(6, 6)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_FUNC_OR_NULL(fci_child_count, fcc_child_count)
+		Z_PARAM_FUNC_OR_NULL(fci_child, fcc_child)
+		Z_PARAM_FUNC_OR_NULL(fci_has_children, fcc_has_children)
+		Z_PARAM_FUNC_OR_NULL(fci_cell_text, fcc_cell_text)
+		Z_PARAM_ZVAL(user_data)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_owner_check()) {
+		RETURN_THROWS();
+	}
+	zval *fns[4] = {ZEND_FCI_INITIALIZED(fci_child_count) ? &fci_child_count.function_name : NULL, ZEND_FCI_INITIALIZED(fci_child) ? &fci_child.function_name : NULL, ZEND_FCI_INITIALIZED(fci_has_children) ? &fci_has_children.function_name : NULL, ZEND_FCI_INITIALIZED(fci_cell_text) ? &fci_cell_text.function_name : NULL};
+	raven_slot *slot = raven_slot_new_n(4, fns, user_data, c_tree_table);
+	zend_string *key = raven_slot_key("Rtree_table_set_virtual", 1, (unsigned long)c_tree_table);
+	raven_slot_register(key, slot);
+	zend_string_release(key);
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rtree_table_set_virtual(c_tree_table, ZEND_FCI_INITIALIZED(fci_child_count) ? raven_cb_RTreeTableChildCountCallback_0 : NULL, ZEND_FCI_INITIALIZED(fci_child) ? raven_cb_RTreeTableChildCallback_1 : NULL, ZEND_FCI_INITIALIZED(fci_has_children) ? raven_cb_RTreeTableHasChildrenCallback_2 : NULL, ZEND_FCI_INITIALIZED(fci_cell_text) ? raven_cb_RTreeTableNodeTextCallback_3 : NULL, slot);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rtree_table_set_icon_callback)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_fcall_info fci_callback = empty_fcall_info;
+	zend_fcall_info_cache fcc_callback = empty_fcall_info_cache;
+	zval *user_data;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_FUNC_OR_NULL(fci_callback, fcc_callback)
+		Z_PARAM_ZVAL(user_data)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_owner_check()) {
+		RETURN_THROWS();
+	}
+	raven_slot *slot = raven_slot_new(ZEND_FCI_INITIALIZED(fci_callback) ? &fci_callback.function_name : NULL, NULL, user_data, c_tree_table);
+	zend_string *key = raven_slot_key("Rtree_table_set_icon_callback", 1, (unsigned long)c_tree_table);
+	raven_slot_register(key, slot);
+	zend_string_release(key);
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rtree_table_set_icon_callback(c_tree_table, ZEND_FCI_INITIALIZED(fci_callback) ? raven_cb_RTreeTableNodeIconCallback_0 : NULL, slot);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rtree_table_refresh)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long node;
+	int c_node;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(node)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(node, 2, &c_node)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rtree_table_refresh(c_tree_table, c_node);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rtree_table_set_guide_lines)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long visible;
+	int c_visible;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(visible)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(visible, 2, &c_visible)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rtree_table_set_guide_lines(c_tree_table, c_visible);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rtree_table_get_guide_lines)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(tree_table)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rtree_table_get_guide_lines(c_tree_table);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rtree_table_set_type_search)
+{
+	zend_long tree_table;
+	uint32_t c_tree_table;
+	zend_long enabled;
+	int c_enabled;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(tree_table)
+		Z_PARAM_LONG(enabled)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(tree_table, 1, &c_tree_table)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(enabled, 2, &c_enabled)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rtree_table_set_type_search(c_tree_table, c_enabled);
+	raven_leave();
+}
+
 ZEND_FUNCTION(Rdate_picker_set_date)
 {
 	zend_long date_picker;
@@ -14013,6 +14924,1032 @@ ZEND_FUNCTION(Rsystem_web_view_get_native_handle)
 	ret = Rsystem_web_view_get_native_handle(c_view);
 	raven_leave();
 	RETURN_LONG((zend_long)(uintptr_t)ret);
+}
+
+ZEND_FUNCTION(Rmedia_is_supported)
+{
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_is_supported();
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_get_backend_name)
+{
+	const char *ret;
+
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_get_backend_name();
+	raven_leave();
+	if (!ret) {
+		RETURN_NULL();
+	}
+	RETURN_STRING(ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_create)
+{
+	Rid ret;
+
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_create();
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_destroy)
+{
+	zend_long player;
+	uint32_t c_player;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_destroy(c_player);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_is_valid)
+{
+	zend_long player;
+	uint32_t c_player;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_is_valid(c_player);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_load_file)
+{
+	zend_long player;
+	uint32_t c_player;
+	zend_string *path = NULL;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(player)
+		Z_PARAM_STR_OR_NULL(path)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_load_file(c_player, path ? ZSTR_VAL(path) : NULL);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_load_url)
+{
+	zend_long player;
+	uint32_t c_player;
+	zend_string *url = NULL;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(player)
+		Z_PARAM_STR_OR_NULL(url)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_load_url(c_player, url ? ZSTR_VAL(url) : NULL);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_close)
+{
+	zend_long player;
+	uint32_t c_player;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_close(c_player);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_get_source)
+{
+	zend_long player;
+	uint32_t c_player;
+	const char *ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_source(c_player);
+	raven_leave();
+	if (!ret) {
+		RETURN_NULL();
+	}
+	RETURN_STRING(ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_play)
+{
+	zend_long player;
+	uint32_t c_player;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_play(c_player);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_pause)
+{
+	zend_long player;
+	uint32_t c_player;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_pause(c_player);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_stop)
+{
+	zend_long player;
+	uint32_t c_player;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_stop(c_player);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_seek)
+{
+	zend_long player;
+	uint32_t c_player;
+	double seconds;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(player)
+		Z_PARAM_DOUBLE(seconds)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_seek(c_player, seconds);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_get_state)
+{
+	zend_long player;
+	uint32_t c_player;
+	RMediaState ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_state(c_player);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_get_position)
+{
+	zend_long player;
+	uint32_t c_player;
+	double ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_position(c_player);
+	raven_leave();
+	RETURN_DOUBLE((double)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_get_duration)
+{
+	zend_long player;
+	uint32_t c_player;
+	double ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_duration(c_player);
+	raven_leave();
+	RETURN_DOUBLE((double)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_get_video_size)
+{
+	zend_long player;
+	uint32_t c_player;
+	zval *width;
+	int c_width = 0;
+	zval *height;
+	int c_height = 0;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(player)
+		Z_PARAM_ZVAL(width)
+		Z_PARAM_ZVAL(height)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_video_size(c_player, &c_width, &c_height);
+	raven_leave();
+	ZEND_TRY_ASSIGN_REF_LONG(width, (zend_long)c_width);
+	ZEND_TRY_ASSIGN_REF_LONG(height, (zend_long)c_height);
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_has_audio)
+{
+	zend_long player;
+	uint32_t c_player;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_has_audio(c_player);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_get_error)
+{
+	zend_long player;
+	uint32_t c_player;
+	const char *ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_error(c_player);
+	raven_leave();
+	if (!ret) {
+		RETURN_NULL();
+	}
+	RETURN_STRING(ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_set_volume)
+{
+	zend_long player;
+	uint32_t c_player;
+	double volume;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(player)
+		Z_PARAM_DOUBLE(volume)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_set_volume(c_player, (float)volume);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_get_volume)
+{
+	zend_long player;
+	uint32_t c_player;
+	float ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_volume(c_player);
+	raven_leave();
+	RETURN_DOUBLE((double)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_set_muted)
+{
+	zend_long player;
+	uint32_t c_player;
+	zend_long muted;
+	int c_muted;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(player)
+		Z_PARAM_LONG(muted)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(muted, 2, &c_muted)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_set_muted(c_player, c_muted);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_is_muted)
+{
+	zend_long player;
+	uint32_t c_player;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_is_muted(c_player);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_set_loop)
+{
+	zend_long player;
+	uint32_t c_player;
+	zend_long loop;
+	int c_loop;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(player)
+		Z_PARAM_LONG(loop)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(loop, 2, &c_loop)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_set_loop(c_player, c_loop);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_get_loop)
+{
+	zend_long player;
+	uint32_t c_player;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_loop(c_player);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_set_rate)
+{
+	zend_long player;
+	uint32_t c_player;
+	double rate;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(player)
+		Z_PARAM_DOUBLE(rate)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_set_rate(c_player, (float)rate);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rmedia_player_get_rate)
+{
+	zend_long player;
+	uint32_t c_player;
+	float ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_rate(c_player);
+	raven_leave();
+	RETURN_DOUBLE((double)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_get_texture)
+{
+	zend_long player;
+	uint32_t c_player;
+	Rid ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_texture(c_player);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_get_frame_count)
+{
+	zend_long player;
+	uint32_t c_player;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(player)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rmedia_player_get_frame_count(c_player);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rmedia_player_set_event_callback)
+{
+	zend_long player;
+	uint32_t c_player;
+	zend_fcall_info fci_callback = empty_fcall_info;
+	zend_fcall_info_cache fcc_callback = empty_fcall_info_cache;
+	zval *user_data;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(player)
+		Z_PARAM_FUNC_OR_NULL(fci_callback, fcc_callback)
+		Z_PARAM_ZVAL(user_data)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(player, 1, &c_player)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_owner_check()) {
+		RETURN_THROWS();
+	}
+	raven_slot *slot = raven_slot_new(ZEND_FCI_INITIALIZED(fci_callback) ? &fci_callback.function_name : NULL, NULL, user_data, c_player);
+	zend_string *key = raven_slot_key("Rmedia_player_set_event_callback", 1, (unsigned long)c_player);
+	raven_slot_register(key, slot);
+	zend_string_release(key);
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rmedia_player_set_event_callback(c_player, ZEND_FCI_INITIALIZED(fci_callback) ? raven_cb_RMediaEventCallback_0 : NULL, slot);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rsound_play)
+{
+	zend_string *path = NULL;
+	double volume;
+	Rid ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_STR_OR_NULL(path)
+		Z_PARAM_DOUBLE(volume)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rsound_play(path ? ZSTR_VAL(path) : NULL, (float)volume);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rsound_stop_all)
+{
+
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rsound_stop_all();
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rvideo_view_create)
+{
+	Rid ret;
+
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_create();
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rvideo_view_get_player)
+{
+	zend_long view;
+	uint32_t c_view;
+	Rid ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_get_player(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rvideo_view_load_file)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_string *path = NULL;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_STR_OR_NULL(path)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_load_file(c_view, path ? ZSTR_VAL(path) : NULL);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rvideo_view_load_url)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_string *url = NULL;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_STR_OR_NULL(url)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_load_url(c_view, url ? ZSTR_VAL(url) : NULL);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rvideo_view_set_autoplay)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_long autoplay;
+	int c_autoplay;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_LONG(autoplay)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(autoplay, 2, &c_autoplay)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rvideo_view_set_autoplay(c_view, c_autoplay);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rvideo_view_get_autoplay)
+{
+	zend_long view;
+	uint32_t c_view;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_get_autoplay(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rvideo_view_set_stretch)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_long stretch;
+	int c_stretch;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_LONG(stretch)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(stretch, 2, &c_stretch)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rvideo_view_set_stretch(c_view, (RStretch)c_stretch);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rvideo_view_get_stretch)
+{
+	zend_long view;
+	uint32_t c_view;
+	RStretch ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_get_stretch(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rvideo_view_set_controls)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_long shown;
+	int c_shown;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_LONG(shown)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(shown, 2, &c_shown)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rvideo_view_set_controls(c_view, c_shown);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rvideo_view_get_controls)
+{
+	zend_long view;
+	uint32_t c_view;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_get_controls(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rvideo_view_are_controls_visible)
+{
+	zend_long view;
+	uint32_t c_view;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_are_controls_visible(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rvideo_view_set_fullscreen_callback)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_fcall_info fci_callback = empty_fcall_info;
+	zend_fcall_info_cache fcc_callback = empty_fcall_info_cache;
+	zval *user_data;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(view)
+		Z_PARAM_FUNC_OR_NULL(fci_callback, fcc_callback)
+		Z_PARAM_ZVAL(user_data)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_owner_check()) {
+		RETURN_THROWS();
+	}
+	raven_slot *slot = raven_slot_new(ZEND_FCI_INITIALIZED(fci_callback) ? &fci_callback.function_name : NULL, NULL, user_data, c_view);
+	zend_string *key = raven_slot_key("Rvideo_view_set_fullscreen_callback", 1, (unsigned long)c_view);
+	raven_slot_register(key, slot);
+	zend_string_release(key);
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rvideo_view_set_fullscreen_callback(c_view, ZEND_FCI_INITIALIZED(fci_callback) ? raven_cb_RVideoViewFullscreenCallback_0 : NULL, slot);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rvideo_view_set_fullscreen)
+{
+	zend_long view;
+	uint32_t c_view;
+	zend_long fullscreen;
+	int c_fullscreen;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(view)
+		Z_PARAM_LONG(fullscreen)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(fullscreen, 2, &c_fullscreen)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rvideo_view_set_fullscreen(c_view, c_fullscreen);
+	raven_leave();
+}
+
+ZEND_FUNCTION(Rvideo_view_is_fullscreen)
+{
+	zend_long view;
+	uint32_t c_view;
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(view)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_u32(view, 1, &c_view)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rvideo_view_is_fullscreen(c_view);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
 }
 
 ZEND_FUNCTION(Rpdf_document_create)

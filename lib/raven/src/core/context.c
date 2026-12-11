@@ -9,6 +9,7 @@
 #include "transfer.h"
 #include "../widgets/common.h"
 #include "../render/renderer.h"
+#include "../media/media.h"
 
 rvn_context_t g_rvn;
 
@@ -290,6 +291,8 @@ void Rshutdown(void) {
 		if (widget && !widget->parent && !(widget->flags & RVN_WF_INTERNAL)) rvn_widget_destroy(widget);
 	}
 	rvn_collect_dead();
+	/* the players the application did not delete, and the sounds still playing */
+	rvn_media_shutdown();
 
 	/* let the running jobs finish and deliver their results */
 	rvn_jobs_shutdown();
@@ -333,6 +336,7 @@ void Rshutdown(void) {
 	rvn_free(g_rvn.icons);
 	rvn_free(g_rvn.dead_widgets);
 	rvn_free(g_rvn.dead_windows);
+	rvn_free(g_rvn.window_order);
 	rvn_free(g_rvn.clipboard);
 	rvn_free(g_rvn.xml_base_path);
 	rvn_free(g_rvn.app_name);
@@ -914,6 +918,8 @@ void rvn_update(void) {
 
 	rvn_tasks_run();
 	rvn_timers_run();
+	/* the players of video and sound: what changed since the last frame (media/media.c) */
+	rvn_media_update();
 	/* the GPU device was lost: everything of the backend is made again first */
 	rvn_device_check();
 

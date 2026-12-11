@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 44e4fe7ea126c66d7f1d9e904119dce973cd812b */
+ * Stub hash: 296f872d2fba6fd71a872d13f8a17f029f589050 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rlabel_create, 0, 1, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, text, IS_STRING, 1)
@@ -1107,6 +1107,135 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtable_set_cell_checked, 0, 4, I
 	ZEND_ARG_TYPE_INFO(0, checked, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_add_node, 0, 3, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, parent, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, cells, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_insert_node, 0, 4, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, parent, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, cells, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_remove_node, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_move_node, 0, 4, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, parent, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_is_node_valid, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_get_node_count, 0, 1, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rtree_table_get_parent arginfo_Rtree_table_is_node_valid
+
+#define arginfo_Rtree_table_get_child_count arginfo_Rtree_table_is_node_valid
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_get_child, 0, 3, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rtree_table_get_depth arginfo_Rtree_table_is_node_valid
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_set_node_cell, 0, 4, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, column, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, text, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_get_node_cell, 0, 3, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, column, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_set_node_icon, 0, 3, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, texture, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rtree_table_get_node_icon arginfo_Rtree_table_is_node_valid
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_set_node_has_children, 0, 3, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, has_children, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_set_expanded, 0, 3, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, node, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, expanded, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rtree_table_is_expanded arginfo_Rtree_table_is_node_valid
+
+#define arginfo_Rtree_table_expand_all arginfo_Rtree_table_remove_node
+
+#define arginfo_Rtree_table_collapse_all arginfo_Rtree_table_remove_node
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_get_row_node, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, row, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rtree_table_get_node_row arginfo_Rtree_table_is_node_valid
+
+#define arginfo_Rtree_table_reveal_node arginfo_Rtree_table_remove_node
+
+#define arginfo_Rtree_table_select_node arginfo_Rtree_table_remove_node
+
+#define arginfo_Rtree_table_get_selected_node arginfo_Rtree_table_get_node_count
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_set_expanded_callback, 0, 3, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, callback, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, user_data, IS_MIXED, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_set_virtual, 0, 6, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, child_count, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, child, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, has_children, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, cell_text, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, user_data, IS_MIXED, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rtree_table_set_icon_callback arginfo_Rtree_table_set_expanded_callback
+
+#define arginfo_Rtree_table_refresh arginfo_Rtree_table_remove_node
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_set_guide_lines, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, visible, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rtree_table_get_guide_lines arginfo_Rtree_table_get_node_count
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtree_table_set_type_search, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, tree_table, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, enabled, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdate_picker_set_date, 0, 4, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, date_picker, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, year, IS_LONG, 0)
@@ -2208,7 +2337,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmap_view_set_tile, 0, 7, IS_VOI
 	ZEND_ARG_TYPE_INFO(0, z, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, x, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, y, IS_LONG, 0)
-	ZEND_ARG_TYPE_MASK(0, rgba, MAY_BE_STRING|MAY_BE_LONG, NULL)
+	ZEND_ARG_TYPE_INFO(0, rgba, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO(0, width, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, height, IS_LONG, 0)
 ZEND_END_ARG_INFO()
@@ -2367,6 +2496,157 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_Rsystem_web_view_get_native_handle arginfo_Rpdf_view_get_status
 
+#define arginfo_Rmedia_is_supported arginfo_Rspell_is_supported
+
+#define arginfo_Rmedia_get_backend_name arginfo_Rspell_get_language
+
+#define arginfo_Rmedia_player_create arginfo_Rspell_is_supported
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_destroy, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_is_valid, 0, 1, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_load_file, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, path, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_load_url, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, url, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_close arginfo_Rmedia_player_destroy
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_get_source, 0, 1, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_play arginfo_Rmedia_player_destroy
+
+#define arginfo_Rmedia_player_pause arginfo_Rmedia_player_destroy
+
+#define arginfo_Rmedia_player_stop arginfo_Rmedia_player_destroy
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_seek, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, seconds, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_get_state arginfo_Rmedia_player_is_valid
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_get_position, 0, 1, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_get_duration arginfo_Rmedia_player_get_position
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_get_video_size, 0, 3, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(1, width, IS_LONG, 1)
+	ZEND_ARG_TYPE_INFO(1, height, IS_LONG, 1)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_has_audio arginfo_Rmedia_player_is_valid
+
+#define arginfo_Rmedia_player_get_error arginfo_Rmedia_player_get_source
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_set_volume, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, volume, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_get_volume arginfo_Rmedia_player_get_position
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_set_muted, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, muted, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_is_muted arginfo_Rmedia_player_is_valid
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_set_loop, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, loop, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_get_loop arginfo_Rmedia_player_is_valid
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_set_rate, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, rate, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rmedia_player_get_rate arginfo_Rmedia_player_get_position
+
+#define arginfo_Rmedia_player_get_texture arginfo_Rmedia_player_is_valid
+
+#define arginfo_Rmedia_player_get_frame_count arginfo_Rmedia_player_is_valid
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rmedia_player_set_event_callback, 0, 3, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, player, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, callback, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, user_data, IS_MIXED, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rsound_play, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, path, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(0, volume, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rsound_stop_all, 0, 0, IS_VOID, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rvideo_view_create arginfo_Rspell_is_supported
+
+#define arginfo_Rvideo_view_get_player arginfo_Rpdf_view_get_status
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rvideo_view_load_file, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, path, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rvideo_view_load_url, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, url, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rvideo_view_set_autoplay, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, autoplay, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rvideo_view_get_autoplay arginfo_Rpdf_view_get_status
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rvideo_view_set_stretch, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, stretch, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rvideo_view_get_stretch arginfo_Rpdf_view_get_status
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rvideo_view_set_controls, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, shown, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rvideo_view_get_controls arginfo_Rpdf_view_get_status
+
+#define arginfo_Rvideo_view_are_controls_visible arginfo_Rpdf_view_get_status
+
+#define arginfo_Rvideo_view_set_fullscreen_callback arginfo_Rpdf_view_set_page_changed_callback
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rvideo_view_set_fullscreen, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, view, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, fullscreen, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rvideo_view_is_fullscreen arginfo_Rpdf_view_get_status
+
 #define arginfo_Rpdf_document_create arginfo_Rspell_is_supported
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rpdf_document_delete, 0, 1, IS_VOID, 0)
@@ -2489,7 +2769,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rpdf_document_draw_image, 0, 8, 
 	ZEND_ARG_TYPE_INFO(0, y, IS_DOUBLE, 0)
 	ZEND_ARG_TYPE_INFO(0, width, IS_DOUBLE, 0)
 	ZEND_ARG_TYPE_INFO(0, height, IS_DOUBLE, 0)
-	ZEND_ARG_TYPE_MASK(0, rgba, MAY_BE_STRING|MAY_BE_LONG, NULL)
+	ZEND_ARG_TYPE_INFO(0, rgba, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO(0, pixels_width, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, pixels_height, IS_LONG, 0)
 ZEND_END_ARG_INFO()
@@ -2813,6 +3093,37 @@ ZEND_FUNCTION(Rtable_set_column_kind);
 ZEND_FUNCTION(Rtable_get_column_kind);
 ZEND_FUNCTION(Rtable_is_cell_checked);
 ZEND_FUNCTION(Rtable_set_cell_checked);
+ZEND_FUNCTION(Rtree_table_add_node);
+ZEND_FUNCTION(Rtree_table_insert_node);
+ZEND_FUNCTION(Rtree_table_remove_node);
+ZEND_FUNCTION(Rtree_table_move_node);
+ZEND_FUNCTION(Rtree_table_is_node_valid);
+ZEND_FUNCTION(Rtree_table_get_node_count);
+ZEND_FUNCTION(Rtree_table_get_parent);
+ZEND_FUNCTION(Rtree_table_get_child_count);
+ZEND_FUNCTION(Rtree_table_get_child);
+ZEND_FUNCTION(Rtree_table_get_depth);
+ZEND_FUNCTION(Rtree_table_set_node_cell);
+ZEND_FUNCTION(Rtree_table_get_node_cell);
+ZEND_FUNCTION(Rtree_table_set_node_icon);
+ZEND_FUNCTION(Rtree_table_get_node_icon);
+ZEND_FUNCTION(Rtree_table_set_node_has_children);
+ZEND_FUNCTION(Rtree_table_set_expanded);
+ZEND_FUNCTION(Rtree_table_is_expanded);
+ZEND_FUNCTION(Rtree_table_expand_all);
+ZEND_FUNCTION(Rtree_table_collapse_all);
+ZEND_FUNCTION(Rtree_table_get_row_node);
+ZEND_FUNCTION(Rtree_table_get_node_row);
+ZEND_FUNCTION(Rtree_table_reveal_node);
+ZEND_FUNCTION(Rtree_table_select_node);
+ZEND_FUNCTION(Rtree_table_get_selected_node);
+ZEND_FUNCTION(Rtree_table_set_expanded_callback);
+ZEND_FUNCTION(Rtree_table_set_virtual);
+ZEND_FUNCTION(Rtree_table_set_icon_callback);
+ZEND_FUNCTION(Rtree_table_refresh);
+ZEND_FUNCTION(Rtree_table_set_guide_lines);
+ZEND_FUNCTION(Rtree_table_get_guide_lines);
+ZEND_FUNCTION(Rtree_table_set_type_search);
 ZEND_FUNCTION(Rdate_picker_set_date);
 ZEND_FUNCTION(Rdate_picker_get_date);
 ZEND_FUNCTION(Rdate_picker_set_range);
@@ -3078,6 +3389,52 @@ ZEND_FUNCTION(Rsystem_web_view_run_javascript);
 ZEND_FUNCTION(Rsystem_web_view_set_message_callback);
 ZEND_FUNCTION(Rsystem_web_view_set_event_callback);
 ZEND_FUNCTION(Rsystem_web_view_get_native_handle);
+ZEND_FUNCTION(Rmedia_is_supported);
+ZEND_FUNCTION(Rmedia_get_backend_name);
+ZEND_FUNCTION(Rmedia_player_create);
+ZEND_FUNCTION(Rmedia_player_destroy);
+ZEND_FUNCTION(Rmedia_player_is_valid);
+ZEND_FUNCTION(Rmedia_player_load_file);
+ZEND_FUNCTION(Rmedia_player_load_url);
+ZEND_FUNCTION(Rmedia_player_close);
+ZEND_FUNCTION(Rmedia_player_get_source);
+ZEND_FUNCTION(Rmedia_player_play);
+ZEND_FUNCTION(Rmedia_player_pause);
+ZEND_FUNCTION(Rmedia_player_stop);
+ZEND_FUNCTION(Rmedia_player_seek);
+ZEND_FUNCTION(Rmedia_player_get_state);
+ZEND_FUNCTION(Rmedia_player_get_position);
+ZEND_FUNCTION(Rmedia_player_get_duration);
+ZEND_FUNCTION(Rmedia_player_get_video_size);
+ZEND_FUNCTION(Rmedia_player_has_audio);
+ZEND_FUNCTION(Rmedia_player_get_error);
+ZEND_FUNCTION(Rmedia_player_set_volume);
+ZEND_FUNCTION(Rmedia_player_get_volume);
+ZEND_FUNCTION(Rmedia_player_set_muted);
+ZEND_FUNCTION(Rmedia_player_is_muted);
+ZEND_FUNCTION(Rmedia_player_set_loop);
+ZEND_FUNCTION(Rmedia_player_get_loop);
+ZEND_FUNCTION(Rmedia_player_set_rate);
+ZEND_FUNCTION(Rmedia_player_get_rate);
+ZEND_FUNCTION(Rmedia_player_get_texture);
+ZEND_FUNCTION(Rmedia_player_get_frame_count);
+ZEND_FUNCTION(Rmedia_player_set_event_callback);
+ZEND_FUNCTION(Rsound_play);
+ZEND_FUNCTION(Rsound_stop_all);
+ZEND_FUNCTION(Rvideo_view_create);
+ZEND_FUNCTION(Rvideo_view_get_player);
+ZEND_FUNCTION(Rvideo_view_load_file);
+ZEND_FUNCTION(Rvideo_view_load_url);
+ZEND_FUNCTION(Rvideo_view_set_autoplay);
+ZEND_FUNCTION(Rvideo_view_get_autoplay);
+ZEND_FUNCTION(Rvideo_view_set_stretch);
+ZEND_FUNCTION(Rvideo_view_get_stretch);
+ZEND_FUNCTION(Rvideo_view_set_controls);
+ZEND_FUNCTION(Rvideo_view_get_controls);
+ZEND_FUNCTION(Rvideo_view_are_controls_visible);
+ZEND_FUNCTION(Rvideo_view_set_fullscreen_callback);
+ZEND_FUNCTION(Rvideo_view_set_fullscreen);
+ZEND_FUNCTION(Rvideo_view_is_fullscreen);
 ZEND_FUNCTION(Rpdf_document_create);
 ZEND_FUNCTION(Rpdf_document_delete);
 ZEND_FUNCTION(Rpdf_document_set_title);
@@ -3372,6 +3729,37 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(Rtable_get_column_kind, arginfo_Rtable_get_column_kind)
 	ZEND_FE(Rtable_is_cell_checked, arginfo_Rtable_is_cell_checked)
 	ZEND_FE(Rtable_set_cell_checked, arginfo_Rtable_set_cell_checked)
+	ZEND_FE(Rtree_table_add_node, arginfo_Rtree_table_add_node)
+	ZEND_FE(Rtree_table_insert_node, arginfo_Rtree_table_insert_node)
+	ZEND_FE(Rtree_table_remove_node, arginfo_Rtree_table_remove_node)
+	ZEND_FE(Rtree_table_move_node, arginfo_Rtree_table_move_node)
+	ZEND_FE(Rtree_table_is_node_valid, arginfo_Rtree_table_is_node_valid)
+	ZEND_FE(Rtree_table_get_node_count, arginfo_Rtree_table_get_node_count)
+	ZEND_FE(Rtree_table_get_parent, arginfo_Rtree_table_get_parent)
+	ZEND_FE(Rtree_table_get_child_count, arginfo_Rtree_table_get_child_count)
+	ZEND_FE(Rtree_table_get_child, arginfo_Rtree_table_get_child)
+	ZEND_FE(Rtree_table_get_depth, arginfo_Rtree_table_get_depth)
+	ZEND_FE(Rtree_table_set_node_cell, arginfo_Rtree_table_set_node_cell)
+	ZEND_FE(Rtree_table_get_node_cell, arginfo_Rtree_table_get_node_cell)
+	ZEND_FE(Rtree_table_set_node_icon, arginfo_Rtree_table_set_node_icon)
+	ZEND_FE(Rtree_table_get_node_icon, arginfo_Rtree_table_get_node_icon)
+	ZEND_FE(Rtree_table_set_node_has_children, arginfo_Rtree_table_set_node_has_children)
+	ZEND_FE(Rtree_table_set_expanded, arginfo_Rtree_table_set_expanded)
+	ZEND_FE(Rtree_table_is_expanded, arginfo_Rtree_table_is_expanded)
+	ZEND_FE(Rtree_table_expand_all, arginfo_Rtree_table_expand_all)
+	ZEND_FE(Rtree_table_collapse_all, arginfo_Rtree_table_collapse_all)
+	ZEND_FE(Rtree_table_get_row_node, arginfo_Rtree_table_get_row_node)
+	ZEND_FE(Rtree_table_get_node_row, arginfo_Rtree_table_get_node_row)
+	ZEND_FE(Rtree_table_reveal_node, arginfo_Rtree_table_reveal_node)
+	ZEND_FE(Rtree_table_select_node, arginfo_Rtree_table_select_node)
+	ZEND_FE(Rtree_table_get_selected_node, arginfo_Rtree_table_get_selected_node)
+	ZEND_FE(Rtree_table_set_expanded_callback, arginfo_Rtree_table_set_expanded_callback)
+	ZEND_FE(Rtree_table_set_virtual, arginfo_Rtree_table_set_virtual)
+	ZEND_FE(Rtree_table_set_icon_callback, arginfo_Rtree_table_set_icon_callback)
+	ZEND_FE(Rtree_table_refresh, arginfo_Rtree_table_refresh)
+	ZEND_FE(Rtree_table_set_guide_lines, arginfo_Rtree_table_set_guide_lines)
+	ZEND_FE(Rtree_table_get_guide_lines, arginfo_Rtree_table_get_guide_lines)
+	ZEND_FE(Rtree_table_set_type_search, arginfo_Rtree_table_set_type_search)
 	ZEND_FE(Rdate_picker_set_date, arginfo_Rdate_picker_set_date)
 	ZEND_FE(Rdate_picker_get_date, arginfo_Rdate_picker_get_date)
 	ZEND_FE(Rdate_picker_set_range, arginfo_Rdate_picker_set_range)
@@ -3637,6 +4025,52 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(Rsystem_web_view_set_message_callback, arginfo_Rsystem_web_view_set_message_callback)
 	ZEND_FE(Rsystem_web_view_set_event_callback, arginfo_Rsystem_web_view_set_event_callback)
 	ZEND_FE(Rsystem_web_view_get_native_handle, arginfo_Rsystem_web_view_get_native_handle)
+	ZEND_FE(Rmedia_is_supported, arginfo_Rmedia_is_supported)
+	ZEND_FE(Rmedia_get_backend_name, arginfo_Rmedia_get_backend_name)
+	ZEND_FE(Rmedia_player_create, arginfo_Rmedia_player_create)
+	ZEND_FE(Rmedia_player_destroy, arginfo_Rmedia_player_destroy)
+	ZEND_FE(Rmedia_player_is_valid, arginfo_Rmedia_player_is_valid)
+	ZEND_FE(Rmedia_player_load_file, arginfo_Rmedia_player_load_file)
+	ZEND_FE(Rmedia_player_load_url, arginfo_Rmedia_player_load_url)
+	ZEND_FE(Rmedia_player_close, arginfo_Rmedia_player_close)
+	ZEND_FE(Rmedia_player_get_source, arginfo_Rmedia_player_get_source)
+	ZEND_FE(Rmedia_player_play, arginfo_Rmedia_player_play)
+	ZEND_FE(Rmedia_player_pause, arginfo_Rmedia_player_pause)
+	ZEND_FE(Rmedia_player_stop, arginfo_Rmedia_player_stop)
+	ZEND_FE(Rmedia_player_seek, arginfo_Rmedia_player_seek)
+	ZEND_FE(Rmedia_player_get_state, arginfo_Rmedia_player_get_state)
+	ZEND_FE(Rmedia_player_get_position, arginfo_Rmedia_player_get_position)
+	ZEND_FE(Rmedia_player_get_duration, arginfo_Rmedia_player_get_duration)
+	ZEND_FE(Rmedia_player_get_video_size, arginfo_Rmedia_player_get_video_size)
+	ZEND_FE(Rmedia_player_has_audio, arginfo_Rmedia_player_has_audio)
+	ZEND_FE(Rmedia_player_get_error, arginfo_Rmedia_player_get_error)
+	ZEND_FE(Rmedia_player_set_volume, arginfo_Rmedia_player_set_volume)
+	ZEND_FE(Rmedia_player_get_volume, arginfo_Rmedia_player_get_volume)
+	ZEND_FE(Rmedia_player_set_muted, arginfo_Rmedia_player_set_muted)
+	ZEND_FE(Rmedia_player_is_muted, arginfo_Rmedia_player_is_muted)
+	ZEND_FE(Rmedia_player_set_loop, arginfo_Rmedia_player_set_loop)
+	ZEND_FE(Rmedia_player_get_loop, arginfo_Rmedia_player_get_loop)
+	ZEND_FE(Rmedia_player_set_rate, arginfo_Rmedia_player_set_rate)
+	ZEND_FE(Rmedia_player_get_rate, arginfo_Rmedia_player_get_rate)
+	ZEND_FE(Rmedia_player_get_texture, arginfo_Rmedia_player_get_texture)
+	ZEND_FE(Rmedia_player_get_frame_count, arginfo_Rmedia_player_get_frame_count)
+	ZEND_FE(Rmedia_player_set_event_callback, arginfo_Rmedia_player_set_event_callback)
+	ZEND_FE(Rsound_play, arginfo_Rsound_play)
+	ZEND_FE(Rsound_stop_all, arginfo_Rsound_stop_all)
+	ZEND_FE(Rvideo_view_create, arginfo_Rvideo_view_create)
+	ZEND_FE(Rvideo_view_get_player, arginfo_Rvideo_view_get_player)
+	ZEND_FE(Rvideo_view_load_file, arginfo_Rvideo_view_load_file)
+	ZEND_FE(Rvideo_view_load_url, arginfo_Rvideo_view_load_url)
+	ZEND_FE(Rvideo_view_set_autoplay, arginfo_Rvideo_view_set_autoplay)
+	ZEND_FE(Rvideo_view_get_autoplay, arginfo_Rvideo_view_get_autoplay)
+	ZEND_FE(Rvideo_view_set_stretch, arginfo_Rvideo_view_set_stretch)
+	ZEND_FE(Rvideo_view_get_stretch, arginfo_Rvideo_view_get_stretch)
+	ZEND_FE(Rvideo_view_set_controls, arginfo_Rvideo_view_set_controls)
+	ZEND_FE(Rvideo_view_get_controls, arginfo_Rvideo_view_get_controls)
+	ZEND_FE(Rvideo_view_are_controls_visible, arginfo_Rvideo_view_are_controls_visible)
+	ZEND_FE(Rvideo_view_set_fullscreen_callback, arginfo_Rvideo_view_set_fullscreen_callback)
+	ZEND_FE(Rvideo_view_set_fullscreen, arginfo_Rvideo_view_set_fullscreen)
+	ZEND_FE(Rvideo_view_is_fullscreen, arginfo_Rvideo_view_is_fullscreen)
 	ZEND_FE(Rpdf_document_create, arginfo_Rpdf_document_create)
 	ZEND_FE(Rpdf_document_delete, arginfo_Rpdf_document_delete)
 	ZEND_FE(Rpdf_document_set_title, arginfo_Rpdf_document_set_title)
@@ -3764,6 +4198,17 @@ static void register_raven_controls_symbols(int module_number)
 	REGISTER_LONG_CONSTANT("R_SYSTEM_WEB_VIEW_LOADING", R_SYSTEM_WEB_VIEW_LOADING, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_SYSTEM_WEB_VIEW_LOADED", R_SYSTEM_WEB_VIEW_LOADED, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_SYSTEM_WEB_VIEW_FAILED", R_SYSTEM_WEB_VIEW_FAILED, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_EMPTY", R_MEDIA_EMPTY, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_LOADING", R_MEDIA_LOADING, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_PAUSED", R_MEDIA_PAUSED, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_PLAYING", R_MEDIA_PLAYING, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_ENDED", R_MEDIA_ENDED, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_ERROR", R_MEDIA_ERROR, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_EVENT_STATE", R_MEDIA_EVENT_STATE, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_EVENT_LOADED", R_MEDIA_EVENT_LOADED, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_EVENT_TIME", R_MEDIA_EVENT_TIME, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_EVENT_ENDED", R_MEDIA_EVENT_ENDED, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_MEDIA_EVENT_ERROR", R_MEDIA_EVENT_ERROR, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_TABLE_SELECTION_SINGLE", R_TABLE_SELECTION_SINGLE, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_TABLE_SELECTION_MULTIPLE", R_TABLE_SELECTION_MULTIPLE, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_TABLE_SELECTION_NONE", R_TABLE_SELECTION_NONE, CONST_PERSISTENT);

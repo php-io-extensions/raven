@@ -58,6 +58,36 @@ ZEND_FUNCTION(Rtest_is_deterministic)
 	RETURN_LONG((zend_long)ret);
 }
 
+ZEND_FUNCTION(Rtest_set_fake_media)
+{
+	double duration;
+	zend_long width;
+	int c_width;
+	zend_long height;
+	int c_height;
+	double fps;
+
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_DOUBLE(duration)
+		Z_PARAM_LONG(width)
+		Z_PARAM_LONG(height)
+		Z_PARAM_DOUBLE(fps)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_int(width, 2, &c_width)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(height, 3, &c_height)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rtest_set_fake_media(duration, c_width, c_height, fps);
+	raven_leave();
+}
+
 ZEND_FUNCTION(Rtest_get_platform_tag)
 {
 	const char *ret;

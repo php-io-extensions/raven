@@ -117,6 +117,42 @@ ZEND_FUNCTION(Rwindow_is_valid)
 	RETURN_LONG((zend_long)ret);
 }
 
+ZEND_FUNCTION(Rwindow_get_count)
+{
+	int ret;
+
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rwindow_get_count();
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
+ZEND_FUNCTION(Rwindow_get_at)
+{
+	zend_long index;
+	int c_index;
+	Rid ret;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(index)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_int(index, 1, &c_index)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	ret = Rwindow_get_at(c_index);
+	raven_leave();
+	RETURN_LONG((zend_long)ret);
+}
+
 ZEND_FUNCTION(Rwindow_set_content)
 {
 	zend_long window;

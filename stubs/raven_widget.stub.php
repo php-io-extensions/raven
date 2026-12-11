@@ -354,6 +354,24 @@ const R_WIDGET_MERMAID_VIEW = UNKNOWN;
 
 /**
  * @var int
+ * @cvalue R_WIDGET_TREE_TABLE
+ */
+const R_WIDGET_TREE_TABLE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_WIDGET_RICH_TEXT_EDITOR
+ */
+const R_WIDGET_RICH_TEXT_EDITOR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_WIDGET_VIDEO_VIEW
+ */
+const R_WIDGET_VIDEO_VIEW = UNKNOWN;
+
+/**
+ * @var int
  * @cvalue R_WIDGET_LAST_
  */
 const R_WIDGET_LAST_ = UNKNOWN;

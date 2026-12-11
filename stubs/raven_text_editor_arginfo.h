@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 59678c0c077d77e8cb6d5cc2797a937493b6b3ce */
+ * Stub hash: 017c45884af367033ed7ac6823bb40ae4f85625b */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rtext_editor_create, 0, 1, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, text, IS_STRING, 1)
@@ -326,6 +326,145 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_Rtext_editor_set_changed_callback arginfo_Rtext_editor_set_zoom_callback
 
+#define arginfo_Rrich_text_editor_create arginfo_Rlanguage_get_count
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rrich_text_editor_set_markdown, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, editor, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, markdown, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rrich_text_editor_get_markdown arginfo_Rtext_editor_get_text
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rrich_text_editor_set_html, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, editor, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, html, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rrich_text_editor_get_html arginfo_Rtext_editor_get_text
+
+#define arginfo_Rrich_text_editor_set_text arginfo_Rtext_editor_set_text
+
+#define arginfo_Rrich_text_editor_get_text arginfo_Rtext_editor_get_text
+
+#define arginfo_Rrich_text_editor_insert_text arginfo_Rtext_editor_set_text
+
+#define arginfo_Rrich_text_editor_insert_html arginfo_Rrich_text_editor_set_html
+
+#define arginfo_Rrich_text_editor_insert_markdown arginfo_Rrich_text_editor_set_markdown
+
+#define arginfo_Rrich_text_editor_get_paragraph_count arginfo_Rtext_editor_get_length
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rrich_text_editor_get_paragraph_text, 0, 2, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(0, editor, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, paragraph, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rrich_text_editor_get_paragraph_block, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, editor, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, paragraph, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rrich_text_editor_get_paragraph_indent arginfo_Rrich_text_editor_get_paragraph_block
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rrich_text_editor_get_style_at, 0, 3, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, editor, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, paragraph, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, offset, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rrich_text_editor_set_selection, 0, 5, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, editor, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, anchor_paragraph, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, anchor_offset, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, caret_paragraph, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, caret_offset, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rrich_text_editor_get_selection, 0, 5, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, editor, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(1, anchor_paragraph, IS_LONG, 1)
+	ZEND_ARG_TYPE_INFO(1, anchor_offset, IS_LONG, 1)
+	ZEND_ARG_TYPE_INFO(1, caret_paragraph, IS_LONG, 1)
+	ZEND_ARG_TYPE_INFO(1, caret_offset, IS_LONG, 1)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rrich_text_editor_select_all arginfo_Rtext_editor_select_all
+
+#define arginfo_Rrich_text_editor_get_selected_text arginfo_Rtext_editor_get_text
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rrich_text_editor_set_style, 0, 3, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, editor, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, style, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, enabled, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rrich_text_editor_toggle_style, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, editor, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, style, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rrich_text_editor_get_style arginfo_Rtext_editor_get_length
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rrich_text_editor_set_block, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, editor, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, block, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rrich_text_editor_get_block arginfo_Rtext_editor_get_length
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rrich_text_editor_indent, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, editor, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, levels, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rrich_text_editor_set_link, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, editor, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, url, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rrich_text_editor_get_link arginfo_Rtext_editor_get_text
+
+#define arginfo_Rrich_text_editor_edit_link arginfo_Rtext_editor_select_all
+
+#define arginfo_Rrich_text_editor_undo arginfo_Rtext_editor_get_length
+
+#define arginfo_Rrich_text_editor_redo arginfo_Rtext_editor_get_length
+
+#define arginfo_Rrich_text_editor_can_undo arginfo_Rtext_editor_get_length
+
+#define arginfo_Rrich_text_editor_can_redo arginfo_Rtext_editor_get_length
+
+#define arginfo_Rrich_text_editor_clear_history arginfo_Rtext_editor_select_all
+
+#define arginfo_Rrich_text_editor_set_read_only arginfo_Rtext_editor_set_read_only
+
+#define arginfo_Rrich_text_editor_is_read_only arginfo_Rtext_editor_get_length
+
+#define arginfo_Rrich_text_editor_set_placeholder arginfo_Rtext_editor_set_text
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rrich_text_editor_set_toolbar, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, editor, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, visible, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Rrich_text_editor_get_toolbar arginfo_Rtext_editor_get_length
+
+#define arginfo_Rrich_text_editor_set_markdown_shortcuts arginfo_Rtext_editor_set_folding
+
+#define arginfo_Rrich_text_editor_set_spell_check arginfo_Rtext_editor_set_folding
+
+#define arginfo_Rrich_text_editor_set_spell_language arginfo_Rtext_editor_set_spell_language
+
+#define arginfo_Rrich_text_editor_set_font arginfo_Rtext_editor_set_font
+
+#define arginfo_Rrich_text_editor_scroll_to_caret arginfo_Rtext_editor_select_all
+
+#define arginfo_Rrich_text_editor_set_changed_callback arginfo_Rtext_editor_set_zoom_callback
+
+#define arginfo_Rrich_text_editor_set_selection_callback arginfo_Rtext_editor_set_zoom_callback
+
+#define arginfo_Rrich_text_editor_set_link_callback arginfo_Rtext_editor_set_zoom_callback
+
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_RLanguageDesc___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, name, IS_STRING, 1, "null")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, extensions, IS_STRING, 1, "null")
@@ -434,6 +573,52 @@ ZEND_FUNCTION(Rtheme_set_token_color);
 ZEND_FUNCTION(Rtheme_get_token_color);
 ZEND_FUNCTION(Rtheme_clear_token_colors);
 ZEND_FUNCTION(Rtext_editor_set_changed_callback);
+ZEND_FUNCTION(Rrich_text_editor_create);
+ZEND_FUNCTION(Rrich_text_editor_set_markdown);
+ZEND_FUNCTION(Rrich_text_editor_get_markdown);
+ZEND_FUNCTION(Rrich_text_editor_set_html);
+ZEND_FUNCTION(Rrich_text_editor_get_html);
+ZEND_FUNCTION(Rrich_text_editor_set_text);
+ZEND_FUNCTION(Rrich_text_editor_get_text);
+ZEND_FUNCTION(Rrich_text_editor_insert_text);
+ZEND_FUNCTION(Rrich_text_editor_insert_html);
+ZEND_FUNCTION(Rrich_text_editor_insert_markdown);
+ZEND_FUNCTION(Rrich_text_editor_get_paragraph_count);
+ZEND_FUNCTION(Rrich_text_editor_get_paragraph_text);
+ZEND_FUNCTION(Rrich_text_editor_get_paragraph_block);
+ZEND_FUNCTION(Rrich_text_editor_get_paragraph_indent);
+ZEND_FUNCTION(Rrich_text_editor_get_style_at);
+ZEND_FUNCTION(Rrich_text_editor_set_selection);
+ZEND_FUNCTION(Rrich_text_editor_get_selection);
+ZEND_FUNCTION(Rrich_text_editor_select_all);
+ZEND_FUNCTION(Rrich_text_editor_get_selected_text);
+ZEND_FUNCTION(Rrich_text_editor_set_style);
+ZEND_FUNCTION(Rrich_text_editor_toggle_style);
+ZEND_FUNCTION(Rrich_text_editor_get_style);
+ZEND_FUNCTION(Rrich_text_editor_set_block);
+ZEND_FUNCTION(Rrich_text_editor_get_block);
+ZEND_FUNCTION(Rrich_text_editor_indent);
+ZEND_FUNCTION(Rrich_text_editor_set_link);
+ZEND_FUNCTION(Rrich_text_editor_get_link);
+ZEND_FUNCTION(Rrich_text_editor_edit_link);
+ZEND_FUNCTION(Rrich_text_editor_undo);
+ZEND_FUNCTION(Rrich_text_editor_redo);
+ZEND_FUNCTION(Rrich_text_editor_can_undo);
+ZEND_FUNCTION(Rrich_text_editor_can_redo);
+ZEND_FUNCTION(Rrich_text_editor_clear_history);
+ZEND_FUNCTION(Rrich_text_editor_set_read_only);
+ZEND_FUNCTION(Rrich_text_editor_is_read_only);
+ZEND_FUNCTION(Rrich_text_editor_set_placeholder);
+ZEND_FUNCTION(Rrich_text_editor_set_toolbar);
+ZEND_FUNCTION(Rrich_text_editor_get_toolbar);
+ZEND_FUNCTION(Rrich_text_editor_set_markdown_shortcuts);
+ZEND_FUNCTION(Rrich_text_editor_set_spell_check);
+ZEND_FUNCTION(Rrich_text_editor_set_spell_language);
+ZEND_FUNCTION(Rrich_text_editor_set_font);
+ZEND_FUNCTION(Rrich_text_editor_scroll_to_caret);
+ZEND_FUNCTION(Rrich_text_editor_set_changed_callback);
+ZEND_FUNCTION(Rrich_text_editor_set_selection_callback);
+ZEND_FUNCTION(Rrich_text_editor_set_link_callback);
 ZEND_METHOD(RLanguageDesc, __construct);
 
 static const zend_function_entry ext_functions[] = {
@@ -528,6 +713,52 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(Rtheme_get_token_color, arginfo_Rtheme_get_token_color)
 	ZEND_FE(Rtheme_clear_token_colors, arginfo_Rtheme_clear_token_colors)
 	ZEND_FE(Rtext_editor_set_changed_callback, arginfo_Rtext_editor_set_changed_callback)
+	ZEND_FE(Rrich_text_editor_create, arginfo_Rrich_text_editor_create)
+	ZEND_FE(Rrich_text_editor_set_markdown, arginfo_Rrich_text_editor_set_markdown)
+	ZEND_FE(Rrich_text_editor_get_markdown, arginfo_Rrich_text_editor_get_markdown)
+	ZEND_FE(Rrich_text_editor_set_html, arginfo_Rrich_text_editor_set_html)
+	ZEND_FE(Rrich_text_editor_get_html, arginfo_Rrich_text_editor_get_html)
+	ZEND_FE(Rrich_text_editor_set_text, arginfo_Rrich_text_editor_set_text)
+	ZEND_FE(Rrich_text_editor_get_text, arginfo_Rrich_text_editor_get_text)
+	ZEND_FE(Rrich_text_editor_insert_text, arginfo_Rrich_text_editor_insert_text)
+	ZEND_FE(Rrich_text_editor_insert_html, arginfo_Rrich_text_editor_insert_html)
+	ZEND_FE(Rrich_text_editor_insert_markdown, arginfo_Rrich_text_editor_insert_markdown)
+	ZEND_FE(Rrich_text_editor_get_paragraph_count, arginfo_Rrich_text_editor_get_paragraph_count)
+	ZEND_FE(Rrich_text_editor_get_paragraph_text, arginfo_Rrich_text_editor_get_paragraph_text)
+	ZEND_FE(Rrich_text_editor_get_paragraph_block, arginfo_Rrich_text_editor_get_paragraph_block)
+	ZEND_FE(Rrich_text_editor_get_paragraph_indent, arginfo_Rrich_text_editor_get_paragraph_indent)
+	ZEND_FE(Rrich_text_editor_get_style_at, arginfo_Rrich_text_editor_get_style_at)
+	ZEND_FE(Rrich_text_editor_set_selection, arginfo_Rrich_text_editor_set_selection)
+	ZEND_FE(Rrich_text_editor_get_selection, arginfo_Rrich_text_editor_get_selection)
+	ZEND_FE(Rrich_text_editor_select_all, arginfo_Rrich_text_editor_select_all)
+	ZEND_FE(Rrich_text_editor_get_selected_text, arginfo_Rrich_text_editor_get_selected_text)
+	ZEND_FE(Rrich_text_editor_set_style, arginfo_Rrich_text_editor_set_style)
+	ZEND_FE(Rrich_text_editor_toggle_style, arginfo_Rrich_text_editor_toggle_style)
+	ZEND_FE(Rrich_text_editor_get_style, arginfo_Rrich_text_editor_get_style)
+	ZEND_FE(Rrich_text_editor_set_block, arginfo_Rrich_text_editor_set_block)
+	ZEND_FE(Rrich_text_editor_get_block, arginfo_Rrich_text_editor_get_block)
+	ZEND_FE(Rrich_text_editor_indent, arginfo_Rrich_text_editor_indent)
+	ZEND_FE(Rrich_text_editor_set_link, arginfo_Rrich_text_editor_set_link)
+	ZEND_FE(Rrich_text_editor_get_link, arginfo_Rrich_text_editor_get_link)
+	ZEND_FE(Rrich_text_editor_edit_link, arginfo_Rrich_text_editor_edit_link)
+	ZEND_FE(Rrich_text_editor_undo, arginfo_Rrich_text_editor_undo)
+	ZEND_FE(Rrich_text_editor_redo, arginfo_Rrich_text_editor_redo)
+	ZEND_FE(Rrich_text_editor_can_undo, arginfo_Rrich_text_editor_can_undo)
+	ZEND_FE(Rrich_text_editor_can_redo, arginfo_Rrich_text_editor_can_redo)
+	ZEND_FE(Rrich_text_editor_clear_history, arginfo_Rrich_text_editor_clear_history)
+	ZEND_FE(Rrich_text_editor_set_read_only, arginfo_Rrich_text_editor_set_read_only)
+	ZEND_FE(Rrich_text_editor_is_read_only, arginfo_Rrich_text_editor_is_read_only)
+	ZEND_FE(Rrich_text_editor_set_placeholder, arginfo_Rrich_text_editor_set_placeholder)
+	ZEND_FE(Rrich_text_editor_set_toolbar, arginfo_Rrich_text_editor_set_toolbar)
+	ZEND_FE(Rrich_text_editor_get_toolbar, arginfo_Rrich_text_editor_get_toolbar)
+	ZEND_FE(Rrich_text_editor_set_markdown_shortcuts, arginfo_Rrich_text_editor_set_markdown_shortcuts)
+	ZEND_FE(Rrich_text_editor_set_spell_check, arginfo_Rrich_text_editor_set_spell_check)
+	ZEND_FE(Rrich_text_editor_set_spell_language, arginfo_Rrich_text_editor_set_spell_language)
+	ZEND_FE(Rrich_text_editor_set_font, arginfo_Rrich_text_editor_set_font)
+	ZEND_FE(Rrich_text_editor_scroll_to_caret, arginfo_Rrich_text_editor_scroll_to_caret)
+	ZEND_FE(Rrich_text_editor_set_changed_callback, arginfo_Rrich_text_editor_set_changed_callback)
+	ZEND_FE(Rrich_text_editor_set_selection_callback, arginfo_Rrich_text_editor_set_selection_callback)
+	ZEND_FE(Rrich_text_editor_set_link_callback, arginfo_Rrich_text_editor_set_link_callback)
 	ZEND_FE_END
 };
 
@@ -569,6 +800,20 @@ static void register_raven_text_editor_symbols(int module_number)
 	REGISTER_LONG_CONSTANT("R_MARKER_ERROR", R_MARKER_ERROR, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_MARKER_WARNING", R_MARKER_WARNING, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_MARKER_INFO", R_MARKER_INFO, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_RICH_TEXT_BOLD", R_RICH_TEXT_BOLD, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_RICH_TEXT_ITALIC", R_RICH_TEXT_ITALIC, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_RICH_TEXT_UNDERLINE", R_RICH_TEXT_UNDERLINE, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_RICH_TEXT_STRIKETHROUGH", R_RICH_TEXT_STRIKETHROUGH, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_RICH_TEXT_CODE", R_RICH_TEXT_CODE, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_RICH_TEXT_LINK", R_RICH_TEXT_LINK, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_RICH_TEXT_PARAGRAPH", R_RICH_TEXT_PARAGRAPH, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_RICH_TEXT_HEADING_1", R_RICH_TEXT_HEADING_1, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_RICH_TEXT_HEADING_2", R_RICH_TEXT_HEADING_2, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_RICH_TEXT_HEADING_3", R_RICH_TEXT_HEADING_3, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_RICH_TEXT_BULLET_LIST", R_RICH_TEXT_BULLET_LIST, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_RICH_TEXT_NUMBERED_LIST", R_RICH_TEXT_NUMBERED_LIST, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_RICH_TEXT_QUOTE", R_RICH_TEXT_QUOTE, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_RICH_TEXT_CODE_BLOCK", R_RICH_TEXT_CODE_BLOCK, CONST_PERSISTENT);
 }
 
 static zend_class_entry *register_class_RLanguageDesc(void)

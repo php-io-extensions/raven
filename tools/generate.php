@@ -436,8 +436,13 @@ final class Gen
                         break;
                     }
                 }
-                if ($udIndex === null || count($cbs) > 2) {
+                if ($udIndex === null) {
                     $this->pending[$name] = 'callback without user_data';
+
+                    return null;
+                }
+                if (count($cbs) > 8) {
+                    $this->pending[$name] = 'more than 8 callbacks';
 
                     return null;
                 }
@@ -701,8 +706,12 @@ final class Gen
         if ($slotInfo !== null) {
             $mode = $this->cfg['slots'][$name] ?? 'key';
             $cbNames = array_map(fn ($c) => $params[$c[0]]['name'], $slotInfo['cbs']);
-            $fn0 = "ZEND_FCI_INITIALIZED(fci_{$cbNames[0]}) ? &fci_{$cbNames[0]}.function_name : NULL";
-            $fn1 = isset($cbNames[1]) ? "ZEND_FCI_INITIALIZED(fci_{$cbNames[1]}) ? &fci_{$cbNames[1]}.function_name : NULL" : 'NULL';
+            $fnExprs = [];
+            foreach ($cbNames as $cn) {
+                $fnExprs[] = "ZEND_FCI_INITIALIZED(fci_$cn) ? &fci_$cn.function_name : NULL";
+            }
+            $fn0 = $fnExprs[0];
+            $fn1 = $fnExprs[1] ?? 'NULL';
             // Owner and key: the Rid and string parameters before the first callback.
             $ownerExpr = '0';
             $keyParts = [];
@@ -725,7 +734,13 @@ final class Gen
                 }
             }
             $slotPre = "\tif (!raven_owner_check()) {\n\t\tRETURN_THROWS();\n\t}\n";
-            $slotPre .= "\traven_slot *slot = raven_slot_new($fn0, $fn1, {$slotInfo['ud']}, $ownerExpr);\n";
+            if (count($fnExprs) <= 2) {
+                $slotPre .= "\traven_slot *slot = raven_slot_new($fn0, $fn1, {$slotInfo['ud']}, $ownerExpr);\n";
+            } else {
+                $nFns = count($fnExprs);
+                $slotPre .= "\tzval *fns[$nFns] = {" . implode(', ', $fnExprs) . "};\n";
+                $slotPre .= "\traven_slot *slot = raven_slot_new_n($nFns, fns, {$slotInfo['ud']}, $ownerExpr);\n";
+            }
             if ($mode === 'once') {
                 $slotPre .= "\tif (slot) {\n\t\tslot->once = true;\n\t\tzend_string *key = raven_slot_key(\"$name\", 1, (unsigned long)++RAVEN_G(once_serial));\n\t\traven_slot_register(key, slot);\n\t\tzend_string_release(key);\n\t}\n";
             } elseif ($mode === 'return') {

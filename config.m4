@@ -65,12 +65,14 @@ if test "$PHP_RAVEN" != "no"; then
     src/widgets/menu.c src/widgets/progress_bar.c src/widgets/slider.c src/widgets/spin_box.c \
     src/widgets/syntax.c src/widgets/text_editor.c src/widgets/header_bar.c src/widgets/file_browser.c \
     src/widgets/dialogs.c src/widgets/dock_area.c src/widgets/island.c src/widgets/text_input.c \
-    src/widgets/tree_view.c src/widgets/viewport.c src/widgets/table.c src/widgets/date_picker.c \
+    src/widgets/tree_view.c src/widgets/viewport.c src/widgets/table.c src/widgets/tree_table.c src/widgets/date_picker.c \
     src/widgets/time_picker.c src/widgets/toast.c src/widgets/breadcrumb.c src/widgets/rating.c \
     src/widgets/pagination.c src/widgets/plot.c src/widgets/pdf_view.c \
     src/widgets/chart.c src/widgets/map_view.c src/widgets/carousel.c \
     src/widgets/diff_view.c src/widgets/system_web_view.c src/widgets/spelling.c \
     src/widgets/mermaid_view.c \
+    src/widgets/rich_text.c src/widgets/rich_text_doc.c \
+    src/widgets/video_view.c src/media/media.c \
     src/widgets/pdf_document.c src/widgets/pdf_print.c \
     src/script/rs_common.c src/script/rs_builtins.c src/script/rs_lexer.c \
     src/script/rs_parser.c src/script/rs_checker.c src/script/rs_compiler.c \
@@ -85,16 +87,17 @@ if test "$PHP_RAVEN" != "no"; then
       raven_lib="$raven_lib src/platform/cocoa/cocoa_platform.m src/platform/cocoa/cocoa_print.m \
         src/platform/cocoa/cocoa_spell.m src/platform/apple/webkit_web_view.m \
         src/render/metal/metal_backend.m src/render/metal/metal_pipeline.m \
-        src/render/metal/metal_texture.m src/render/metal/metal_frame.m"
-      raven_defs="$raven_defs -DRAVEN_PLATFORM_COCOA -DRAVEN_BACKEND_METAL_ENABLED -D_DARWIN_C_SOURCE"
+        src/render/metal/metal_texture.m src/render/metal/metal_frame.m \
+        src/media/media_avfoundation.m"
+      raven_defs="$raven_defs -DRAVEN_PLATFORM_COCOA -DRAVEN_BACKEND_METAL_ENABLED -DRAVEN_MEDIA_AVFOUNDATION -D_DARWIN_C_SOURCE"
       raven_frameworks="CoreFoundation Foundation AppKit QuartzCore Metal UserNotifications"
       ;;
     *)
       PKG_CHECK_MODULES([X11], [x11])
       raven_lib="$raven_lib src/platform/x11/x11_platform.c src/platform/atspi.c src/platform/x11/x11_keys.c \
         src/platform/x11/x11_xi2.c src/platform/sni.c src/platform/wayland/wayland_platform.c \
-        src/platform/spell_unix.c"
-      raven_defs="$raven_defs -DRAVEN_PLATFORM_X11 -DRAVEN_PLATFORM_WAYLAND $X11_CFLAGS"
+        src/platform/spell_unix.c src/media/media_gstreamer.c"
+      raven_defs="$raven_defs -DRAVEN_PLATFORM_X11 -DRAVEN_PLATFORM_WAYLAND -DRAVEN_MEDIA_GSTREAMER $X11_CFLAGS"
       raven_frameworks=""
       PHP_EVAL_LIBLINE([$X11_LIBS], [RAVEN_SHARED_LIBADD])
       PHP_ADD_LIBRARY([pthread],, [RAVEN_SHARED_LIBADD])
@@ -130,7 +133,7 @@ if test "$PHP_RAVEN" != "no"; then
     PHP_ADD_BUILD_DIR([$ext_builddir/lib/raven/$(dirname $raven_src)])
     raven_obj=${raven_bdir}lib/raven/$(echo "$raven_src" | $SED -e 's/\.c$//;s/\.m$//')
     case $raven_src in
-      src/render/metal/*.m|src/platform/apple/*.m) raven_lang="-x objective-c -fobjc-arc -Wno-overlength-strings" ;;
+      src/render/metal/*.m|src/platform/apple/*.m|src/media/*.m) raven_lang="-x objective-c -fobjc-arc -Wno-overlength-strings" ;;
       *.m) raven_lang="-x objective-c -fno-objc-arc" ;;
       *) raven_lang="" ;;
     esac

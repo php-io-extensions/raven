@@ -190,6 +190,90 @@ const R_MARKER_WARNING = UNKNOWN;
  */
 const R_MARKER_INFO = UNKNOWN;
 
+/**
+ * @var int
+ * @cvalue R_RICH_TEXT_BOLD
+ */
+const R_RICH_TEXT_BOLD = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_RICH_TEXT_ITALIC
+ */
+const R_RICH_TEXT_ITALIC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_RICH_TEXT_UNDERLINE
+ */
+const R_RICH_TEXT_UNDERLINE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_RICH_TEXT_STRIKETHROUGH
+ */
+const R_RICH_TEXT_STRIKETHROUGH = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_RICH_TEXT_CODE
+ */
+const R_RICH_TEXT_CODE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_RICH_TEXT_LINK
+ */
+const R_RICH_TEXT_LINK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_RICH_TEXT_PARAGRAPH
+ */
+const R_RICH_TEXT_PARAGRAPH = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_RICH_TEXT_HEADING_1
+ */
+const R_RICH_TEXT_HEADING_1 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_RICH_TEXT_HEADING_2
+ */
+const R_RICH_TEXT_HEADING_2 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_RICH_TEXT_HEADING_3
+ */
+const R_RICH_TEXT_HEADING_3 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_RICH_TEXT_BULLET_LIST
+ */
+const R_RICH_TEXT_BULLET_LIST = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_RICH_TEXT_NUMBERED_LIST
+ */
+const R_RICH_TEXT_NUMBERED_LIST = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_RICH_TEXT_QUOTE
+ */
+const R_RICH_TEXT_QUOTE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_RICH_TEXT_CODE_BLOCK
+ */
+const R_RICH_TEXT_CODE_BLOCK = UNKNOWN;
+
 final class RLanguageDesc
 {
     public ?string $name = null;
@@ -671,3 +755,193 @@ function Rtheme_get_token_color(int $token, ?float &$r, ?float &$g, ?float &$b, 
 function Rtheme_clear_token_colors(): void {}
 
 function Rtext_editor_set_changed_callback(int $editor, ?callable $callback, mixed $user_data): void {}
+
+function Rrich_text_editor_create(): int {}
+
+/**
+ * Replaces the document with Markdown (CommonMark: titles, lists, quotes, code, emphasis, links; <u> for underlined). Clears the history. XML: the text inside the element, or Markdown.
+ */
+function Rrich_text_editor_set_markdown(int $editor, ?string $markdown): void {}
+
+/**
+ * The document as Markdown; set_markdown gives the same document back. Valid until the next call.
+ */
+function Rrich_text_editor_get_markdown(int $editor): ?string {}
+
+/**
+ * Replaces the document with HTML, keeping what it can hold. Clears the history. XML: Html.
+ */
+function Rrich_text_editor_set_html(int $editor, ?string $html): void {}
+
+/**
+ * The document as HTML (a fragment: h1-h3, p, ul / ol / li, blockquote, pre, strong, em, u, s, code, a). Valid until the next call.
+ */
+function Rrich_text_editor_get_html(int $editor): ?string {}
+
+/**
+ * Replaces the document with plain text: a paragraph per line. Clears the history.
+ */
+function Rrich_text_editor_set_text(int $editor, ?string $text): void {}
+
+/**
+ * The text without its looks, a line per paragraph. Valid until the next call.
+ */
+function Rrich_text_editor_get_text(int $editor): ?string {}
+
+/**
+ * Types plain text in place of the selection, as one step of the history (the changed callback is called).
+ */
+function Rrich_text_editor_insert_text(int $editor, ?string $text): void {}
+
+/**
+ * Puts HTML in place of the selection, as pasting it would (one step of the history).
+ */
+function Rrich_text_editor_insert_html(int $editor, ?string $html): void {}
+
+/**
+ * Puts Markdown in place of the selection (one step of the history).
+ */
+function Rrich_text_editor_insert_markdown(int $editor, ?string $markdown): void {}
+
+function Rrich_text_editor_get_paragraph_count(int $editor): int {}
+
+/**
+ * The text of a paragraph, without its looks. Valid until the next call.
+ */
+function Rrich_text_editor_get_paragraph_text(int $editor, int $paragraph): ?string {}
+
+function Rrich_text_editor_get_paragraph_block(int $editor, int $paragraph): int {}
+
+/**
+ * How deep an item of a list is (0: not in another list).
+ */
+function Rrich_text_editor_get_paragraph_indent(int $editor, int $paragraph): int {}
+
+/**
+ * The looks (RRichTextStyle) of the character at `offset` of a paragraph.
+ */
+function Rrich_text_editor_get_style_at(int $editor, int $paragraph, int $offset): int {}
+
+/**
+ * Selects from the anchor to the caret (equal: no selection, the caret there).
+ */
+function Rrich_text_editor_set_selection(int $editor, int $anchor_paragraph, int $anchor_offset, int $caret_paragraph, int $caret_offset): void {}
+
+function Rrich_text_editor_get_selection(int $editor, ?int &$anchor_paragraph, ?int &$anchor_offset, ?int &$caret_paragraph, ?int &$caret_offset): void {}
+
+function Rrich_text_editor_select_all(int $editor): void {}
+
+/**
+ * The selected text, without its looks. Valid until the next call.
+ */
+function Rrich_text_editor_get_selected_text(int $editor): ?string {}
+
+/**
+ * Turns looks (RRichTextStyle, R_RICH_TEXT_LINK aside) on or off
+ * over the selection; with no selection, for what is typed next at the
+ * caret.
+ */
+function Rrich_text_editor_set_style(int $editor, int $style, int $enabled): void {}
+
+/**
+ * Turns a look off where all the selection has it, else on (Ctrl+B...).
+ */
+function Rrich_text_editor_toggle_style(int $editor, int $style): void {}
+
+/**
+ * The looks the whole selection has (with no selection: those
+ * that what is typed will have), R_RICH_TEXT_LINK when some of it is a link.
+ */
+function Rrich_text_editor_get_style(int $editor): int {}
+
+/**
+ * Makes the paragraphs of the selection of a kind. Lines of code lose their looks.
+ */
+function Rrich_text_editor_set_block(int $editor, int $block): void {}
+
+/**
+ * The kind of the paragraph of the caret.
+ */
+function Rrich_text_editor_get_block(int $editor): int {}
+
+/**
+ * Indents (`levels` > 0) or outdents the items of lists of the selection (Tab, Shift+Tab).
+ */
+function Rrich_text_editor_indent(int $editor, int $levels): void {}
+
+/**
+ * Makes the selection a link to `url` (NULL or "": no link any
+ * more). With no selection: the link the caret is in; outside of any, the
+ * address is typed as a link.
+ */
+function Rrich_text_editor_set_link(int $editor, ?string $url): void {}
+
+/**
+ * The address of the link at the caret (or at the start of the selection), NULL when there is none.
+ */
+function Rrich_text_editor_get_link(int $editor): ?string {}
+
+/**
+ * Opens the bar where the address of the link of the selection is typed (Ctrl+K).
+ */
+function Rrich_text_editor_edit_link(int $editor): void {}
+
+function Rrich_text_editor_undo(int $editor): int {}
+
+function Rrich_text_editor_redo(int $editor): int {}
+
+function Rrich_text_editor_can_undo(int $editor): int {}
+
+function Rrich_text_editor_can_redo(int $editor): int {}
+
+function Rrich_text_editor_clear_history(int $editor): void {}
+
+/**
+ * The text can be selected and copied, not changed; links follow on a plain click. XML: ReadOnly.
+ */
+function Rrich_text_editor_set_read_only(int $editor, int $read_only): void {}
+
+function Rrich_text_editor_is_read_only(int $editor): int {}
+
+/**
+ * Text shown while the document is empty. XML: Placeholder.
+ */
+function Rrich_text_editor_set_placeholder(int $editor, ?string $text): void {}
+
+/**
+ * Shows or hides the toolbar (shown by default). XML: Toolbar.
+ */
+function Rrich_text_editor_set_toolbar(int $editor, int $visible): void {}
+
+function Rrich_text_editor_get_toolbar(int $editor): int {}
+
+/**
+ * Formats what is typed as Markdown ("# ", "- ", **bold**...), on by default. XML: MarkdownShortcuts.
+ */
+function Rrich_text_editor_set_markdown_shortcuts(int $editor, int $enabled): void {}
+
+/**
+ * Underlines the misspelled words (off by default; widgets/spelling.c, as TextEditor). XML: SpellCheck, SpellLanguage.
+ */
+function Rrich_text_editor_set_spell_check(int $editor, int $enabled): void {}
+
+function Rrich_text_editor_set_spell_language(int $editor, ?string $language): void {}
+
+/**
+ * The font of the text (titles are made from it, code is in the monospace font) and its size (0: the theme's). XML: Font, TextSize.
+ */
+function Rrich_text_editor_set_font(int $editor, int $font, float $size): void {}
+
+/**
+ * Scrolls so that the caret is seen.
+ */
+function Rrich_text_editor_scroll_to_caret(int $editor): void {}
+
+function Rrich_text_editor_set_changed_callback(int $editor, ?callable $callback, mixed $user_data): void {}
+
+/**
+ * Called when the selection or the caret moved (to update a toolbar of the application).
+ */
+function Rrich_text_editor_set_selection_callback(int $editor, ?callable $callback, mixed $user_data): void {}
+
+function Rrich_text_editor_set_link_callback(int $editor, ?callable $callback, mixed $user_data): void {}

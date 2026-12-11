@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: b8314b391ed06d2316e3dcb8d033ae7f523571d0 */
+ * Stub hash: 27426f01f2b5721593eb9a737a504c7af584101c */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rwindow_create, 0, 4, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, title, IS_STRING, 1)
@@ -14,6 +14,13 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rwindow_is_valid, 0, 1, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, window, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rwindow_get_count, 0, 0, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rwindow_get_at, 0, 1, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rwindow_set_content, 0, 2, IS_VOID, 0)
@@ -117,7 +124,7 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rwindow_set_icon, 0, 4, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, window, IS_LONG, 0)
-	ZEND_ARG_TYPE_MASK(0, rgba, MAY_BE_STRING|MAY_BE_LONG, NULL)
+	ZEND_ARG_TYPE_INFO(0, rgba, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO(0, width, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, height, IS_LONG, 0)
 ZEND_END_ARG_INFO()
@@ -396,15 +403,14 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdrag_begin_external, 0, 6, IS_L
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdrag_set_image, 0, 3, IS_VOID, 0)
-	ZEND_ARG_TYPE_MASK(0, rgba, MAY_BE_STRING|MAY_BE_LONG, NULL)
+	ZEND_ARG_TYPE_INFO(0, rgba, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO(0, width, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, height, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rdrag_external_supported, 0, 0, IS_LONG, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_Rdrag_external_supported arginfo_Rwindow_get_count
 
-#define arginfo_Rdrag_external_is_active arginfo_Rdrag_external_supported
+#define arginfo_Rdrag_external_is_active arginfo_Rwindow_get_count
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rwindow_register_shortcut, 0, 4, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, window, IS_LONG, 0)
@@ -459,7 +465,7 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rstate_clear, 0, 0, IS_VOID, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_Rstate_save arginfo_Rdrag_external_supported
+#define arginfo_Rstate_save arginfo_Rwindow_get_count
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rstate_set_path, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, path, IS_STRING, 1)
@@ -532,6 +538,8 @@ ZEND_END_ARG_INFO()
 ZEND_FUNCTION(Rwindow_create);
 ZEND_FUNCTION(Rwindow_destroy);
 ZEND_FUNCTION(Rwindow_is_valid);
+ZEND_FUNCTION(Rwindow_get_count);
+ZEND_FUNCTION(Rwindow_get_at);
 ZEND_FUNCTION(Rwindow_set_content);
 ZEND_FUNCTION(Rwindow_get_content);
 ZEND_FUNCTION(Rwindow_set_title);
@@ -658,6 +666,8 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(Rwindow_create, arginfo_Rwindow_create)
 	ZEND_FE(Rwindow_destroy, arginfo_Rwindow_destroy)
 	ZEND_FE(Rwindow_is_valid, arginfo_Rwindow_is_valid)
+	ZEND_FE(Rwindow_get_count, arginfo_Rwindow_get_count)
+	ZEND_FE(Rwindow_get_at, arginfo_Rwindow_get_at)
 	ZEND_FE(Rwindow_set_content, arginfo_Rwindow_set_content)
 	ZEND_FE(Rwindow_get_content, arginfo_Rwindow_get_content)
 	ZEND_FE(Rwindow_set_title, arginfo_Rwindow_set_title)
