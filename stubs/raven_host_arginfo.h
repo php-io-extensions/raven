@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: d58638a0b7ea14583507e9e96043e1c96142f08d */
+ * Stub hash: 8919511828f1edd65402ab046df3a78653d695fa */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rhost_platform_is_active, 0, 0, IS_LONG, 0)
 ZEND_END_ARG_INFO()
@@ -87,6 +87,13 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rhost_service_complete, 0, 4, IS
 	ZEND_ARG_TYPE_INFO(0, count, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rhost_service_restored, 0, 4, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, service, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, result, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, files, IS_ARRAY, 0)
+	ZEND_ARG_TYPE_INFO(0, count, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_RHostServiceRequest___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, id, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, service, IS_LONG, 0, "0")
@@ -125,6 +132,7 @@ ZEND_FUNCTION(Rhost_inject_focus);
 ZEND_FUNCTION(Rhost_inject_close);
 ZEND_FUNCTION(Rhost_permission_answer);
 ZEND_FUNCTION(Rhost_service_complete);
+ZEND_FUNCTION(Rhost_service_restored);
 ZEND_METHOD(RHostServiceRequest, __construct);
 
 static const zend_function_entry ext_functions[] = {
@@ -143,6 +151,7 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(Rhost_inject_close, arginfo_Rhost_inject_close)
 	ZEND_FE(Rhost_permission_answer, arginfo_Rhost_permission_answer)
 	ZEND_FE(Rhost_service_complete, arginfo_Rhost_service_complete)
+	ZEND_FE(Rhost_service_restored, arginfo_Rhost_service_restored)
 	ZEND_FE_END
 };
 

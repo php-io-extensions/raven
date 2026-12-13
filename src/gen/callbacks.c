@@ -457,6 +457,40 @@ void raven_cb_RDeviceResetCallback_0(void * user_data)
 	zval_ptr_dtor(&args[0]);
 }
 
+void raven_cb_RDeviceRestoredCallback_0(RDeviceRequest request, RDeviceResult result, const RPickedFile * files, int count, void * user_data)
+{
+	raven_slot *slot = user_data;
+	if (!slot || !raven_on_owner_thread()) {
+		return;
+	}
+	zval args[5], rv;
+	ZVAL_LONG(&args[0], (zend_long)request);
+	ZVAL_LONG(&args[1], (zend_long)result);
+	if (files && count > 0) {
+		array_init_size(&args[2], (uint32_t)count);
+		for (int i_files = 0; i_files < count; i_files++) {
+			zval e_files;
+			raven_struct_new(&raven_struct_RPickedFile, &files[i_files], &e_files);
+			add_next_index_zval(&args[2], &e_files);
+		}
+	} else if (files) {
+		array_init(&args[2]);
+	} else {
+		ZVAL_NULL(&args[2]);
+	}
+	ZVAL_LONG(&args[3], (zend_long)count);
+	ZVAL_COPY(&args[4], &slot->user_data);
+	bool invoked = raven_invoke(slot, 0, &rv, 5, args);
+	if (invoked) {
+		zval_ptr_dtor(&rv);
+	}
+	zval_ptr_dtor(&args[0]);
+	zval_ptr_dtor(&args[1]);
+	zval_ptr_dtor(&args[2]);
+	zval_ptr_dtor(&args[3]);
+	zval_ptr_dtor(&args[4]);
+}
+
 void raven_cb_RDialogClosedCallback_0(Rid content, int result, void * user_data)
 {
 	raven_slot *slot = user_data;

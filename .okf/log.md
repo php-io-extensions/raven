@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-13
+
+* **Synced**: Raven main `dd4e0aa06095bb30d72ed4a6aa0ac0143b2216b6` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,805 `RAVEN_API` functions, 1,800 bound (1,777 generated, 23 manual). PR #301 (deckyfx/android-restored-requests): `Rdevice_set_restored_callback`, `Rhost_service_restored`, `RDeviceRequest`, `RDeviceRestoredCallback`. PR #330 (sgwong/pr/label-link-tooltip): a hovered Markdown link shows its address in the tooltip (`src/widgets/label.c`). No CMake or `config.m4` change. Both new functions generated; no new manuals. Suite 99 passed (1,173 assertions).
+
 ## 2026-12-07
 
 * **Synced**: Raven main `21e6f04d455ce5bcd9bf65248558831984e8f383` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,803 `RAVEN_API` functions, 1,798 bound (1,775 generated, 23 manual). PR #295 (vanedaltro/feat/media-playback): `R_WIDGET_VIDEO_VIEW`, `Rmedia_*`, `Rmedia_player_*`, `Rsound_*`, `Rvideo_view_*`, `Rtest_set_fake_media`, `RMediaState`, `RMediaEvent`. `config.m4` compiles `src/widgets/video_view.c` and `src/media/media.c`, plus `src/media/media_gstreamer.c` (`RAVEN_MEDIA_GSTREAMER`) on Linux and `src/media/media_avfoundation.m` (`RAVEN_MEDIA_AVFOUNDATION`, ARC) on macOS. GStreamer / AVFoundation are opened at run time; nothing extra is linked. All 47 new functions generated; no new manuals. Suite 97 passed (1,126 assertions).

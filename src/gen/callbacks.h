@@ -26,6 +26,7 @@ void raven_cb_RDateChangedCallback_0(Rid date_picker, int year, int month, int d
 void raven_cb_RDateSelectionCallback_0(Rid date_picker, int start_year, int start_month, int start_day, int end_year, int end_month, int end_day, void * user_data);
 void raven_cb_RDeviceCallback_0(RDeviceResult result, const RPickedFile * files, int count, void * user_data);
 void raven_cb_RDeviceResetCallback_0(void * user_data);
+void raven_cb_RDeviceRestoredCallback_0(RDeviceRequest request, RDeviceResult result, const RPickedFile * files, int count, void * user_data);
 void raven_cb_RDialogClosedCallback_0(Rid content, int result, void * user_data);
 void raven_cb_RDiffViewLineCallback_0(Rid diff_view, RDiffSide side, int line, int in_gutter, void * user_data);
 void raven_cb_RDockChangedCallback_0(Rid area, void * user_data);

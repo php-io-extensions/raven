@@ -24247,6 +24247,21 @@
             ],
             "doc": "Shows the share sheet of the system with a text and / or a file,\nto send them to another application (mail, chat, Files...). The\ncallback says R_DEVICE_DONE once something was chosen (Android: once the\nsheet was shown; it does not tell more), R_DEVICE_CANCELLED when it was\nclosed. R_DEVICE_UNSUPPORTED on desktops."
         },
+        "Rdevice_set_restored_callback": {
+            "header": "raven_device.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "callback",
+                    "type": "RDeviceRestoredCallback"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ],
+            "doc": "Sets the function that gets the answers to requests made before\na restart. Set it at the start, after Rinit: the answers waiting are\nthen given to it, and those that come later too, on the UI thread at a\nlater frame (never inside this call), each once. Until a callback is\nset they are kept (Android: also across further restarts, for a day).\n`callback` NULL keeps them again. Forgotten by Rshutdown."
+        },
         "Rviewport_set_texture": {
             "header": "raven_viewport.h",
             "ret": "void",
@@ -26881,6 +26896,29 @@
                 }
             ],
             "doc": "The end of a service_request: the files it gave (copied; paths\nRaven can read; size 0 is read from the file), at the next frame. Once\nper request. Any thread."
+        },
+        "Rhost_service_restored": {
+            "header": "raven_host.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "service",
+                    "type": "RHostService"
+                },
+                {
+                    "name": "result",
+                    "type": "RDeviceResult"
+                },
+                {
+                    "name": "files",
+                    "type": "const RPickedFile *"
+                },
+                {
+                    "name": "count",
+                    "type": "int"
+                }
+            ],
+            "doc": "The answer to a request made before the application was started\nagain (an embedder whose process the system ended while its screen was\nin front), for the Rdevice_set_restored_callback of the application:\n`service` is the kind of request it was (not R_HOST_SERVICE_SHARE); the\nfiles are copied. Kept until the application sets the callback, then\ngiven to it at a later frame. Any thread."
         },
         "Rtest_set_deterministic": {
             "header": "raven_testing.h",
@@ -30137,6 +30175,16 @@
                 "R_HAPTIC_ERROR"
             ]
         },
+        "RDeviceRequest": {
+            "header": "raven_device.h",
+            "constants": [
+                "R_DEVICE_REQUEST_OPEN_FILES",
+                "R_DEVICE_REQUEST_SAVE_FILE",
+                "R_DEVICE_REQUEST_SELECT_FOLDER",
+                "R_DEVICE_REQUEST_TAKE_PHOTO",
+                "R_DEVICE_REQUEST_PICK_PHOTOS"
+            ]
+        },
         "RMotion": {
             "header": "raven_draw.h",
             "constants": [
@@ -32311,6 +32359,32 @@
             "header": "raven_device.h",
             "ret": "void",
             "params": [
+                {
+                    "name": "result",
+                    "type": "RDeviceResult"
+                },
+                {
+                    "name": "files",
+                    "type": "const RPickedFile *"
+                },
+                {
+                    "name": "count",
+                    "type": "int"
+                },
+                {
+                    "name": "user_data",
+                    "type": "void *"
+                }
+            ]
+        },
+        "RDeviceRestoredCallback": {
+            "header": "raven_device.h",
+            "ret": "void",
+            "params": [
+                {
+                    "name": "request",
+                    "type": "RDeviceRequest"
+                },
                 {
                     "name": "result",
                     "type": "RDeviceResult"

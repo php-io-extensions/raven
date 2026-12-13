@@ -148,6 +148,36 @@ const R_HAPTIC_WARNING = UNKNOWN;
  */
 const R_HAPTIC_ERROR = UNKNOWN;
 
+/**
+ * @var int
+ * @cvalue R_DEVICE_REQUEST_OPEN_FILES
+ */
+const R_DEVICE_REQUEST_OPEN_FILES = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_DEVICE_REQUEST_SAVE_FILE
+ */
+const R_DEVICE_REQUEST_SAVE_FILE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_DEVICE_REQUEST_SELECT_FOLDER
+ */
+const R_DEVICE_REQUEST_SELECT_FOLDER = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_DEVICE_REQUEST_TAKE_PHOTO
+ */
+const R_DEVICE_REQUEST_TAKE_PHOTO = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue R_DEVICE_REQUEST_PICK_PHOTOS
+ */
+const R_DEVICE_REQUEST_PICK_PHOTOS = UNKNOWN;
+
 final class RPickedFile
 {
     public ?string $path = null;
@@ -264,3 +294,13 @@ function Rhaptic_play(int $haptic): int {}
  * closed. R_DEVICE_UNSUPPORTED on desktops.
  */
 function Rshare_show(?RShareDesc $desc, ?callable $callback, mixed $user_data): void {}
+
+/**
+ * Sets the function that gets the answers to requests made before
+ * a restart. Set it at the start, after Rinit: the answers waiting are
+ * then given to it, and those that come later too, on the UI thread at a
+ * later frame (never inside this call), each once. Until a callback is
+ * set they are kept (Android: also across further restarts, for a day).
+ * `callback` NULL keeps them again. Forgotten by Rshutdown.
+ */
+function Rdevice_set_restored_callback(?callable $callback, mixed $user_data): void {}
