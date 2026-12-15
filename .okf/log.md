@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-15
+
+* **Version**: 0.11.2 in `PHP_RAVEN_VERSION` (`php_raven.h`), the version test, the bundle index and AGENTS, so Composer can tell a build with pixel buffers by address and the media player from 0.11.1, which was built both with and without them. Suite 106 passed (1,195 assertions) on PHP 8.4 NTS and ZTS.
+
 ## 2026-12-13
 
 * **Synced**: Raven main `dd4e0aa06095bb30d72ed4a6aa0ac0143b2216b6` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,805 `RAVEN_API` functions, 1,800 bound (1,777 generated, 23 manual). PR #301 (deckyfx/android-restored-requests): `Rdevice_set_restored_callback`, `Rhost_service_restored`, `RDeviceRequest`, `RDeviceRestoredCallback`. PR #330 (sgwong/pr/label-link-tooltip): a hovered Markdown link shows its address in the tooltip (`src/widgets/label.c`). No CMake or `config.m4` change. Both new functions generated; no new manuals. Suite 99 passed (1,173 assertions).
