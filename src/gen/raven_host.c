@@ -485,6 +485,49 @@ ZEND_FUNCTION(Rhost_service_complete)
 	raven_arena_free(&arena);
 }
 
+ZEND_FUNCTION(Rhost_service_restored)
+{
+	zend_long service;
+	int c_service;
+	zend_long result;
+	int c_result;
+	HashTable *files;
+	RPickedFile *c_files = NULL;
+	zend_long count;
+	int c_count;
+	raven_arena arena = {0};
+
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_LONG(service)
+		Z_PARAM_LONG(result)
+		Z_PARAM_ARRAY_HT(files)
+		Z_PARAM_LONG(count)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_arg_int(service, 1, &c_service)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(result, 2, &c_result)) {
+		RETURN_THROWS();
+	}
+	if (!raven_arg_int(count, 4, &c_count)) {
+		RETURN_THROWS();
+	}
+
+	if (!raven_arg_structs(files, 3, c_count, &raven_struct_RPickedFile, (void **)&c_files, &arena)) {
+		raven_arena_free(&arena);
+		RETURN_THROWS();
+	}
+
+	if (!raven_enter()) {
+		raven_arena_free(&arena);
+		RETURN_THROWS();
+	}
+	Rhost_service_restored((RHostService)c_service, (RDeviceResult)c_result, c_files, c_count);
+	raven_leave();
+	raven_arena_free(&arena);
+}
+
 void raven_gen_raven_host_minit(int module_number)
 {
 	register_raven_host_symbols(module_number);

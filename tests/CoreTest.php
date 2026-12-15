@@ -43,6 +43,11 @@ it('initialises headless on the null backend and reports it', function (): void 
         ->and(R_REMEMBER_NEVER)->toBe(R_REMEMBER_ALWAYS + 1)
         ->and(R_PERMISSION_CAMERA)->toBe(0x0C00)
         ->and(R_DEVICE_UNSUPPORTED)->toBeInt()
+        ->and(R_DEVICE_REQUEST_OPEN_FILES)->toBe(0x0C50)
+        ->and(R_DEVICE_REQUEST_SAVE_FILE)->toBe(R_DEVICE_REQUEST_OPEN_FILES + 1)
+        ->and(R_DEVICE_REQUEST_SELECT_FOLDER)->toBe(R_DEVICE_REQUEST_SAVE_FILE + 1)
+        ->and(R_DEVICE_REQUEST_TAKE_PHOTO)->toBe(R_DEVICE_REQUEST_SELECT_FOLDER + 1)
+        ->and(R_DEVICE_REQUEST_PICK_PHOTOS)->toBe(R_DEVICE_REQUEST_TAKE_PHOTO + 1)
         ->and(R_TABLE_COLUMN_CHECK)->toBeInt()
         ->and(R_TABLE_COLUMN_PROGRESS)->toBe(R_TABLE_COLUMN_CHECK + 1);
 });

@@ -144,3 +144,13 @@ function Rhost_permission_answer(int $permission, int $status): void {}
  * per request. Any thread.
  */
 function Rhost_service_complete(int $request, int $result, array $files, int $count): void {}
+
+/**
+ * The answer to a request made before the application was started
+ * again (an embedder whose process the system ended while its screen was
+ * in front), for the Rdevice_set_restored_callback of the application:
+ * `service` is the kind of request it was (not R_HOST_SERVICE_SHARE); the
+ * files are copied. Kept until the application sets the callback, then
+ * given to it at a later frame. Any thread.
+ */
+function Rhost_service_restored(int $service, int $result, array $files, int $count): void {}

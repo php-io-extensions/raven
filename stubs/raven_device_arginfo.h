@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: a0f61798b43fba26d779e57f422ff688c56b8d67 */
+ * Stub hash: e6d447f855d06779c857053fd97b2e9d720e6536 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rpermission_get_status, 0, 1, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, permission, IS_LONG, 0)
@@ -70,6 +70,8 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rshare_show, 0, 3, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, user_data, IS_MIXED, 0)
 ZEND_END_ARG_INFO()
 
+#define arginfo_Rdevice_set_restored_callback arginfo_Rcamera_take_photo
+
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_RPickedFile___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, path, IS_STRING, 1, "null")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, name, IS_STRING, 1, "null")
@@ -102,6 +104,7 @@ ZEND_FUNCTION(Rphoto_pick);
 ZEND_FUNCTION(Rhaptic_is_supported);
 ZEND_FUNCTION(Rhaptic_play);
 ZEND_FUNCTION(Rshare_show);
+ZEND_FUNCTION(Rdevice_set_restored_callback);
 ZEND_METHOD(RPickedFile, __construct);
 ZEND_METHOD(RShareDesc, __construct);
 
@@ -121,6 +124,7 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(Rhaptic_is_supported, arginfo_Rhaptic_is_supported)
 	ZEND_FE(Rhaptic_play, arginfo_Rhaptic_play)
 	ZEND_FE(Rshare_show, arginfo_Rshare_show)
+	ZEND_FE(Rdevice_set_restored_callback, arginfo_Rdevice_set_restored_callback)
 	ZEND_FE_END
 };
 
@@ -160,6 +164,11 @@ static void register_raven_device_symbols(int module_number)
 	REGISTER_LONG_CONSTANT("R_HAPTIC_SUCCESS", R_HAPTIC_SUCCESS, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_HAPTIC_WARNING", R_HAPTIC_WARNING, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("R_HAPTIC_ERROR", R_HAPTIC_ERROR, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_DEVICE_REQUEST_OPEN_FILES", R_DEVICE_REQUEST_OPEN_FILES, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_DEVICE_REQUEST_SAVE_FILE", R_DEVICE_REQUEST_SAVE_FILE, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_DEVICE_REQUEST_SELECT_FOLDER", R_DEVICE_REQUEST_SELECT_FOLDER, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_DEVICE_REQUEST_TAKE_PHOTO", R_DEVICE_REQUEST_TAKE_PHOTO, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("R_DEVICE_REQUEST_PICK_PHOTOS", R_DEVICE_REQUEST_PICK_PHOTOS, CONST_PERSISTENT);
 }
 
 static zend_class_entry *register_class_RPickedFile(void)

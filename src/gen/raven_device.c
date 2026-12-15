@@ -463,6 +463,31 @@ ZEND_FUNCTION(Rshare_show)
 	raven_arena_free(&arena);
 }
 
+ZEND_FUNCTION(Rdevice_set_restored_callback)
+{
+	zend_fcall_info fci_callback = empty_fcall_info;
+	zend_fcall_info_cache fcc_callback = empty_fcall_info_cache;
+	zval *user_data;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_FUNC_OR_NULL(fci_callback, fcc_callback)
+		Z_PARAM_ZVAL(user_data)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!raven_owner_check()) {
+		RETURN_THROWS();
+	}
+	raven_slot *slot = raven_slot_new(ZEND_FCI_INITIALIZED(fci_callback) ? &fci_callback.function_name : NULL, NULL, user_data, 0);
+	zend_string *key = raven_slot_key("Rdevice_set_restored_callback", 0);
+	raven_slot_register(key, slot);
+	zend_string_release(key);
+	if (!raven_enter()) {
+		RETURN_THROWS();
+	}
+	Rdevice_set_restored_callback(ZEND_FCI_INITIALIZED(fci_callback) ? raven_cb_RDeviceRestoredCallback_0 : NULL, slot);
+	raven_leave();
+}
+
 void raven_gen_raven_device_minit(int module_number)
 {
 	register_raven_device_symbols(module_number);
