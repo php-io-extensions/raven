@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-19
+
+* **Synced**: Raven main `12df3925b444b2f40b23b2ecc6ab882be1756cb8` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API unchanged: 1,805 `RAVEN_API` functions, 1,800 bound (1,777 generated, 23 manual). PR #334 (vanedaltro/fix/web-pointer-before-resize): `src/platform/emscripten/emscripten_platform.c` places a click in a window that has not drawn yet. `191df22` / `0e1baa1`: Win32 WebView2 parent-window move notification and reclaiming keyboard focus on a window click (`src/platform/win32/win32_platform.c`, `win32_web_view.c`, `win32_web_view.h`). No header, CMake, or binding changes. Emscripten and Win32 sources are not compiled on Linux/macOS. Suite 99 passed (1,173 assertions).
+
 ## 2026-12-13
 
 * **Synced**: Raven main `dd4e0aa06095bb30d72ed4a6aa0ac0143b2216b6` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API: 1,805 `RAVEN_API` functions, 1,800 bound (1,777 generated, 23 manual). PR #301 (deckyfx/android-restored-requests): `Rdevice_set_restored_callback`, `Rhost_service_restored`, `RDeviceRequest`, `RDeviceRestoredCallback`. PR #330 (sgwong/pr/label-link-tooltip): a hovered Markdown link shows its address in the tooltip (`src/widgets/label.c`). No CMake or `config.m4` change. Both new functions generated; no new manuals. Suite 99 passed (1,173 assertions).
