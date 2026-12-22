@@ -108,8 +108,10 @@ jobs:
         # The lifecycle tests spawn child PHP processes, so the module is enabled through an extra
         # ini scan directory that every process inherits rather than a -d flag only the parent sees.
         run: |
-          composer install --no-interaction --no-progress
           mkdir -p "$RUNNER_TEMP/php-ini"
           echo "extension=$PWD/modules/raven.so" > "$RUNNER_TEMP/php-ini/raven.ini"
           echo "extension=$PWD/posi/modules/posi.so" > "$RUNNER_TEMP/php-ini/posi.ini"
-          PHP_INI_SCAN_DIR=":$RUNNER_TEMP/php-ini" php -d memory_limit=128M vendor/bin/pest --ci
+          # Composer resolves ext-posi, which the suite requires, so it needs the same ini directory.
+          export PHP_INI_SCAN_DIR=":$RUNNER_TEMP/php-ini"
+          composer install --no-interaction --no-progress
+          php -d memory_limit=128M vendor/bin/pest --ci
