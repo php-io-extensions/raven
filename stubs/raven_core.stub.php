@@ -240,9 +240,9 @@ final class RMemoryStats
     public int $peak_bytes = 0;
     public int $reserved_bytes = 0;
     public int $allocation_count = 0;
-    public int $total_allocations = 0;
+    public int|string $total_allocations = 0;
 
-    public function __construct(int $used_bytes = 0, int $peak_bytes = 0, int $reserved_bytes = 0, int $allocation_count = 0, int $total_allocations = 0) {}
+    public function __construct(int $used_bytes = 0, int $peak_bytes = 0, int $reserved_bytes = 0, int $allocation_count = 0, int|string $total_allocations = 0) {}
 }
 
 final class RFrameStats
@@ -255,9 +255,9 @@ final class RFrameStats
     public int $draw_call_count = 0;
     public int $backdrop_count = 0;
     public int $paint_job_count = 0;
-    public int $frame_index = 0;
+    public int|string $frame_index = 0;
 
-    public function __construct(float $layout_ms = 0.0, float $paint_ms = 0.0, float $render_ms = 0.0, int $widget_count = 0, int $instance_count = 0, int $draw_call_count = 0, int $backdrop_count = 0, int $paint_job_count = 0, int $frame_index = 0) {}
+    public function __construct(float $layout_ms = 0.0, float $paint_ms = 0.0, float $render_ms = 0.0, int $widget_count = 0, int $instance_count = 0, int $draw_call_count = 0, int $backdrop_count = 0, int $paint_job_count = 0, int|string $frame_index = 0) {}
 }
 
 final class RDataItem

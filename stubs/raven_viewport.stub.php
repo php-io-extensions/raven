@@ -19,7 +19,7 @@ final class RViewportDrawInfo
     public int $clip_height = 0;
     public int $framebuffer_width = 0;
     public int $framebuffer_height = 0;
-    public int $frame_index = 0;
+    public int|string $frame_index = 0;
     public int $command_buffer = 0;
     public int $render_pass = 0;
     public int $color_format = 0;
@@ -27,7 +27,7 @@ final class RViewportDrawInfo
     public int $metal_command_buffer = 0;
     public int $metal_device = 0;
 
-    public function __construct(int $backend = 0, int $viewport = 0, int $window = 0, int $x = 0, int $y = 0, int $width = 0, int $height = 0, int $clip_x = 0, int $clip_y = 0, int $clip_width = 0, int $clip_height = 0, int $framebuffer_width = 0, int $framebuffer_height = 0, int $frame_index = 0, int $command_buffer = 0, int $render_pass = 0, int $color_format = 0, int $metal_encoder = 0, int $metal_command_buffer = 0, int $metal_device = 0) {}
+    public function __construct(int $backend = 0, int $viewport = 0, int $window = 0, int $x = 0, int $y = 0, int $width = 0, int $height = 0, int $clip_x = 0, int $clip_y = 0, int $clip_width = 0, int $clip_height = 0, int $framebuffer_width = 0, int $framebuffer_height = 0, int|string $frame_index = 0, int $command_buffer = 0, int $render_pass = 0, int $color_format = 0, int $metal_encoder = 0, int $metal_command_buffer = 0, int $metal_device = 0) {}
 }
 
 /**

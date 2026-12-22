@@ -451,8 +451,7 @@ ZEND_FUNCTION(Rtexture_create_from_pixels)
 		RETURN_THROWS();
 	}
 
-	if (!rgba && rgba_address <= 0) {
-		zend_argument_value_error(1, "must be a string of pixels or an address greater than 0");
+	if (!rgba && !raven_arg_address(rgba_address, 1, "a string of pixels")) {
 		RETURN_THROWS();
 	}
 	if (rgba && !raven_arg_bytes(rgba, 1, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
@@ -495,8 +494,7 @@ ZEND_FUNCTION(Rtexture_update)
 		RETURN_THROWS();
 	}
 
-	if (!rgba && rgba_address <= 0) {
-		zend_argument_value_error(2, "must be a string of pixels or an address greater than 0");
+	if (!rgba && !raven_arg_address(rgba_address, 2, "a string of pixels")) {
 		RETURN_THROWS();
 	}
 	if (rgba && !raven_arg_bytes(rgba, 2, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
@@ -579,8 +577,7 @@ ZEND_FUNCTION(Rimage_save_png)
 		RETURN_THROWS();
 	}
 
-	if (!rgba && rgba_address <= 0) {
-		zend_argument_value_error(2, "must be a string of pixels or an address greater than 0");
+	if (!rgba && !raven_arg_address(rgba_address, 2, "a string of pixels")) {
 		RETURN_THROWS();
 	}
 	if (rgba && !raven_arg_bytes(rgba, 2, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {

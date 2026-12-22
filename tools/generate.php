@@ -235,7 +235,9 @@ final class Gen
             'int', 'enum' => ['INT', 0, null, 'int', '0'],
             'float' => ['FLOAT', 0, null, 'float', '0.0'],
             'double' => ['DOUBLE', 0, null, 'float', '0.0'],
-            'size', 'u64' => ['U64', 0, null, 'int', '0'],
+            'size' => ['SIZE', 0, null, 'int', '0'],
+            // Past PHP_INT_MAX on a 32-bit PHP a uint64_t is its decimal digits.
+            'u64' => ['U64', 0, null, 'int|string', '0'],
             default => null,
         };
     }
@@ -523,11 +525,11 @@ final class Gen
                     $decls[] = "\tzend_string *$pn = NULL;\n\tzend_long {$pn}_address = 0;";
                     $parse[] = "\t\tZ_PARAM_STR_OR_LONG($pn, {$pn}_address)";
                     $stubParams[] = "string|int \$$pn";
-                    $addressCheck = "\tif (!$pn && {$pn}_address <= 0) {\n\t\tzend_argument_value_error($argNum, \"must be a string of pixels or an address greater than 0\");\n\t\tRETURN_THROWS();\n\t}";
+                    $addressCheck = "\tif (!$pn && !raven_arg_address({$pn}_address, $argNum, \"a string of pixels\")) {\n\t\tRETURN_THROWS();\n\t}";
                     if ($strideName !== null) {
                         $checks[] = $addressCheck;
                         $checks[] = "\tif (c_$strideName < 0) {\n\t\tzend_argument_value_error($argNum, \"stride must be greater than or equal to 0\");\n\t\tRETURN_THROWS();\n\t}";
-                        $checks[] = "\tif ($pn) {\n\t\tuint64_t {$pn}_row = 0, {$pn}_need = 0;\n\t\t{$pn}_row = c_$strideName == 0 ? (c_$wName < 0 ? 0 : (uint64_t)c_$wName * 4u) : (uint64_t)c_$strideName;\n\t\tif (c_$hName > 0 && __builtin_mul_overflow({$pn}_row, (uint64_t)c_$hName, &{$pn}_need)) {\n\t\t\tzend_argument_value_error($argNum, \"must hold stride x height bytes, whose size overflows\");\n\t\t\tRETURN_THROWS();\n\t\t}\n\t\tif (!raven_arg_length($pn, $argNum, (size_t){$pn}_need)) {\n\t\t\tRETURN_THROWS();\n\t\t}\n\t}";
+                        $checks[] = "\tif ($pn && !raven_arg_bytes($pn, $argNum, c_$strideName ? (uint64_t)c_$strideName : (c_$wName < 0 ? 0 : (uint64_t)c_$wName * 4u), c_$hName < 0 ? 0 : (uint64_t)c_$hName, 1, \"stride x height bytes\")) {\n\t\tRETURN_THROWS();\n\t}";
                     } else {
                         $checks[] = $addressCheck;
                         $checks[] = "\tif ($pn && !raven_arg_bytes($pn, $argNum, c_$wName < 0 ? 0 : (uint64_t)c_$wName, c_$hName < 0 ? 0 : (uint64_t)c_$hName, 4, \"width x height RGBA pixels\")) {\n\t\tRETURN_THROWS();\n\t}";
@@ -557,7 +559,7 @@ final class Gen
                     $parse[] = "\t\tZ_PARAM_ZVAL($pn)";
                     $stubParams[] = "?string &\$$pn";
                     $decls[] = "\tuint8_t *$v = NULL;\n\tzend_string *{$pn}_str = NULL;";
-                    $checks[] = "\t{\n\t\tuint64_t {$pn}_need = 0;\n\t\tif ((c_$wName > 0 && c_$hName > 0) && (__builtin_mul_overflow((uint64_t)c_$wName, (uint64_t)c_$hName, &{$pn}_need) || __builtin_mul_overflow({$pn}_need, 4u, &{$pn}_need))) {\n\t\t\tzend_argument_value_error($argNum, \"must hold width x height RGBA pixels, whose size overflows\");\n\t\t\tRETURN_THROWS();\n\t\t}\n\t\tif ({$pn}_need) {\n\t\t\t{$pn}_str = zend_string_alloc({$pn}_need, 0);\n\t\t\tmemset(ZSTR_VAL({$pn}_str), 0, {$pn}_need);\n\t\t\tZSTR_VAL({$pn}_str)[{$pn}_need] = '\\0';\n\t\t\t$v = (uint8_t *)ZSTR_VAL({$pn}_str);\n\t\t}\n\t}";
+                    $checks[] = "\t{\n\t\tuint64_t {$pn}_need = 0;\n\t\tif ((c_$wName > 0 && c_$hName > 0) && (__builtin_mul_overflow((uint64_t)c_$wName, (uint64_t)c_$hName, &{$pn}_need) || __builtin_mul_overflow({$pn}_need, 4u, &{$pn}_need) || {$pn}_need > ZSTR_MAX_LEN)) {\n\t\t\tzend_argument_value_error($argNum, \"must hold width x height RGBA pixels, whose size overflows\");\n\t\t\tRETURN_THROWS();\n\t\t}\n\t\tif ({$pn}_need) {\n\t\t\t{$pn}_str = zend_string_alloc({$pn}_need, 0);\n\t\t\tmemset(ZSTR_VAL({$pn}_str), 0, {$pn}_need);\n\t\t\tZSTR_VAL({$pn}_str)[{$pn}_need] = '\\0';\n\t\t\t$v = (uint8_t *)ZSTR_VAL({$pn}_str);\n\t\t}\n\t}";
                     $args[$i] = $v;
                     $cleanup[] = "\t\tif ({$pn}_str) {\n\t\t\tzend_string_release({$pn}_str);\n\t\t}";
                     $post[] = "\tif ({$pn}_str) {\n\t\tZEND_TRY_ASSIGN_REF_STR($pn, {$pn}_str);\n\t} else {\n\t\tZEND_TRY_ASSIGN_REF_STRINGL($pn, \"\", 0);\n\t}";

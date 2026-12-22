@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-22
+
+* **Version**: 0.12.0. Pest 5, PHP 8.6 (`offsetof` for the removed `XtOffsetOf`), CI on 8.4 to 8.6 with the development result reused on `main`.
+* **32-bit PHP**: every `Rid` of handle type 8 or more was refused when passed back, `R_INVALID_ID` too, and an address above 2 GB; they now cross by their 32 bits. `size_t` struct fields were read and written as eight bytes, over the field after them. A pixel buffer's size was narrowed to `size_t` before the check (`Rclipboard_set_image`, `Rtest_compare_pixels`). `uint64_t` struct fields are `int|string`.
+* **Arginfo**: regenerated; the pixel parameters declare `string|int` as their stubs do.
+
 ## 2026-12-15
 
 * **Version**: 0.11.2 in `PHP_RAVEN_VERSION` (`php_raven.h`), the version test, the bundle index and AGENTS, so Composer can tell a build with pixel buffers by address and the media player from 0.11.1, which was built both with and without them. Suite 106 passed (1,195 assertions) on PHP 8.4 NTS and ZTS.

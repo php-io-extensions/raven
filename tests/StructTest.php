@@ -74,8 +74,28 @@ it('fills shader looks through Raven', function (): void {
 it('rejects fixed arrays of the wrong length and out-of-range fields', function (): void {
     $look = new RShaderLook(color: [1.0, 0.0]);
     expect(fn () => Rborder_set_effect(Rwidget_create(R_WIDGET_BORDER), 0, $look))->toThrow(ValueError::class, 'RShaderLook::$color');
+});
+
+it('rejects an int field past the C type', function (): void {
     $settings = new RTouchSettings(mouse_emulation: PHP_INT_MAX);
     expect(fn () => Rtouch_set_settings($settings))->toThrow(ValueError::class, 'mouse_emulation');
+})->skip(PHP_INT_SIZE === 4, 'every 32-bit int fits a C int');
+
+it('carries a uint64_t field past 32 bits', function (): void {
+    $sizes = [];
+    Rdevice_set_restored_callback(function (int $request, int $result, array $files) use (&$sizes): void {
+        $sizes = array_map(fn (RPickedFile $file): int|string => $file->size, $files);
+    }, null);
+    $files = [new RPickedFile(name: 'small', size: 10), new RPickedFile(name: 'digits', size: '5000000000')];
+    Rhost_service_restored(R_HOST_SERVICE_PICK_PHOTOS, R_DEVICE_DONE, $files, 2);
+    raven_frames();
+
+    expect($sizes)->toBe([10, PHP_INT_SIZE === 4 ? '5000000000' : (int) '5000000000']);
+    foreach (['', '-1', '1.5', '12a', '18446744073709551616'] as $size) {
+        expect(fn () => Rhost_service_restored(R_HOST_SERVICE_PICK_PHOTOS, R_DEVICE_DONE, [new RPickedFile(size: $size)], 1))
+            ->toThrow(ValueError::class, 'RPickedFile::$size must be a string of decimal digits up to 18446744073709551615');
+    }
+    Rdevice_set_restored_callback(null, null);
 });
 
 it('passes arrays of structs with their count field', function (): void {

@@ -106,7 +106,7 @@ $ php --ri raven
 raven
 
 raven support => enabled
-Version => 0.11.x
+Version => 0.12.0
 Raven version => 0.3.1
 Raven commit => dd4e0aa06095bb30d72ed4a6aa0ac0143b2216b6
 Vulkan-Headers commit => b379292b2ab6df5771ba9870d53cf8b2c9295daf
@@ -135,8 +135,15 @@ All 1,805 functions of `Raven.h` but five raw-memory ones (`Rmemory_alloc`, `Rme
 | `void*` user handle (`Rwidget_set_user_handle` …) | `mixed`, held per widget, window, tree item or node |
 | `RPainter*` | `RPainter`, valid until its paint callback returns |
 | `RActionContext*` | `RActionContext`, valid until its parameterized-action callback returns |
+| `uint64_t` struct field (`RPickedFile::$size`, frame counters) | `int\|string`: an `int`, and on 32-bit PHP the decimal digits past `PHP_INT_MAX` |
 | Vulkan handles, native window fields | `int` addresses |
 | returned pixels / file contents | `?string`, Raven's memory released before return |
+
+### 32-bit PHP
+
+On a 32-bit PHP, such as `armhf`, an int is 32 bits wide. An id, a flag or an address with its top bit set is then a negative int holding the same 32 bits, and goes back in as that int. `R_INVALID_ID` is `-1` there, and the ids of XML nodes, shaders, tray icons, PDF documents and media players are negative: compare an id with `R_INVALID_ID`, not with 0.
+
+Raven itself keeps Vulkan handles in pointers, so on a 32-bit system it can use only those that fit in 32 bits.
 
 ### Callbacks and threads
 

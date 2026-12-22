@@ -12,7 +12,7 @@ it('initialises headless on the null backend and reports it', function (): void 
         ->and(RAVEN_API_VERSION)->toBe('0.3')
         ->and(R_TRUE)->toBe(1)
         ->and(R_FALSE)->toBe(0)
-        ->and(R_INVALID_ID)->toBe(4294967295)
+        ->and(R_INVALID_ID)->toBe(PHP_INT_SIZE === 4 ? -1 : 4294967295)
         ->and(R_BACKEND_DEFAULT)->toBe(0)
         ->and(R_BACKEND_VULKAN)->toBe(1)
         ->and(R_BACKEND_METAL)->toBeGreaterThan(R_BACKEND_WEBGL)

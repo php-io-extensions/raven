@@ -1208,24 +1208,15 @@ ZEND_FUNCTION(Rclipboard_set_image)
 		RETURN_THROWS();
 	}
 
-	if (!rgba && rgba_address <= 0) {
-		zend_argument_value_error(1, "must be a string of pixels or an address greater than 0");
+	if (!rgba && !raven_arg_address(rgba_address, 1, "a string of pixels")) {
 		RETURN_THROWS();
 	}
 	if (c_stride < 0) {
 		zend_argument_value_error(1, "stride must be greater than or equal to 0");
 		RETURN_THROWS();
 	}
-	if (rgba) {
-		uint64_t rgba_row = 0, rgba_need = 0;
-		rgba_row = c_stride == 0 ? (c_width < 0 ? 0 : (uint64_t)c_width * 4u) : (uint64_t)c_stride;
-		if (c_height > 0 && __builtin_mul_overflow(rgba_row, (uint64_t)c_height, &rgba_need)) {
-			zend_argument_value_error(1, "must hold stride x height bytes, whose size overflows");
-			RETURN_THROWS();
-		}
-		if (!raven_arg_length(rgba, 1, (size_t)rgba_need)) {
-			RETURN_THROWS();
-		}
+	if (rgba && !raven_arg_bytes(rgba, 1, c_stride ? (uint64_t)c_stride : (c_width < 0 ? 0 : (uint64_t)c_width * 4u), c_height < 0 ? 0 : (uint64_t)c_height, 1, "stride x height bytes")) {
+		RETURN_THROWS();
 	}
 
 	if (!raven_enter()) {

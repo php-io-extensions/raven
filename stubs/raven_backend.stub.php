@@ -158,12 +158,12 @@ final class RDrawData
     public int $framebuffer_width = 0;
     public int $framebuffer_height = 0;
     public array $clear_color = [];
-    public int $frame_index = 0;
+    public int|string $frame_index = 0;
     public float $scale = 0.0;
     public int $vsync = 0;
     public array $pointer = [];
 
-    public function __construct(int $window = 0, ?array $instances = null, int $instance_count = 0, ?array $commands = null, int $command_count = 0, int $framebuffer_width = 0, int $framebuffer_height = 0, array $clear_color = [0.0, 0.0, 0.0, 0.0], int $frame_index = 0, float $scale = 0.0, int $vsync = 0, array $pointer = [0.0, 0.0]) {}
+    public function __construct(int $window = 0, ?array $instances = null, int $instance_count = 0, ?array $commands = null, int $command_count = 0, int $framebuffer_width = 0, int $framebuffer_height = 0, array $clear_color = [0.0, 0.0, 0.0, 0.0], int|string $frame_index = 0, float $scale = 0.0, int $vsync = 0, array $pointer = [0.0, 0.0]) {}
 }
 
 final class RTextureDesc

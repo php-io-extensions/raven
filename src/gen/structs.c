@@ -63,10 +63,10 @@ static const raven_field raven_fields_RInitDesc[] = {
 const raven_struct raven_struct_RInitDesc = {"RInitDesc", sizeof(RInitDesc), &raven_ce_RInitDesc, raven_fields_RInitDesc};
 
 static const raven_field raven_fields_RMemoryStats[] = {
-	{"used_bytes", offsetof(RMemoryStats, used_bytes), RAVEN_F_U64, 0, NULL},
-	{"peak_bytes", offsetof(RMemoryStats, peak_bytes), RAVEN_F_U64, 0, NULL},
-	{"reserved_bytes", offsetof(RMemoryStats, reserved_bytes), RAVEN_F_U64, 0, NULL},
-	{"allocation_count", offsetof(RMemoryStats, allocation_count), RAVEN_F_U64, 0, NULL},
+	{"used_bytes", offsetof(RMemoryStats, used_bytes), RAVEN_F_SIZE, 0, NULL},
+	{"peak_bytes", offsetof(RMemoryStats, peak_bytes), RAVEN_F_SIZE, 0, NULL},
+	{"reserved_bytes", offsetof(RMemoryStats, reserved_bytes), RAVEN_F_SIZE, 0, NULL},
+	{"allocation_count", offsetof(RMemoryStats, allocation_count), RAVEN_F_SIZE, 0, NULL},
 	{"total_allocations", offsetof(RMemoryStats, total_allocations), RAVEN_F_U64, 0, NULL},
 	{NULL, 0, RAVEN_F_END, 0, NULL},
 };
@@ -89,7 +89,7 @@ const raven_struct raven_struct_RFrameStats = {"RFrameStats", sizeof(RFrameStats
 static const raven_field raven_fields_RDataItem[] = {
 	{"mime", offsetof(RDataItem, mime), RAVEN_F_CSTR, 0, NULL},
 	{"data", offsetof(RDataItem, data), RAVEN_F_BYTES, 3, NULL},
-	{"size", offsetof(RDataItem, size), RAVEN_F_U64, 0, NULL},
+	{"size", offsetof(RDataItem, size), RAVEN_F_SIZE, 0, NULL},
 	{NULL, 0, RAVEN_F_END, 0, NULL},
 };
 const raven_struct raven_struct_RDataItem = {"RDataItem", sizeof(RDataItem), &raven_ce_RDataItem, raven_fields_RDataItem};
@@ -529,7 +529,7 @@ static const raven_field raven_fields_RHostServiceRequest[] = {
 	{"file_name", offsetof(RHostServiceRequest, file_name), RAVEN_F_CSTR, 0, NULL},
 	{"default_extension", offsetof(RHostServiceRequest, default_extension), RAVEN_F_CSTR, 0, NULL},
 	{"data", offsetof(RHostServiceRequest, data), RAVEN_F_BYTES, 15, NULL},
-	{"size", offsetof(RHostServiceRequest, size), RAVEN_F_U64, 0, NULL},
+	{"size", offsetof(RHostServiceRequest, size), RAVEN_F_SIZE, 0, NULL},
 	{"path", offsetof(RHostServiceRequest, path), RAVEN_F_CSTR, 0, NULL},
 	{"max_count", offsetof(RHostServiceRequest, max_count), RAVEN_F_INT, 0, NULL},
 	{"text", offsetof(RHostServiceRequest, text), RAVEN_F_CSTR, 0, NULL},

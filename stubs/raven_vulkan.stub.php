@@ -7,11 +7,11 @@
 final class RSharedTextureInfo
 {
     public int $handle = 0;
-    public int $allocation_size = 0;
+    public int|string $allocation_size = 0;
     public int $width = 0;
     public int $height = 0;
 
-    public function __construct(int $handle = 0, int $allocation_size = 0, int $width = 0, int $height = 0) {}
+    public function __construct(int $handle = 0, int|string $allocation_size = 0, int $width = 0, int $height = 0) {}
 }
 
 /**

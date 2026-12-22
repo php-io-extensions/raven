@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 88c745303765318557efc67d356510fb74eac622 */
+ * Stub hash: 506a86a4ab20ccf574ba93465daaff49d5e3d103 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rvulkan_get_required_instance_extensions, 0, 1, IS_ARRAY, 0)
 	ZEND_ARG_TYPE_INFO(1, count, IS_LONG, 1)
@@ -56,7 +56,7 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_RSharedTextureInfo___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, handle, IS_LONG, 0, "0")
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, allocation_size, IS_LONG, 0, "0")
+	ZEND_ARG_TYPE_MASK(0, allocation_size, MAY_BE_LONG|MAY_BE_STRING, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, width, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, height, IS_LONG, 0, "0")
 ZEND_END_ARG_INFO()
@@ -114,7 +114,7 @@ static zend_class_entry *register_class_RSharedTextureInfo(void)
 	zval property_allocation_size_default_value;
 	ZVAL_LONG(&property_allocation_size_default_value, 0);
 	zend_string *property_allocation_size_name = zend_string_init("allocation_size", sizeof("allocation_size") - 1, 1);
-	zend_declare_typed_property(class_entry, property_allocation_size_name, &property_allocation_size_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_declare_typed_property(class_entry, property_allocation_size_name, &property_allocation_size_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG|MAY_BE_STRING));
 	zend_string_release(property_allocation_size_name);
 
 	zval property_width_default_value;

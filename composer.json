@@ -1,7 +1,7 @@
 {
     "name": "php-io-extensions/raven",
     "type": "php-ext",
-    "description": "1:1 PHP bindings of Raven 0.3.0, a retained-mode GUI toolkit in C, compiled into the extension",
+    "description": "1:1 PHP bindings of Raven 0.3.1, a retained-mode GUI toolkit in C, compiled into the extension",
     "keywords": [
         "raven",
         "gui",
@@ -19,7 +19,7 @@
         "php": ">=8.4"
     },
     "require-dev": {
-        "pestphp/pest": "^4.0",
+        "pestphp/pest": "^5.0",
         "ext-posi": "*"
     },
     "suggest": {
@@ -32,7 +32,17 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.11.x-dev"
+            "dev-main": "0.12.x-dev"
+        },
+        "venusian": {
+            "system": {
+                "apt": {
+                    "build": [
+                        "pkg-config",
+                        "libx11-dev"
+                    ]
+                }
+            }
         }
     },
     "php-ext": {

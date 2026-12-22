@@ -15,7 +15,8 @@ enum {
 	RAVEN_F_END = 0,
 	RAVEN_F_INT,     /* int, enum: C int range */
 	RAVEN_F_U32,     /* Rid, Ruint, uint32_t */
-	RAVEN_F_U64,     /* uint64_t, size_t: non-negative */
+	RAVEN_F_U64,     /* uint64_t: non-negative; int|string, its decimal digits where an int cannot hold it */
+	RAVEN_F_SIZE,    /* size_t: non-negative */
 	RAVEN_F_ADDR,    /* void*, uintptr_t, intptr_t: an address as int */
 	RAVEN_F_FLOAT,   /* float */
 	RAVEN_F_DOUBLE,  /* double */
@@ -63,10 +64,21 @@ void raven_struct_construct(const raven_struct *s, zend_object *obj, zend_execut
  * Arguments
  * --------------------------------------------------------------------------------------------- */
 
+/* A PHP int is 64 bits wide, but 32 on a 32-bit PHP (armhf). There:
+ *   - a uint32_t (Rid, Ruint, a color, flags) crosses by its 32 bits, out of Raven and back in: R_INVALID_ID
+ *     is -1, and an Rid whose handle type is 8 or more (an XML node, a shader, a tray icon, a PDF document,
+ *     a media player) is a negative int;
+ *   - an address, and a uint64_t argument (a Vulkan handle, which Raven keeps in a pointer), cross by their
+ *     32 bits, so one above 2 GB is a negative int;
+ *   - a uint64_t struct field is an int up to PHP_INT_MAX and its decimal digits in a string past that.
+ * Where a PHP int is 64 bits, a uint32_t is 0 to 4294967295, an address is greater than 0 and a uint64_t is
+ * an int greater than or equal to 0. */
 bool raven_arg_int(zend_long v, uint32_t arg_num, int *out);
 bool raven_arg_u32(zend_long v, uint32_t arg_num, uint32_t *out);
 bool raven_arg_size(zend_long v, uint32_t arg_num, size_t *out);
 bool raven_arg_u64(zend_long v, uint32_t arg_num, uint64_t *out);
+/* The address of memory the caller owns; `otherwise` names what else the parameter takes. */
+bool raven_arg_address(zend_long address, uint32_t arg_num, const char *otherwise);
 
 /* A buffer of at least `need` bytes (an overflow-checked product), else ValueError. */
 bool raven_arg_bytes(zend_string *s, uint32_t arg_num, uint64_t a, uint64_t b, uint64_t c, const char *what);

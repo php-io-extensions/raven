@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: b80675b14a8d2abeaf151446374087b425cfb889 */
+ * Stub hash: caa0696348532c1e3c368af05aae05c0be9b336e */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rbackend_device_lost, 0, 0, IS_VOID, 0)
 ZEND_END_ARG_INFO()
@@ -37,7 +37,7 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_RDrawData___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, framebuffer_width, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, framebuffer_height, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, clear_color, IS_ARRAY, 0, "[0.0, 0.0, 0.0, 0.0]")
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, frame_index, IS_LONG, 0, "0")
+	ZEND_ARG_TYPE_MASK(0, frame_index, MAY_BE_LONG|MAY_BE_STRING, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, scale, IS_DOUBLE, 0, "0.0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, vsync, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, pointer, IS_ARRAY, 0, "[0.0, 0.0]")
@@ -304,7 +304,7 @@ static zend_class_entry *register_class_RDrawData(void)
 	zval property_frame_index_default_value;
 	ZVAL_LONG(&property_frame_index_default_value, 0);
 	zend_string *property_frame_index_name = zend_string_init("frame_index", sizeof("frame_index") - 1, 1);
-	zend_declare_typed_property(class_entry, property_frame_index_name, &property_frame_index_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_declare_typed_property(class_entry, property_frame_index_name, &property_frame_index_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG|MAY_BE_STRING));
 	zend_string_release(property_frame_index_name);
 
 	zval property_scale_default_value;

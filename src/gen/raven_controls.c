@@ -13884,8 +13884,7 @@ ZEND_FUNCTION(Rmap_view_set_tile)
 		RETURN_THROWS();
 	}
 
-	if (!rgba && rgba_address <= 0) {
-		zend_argument_value_error(5, "must be a string of pixels or an address greater than 0");
+	if (!rgba && !raven_arg_address(rgba_address, 5, "a string of pixels")) {
 		RETURN_THROWS();
 	}
 	if (rgba && !raven_arg_bytes(rgba, 5, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
@@ -16514,8 +16513,7 @@ ZEND_FUNCTION(Rpdf_document_draw_image)
 		RETURN_THROWS();
 	}
 
-	if (!rgba && rgba_address <= 0) {
-		zend_argument_value_error(6, "must be a string of pixels or an address greater than 0");
+	if (!rgba && !raven_arg_address(rgba_address, 6, "a string of pixels")) {
 		RETURN_THROWS();
 	}
 	if (rgba && !raven_arg_bytes(rgba, 6, c_pixels_width < 0 ? 0 : (uint64_t)c_pixels_width, c_pixels_height < 0 ? 0 : (uint64_t)c_pixels_height, 4, "width x height RGBA pixels")) {

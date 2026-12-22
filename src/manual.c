@@ -675,8 +675,7 @@ ZEND_FUNCTION(Rimage_encode_png)
 	if (!raven_arg_int(width, 2, &c_width) || !raven_arg_int(height, 3, &c_height)) {
 		RETURN_THROWS();
 	}
-	if (!rgba && rgba_address <= 0) {
-		zend_argument_value_error(1, "must be a string of pixels or an address greater than 0");
+	if (!rgba && !raven_arg_address(rgba_address, 1, "a string of pixels")) {
 		RETURN_THROWS();
 	}
 	if (rgba && !raven_arg_bytes(rgba, 1, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {

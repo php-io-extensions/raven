@@ -183,11 +183,11 @@ final class RPickedFile
     public ?string $path = null;
     public ?string $name = null;
     public ?string $mime_type = null;
-    public int $size = 0;
+    public int|string $size = 0;
     public int $width = 0;
     public int $height = 0;
 
-    public function __construct(?string $path = null, ?string $name = null, ?string $mime_type = null, int $size = 0, int $width = 0, int $height = 0) {}
+    public function __construct(?string $path = null, ?string $name = null, ?string $mime_type = null, int|string $size = 0, int $width = 0, int $height = 0) {}
 }
 
 final class RShareDesc

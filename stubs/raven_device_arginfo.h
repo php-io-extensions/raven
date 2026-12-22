@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: e6d447f855d06779c857053fd97b2e9d720e6536 */
+ * Stub hash: b9a30e39f13201566302ebdbc53ac7558b1a2c40 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rpermission_get_status, 0, 1, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, permission, IS_LONG, 0)
@@ -76,7 +76,7 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_RPickedFile___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, path, IS_STRING, 1, "null")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, name, IS_STRING, 1, "null")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, mime_type, IS_STRING, 1, "null")
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, size, IS_LONG, 0, "0")
+	ZEND_ARG_TYPE_MASK(0, size, MAY_BE_LONG|MAY_BE_STRING, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, width, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, height, IS_LONG, 0, "0")
 ZEND_END_ARG_INFO()
@@ -199,7 +199,7 @@ static zend_class_entry *register_class_RPickedFile(void)
 	zval property_size_default_value;
 	ZVAL_LONG(&property_size_default_value, 0);
 	zend_string *property_size_name = zend_string_init("size", sizeof("size") - 1, 1);
-	zend_declare_typed_property(class_entry, property_size_name, &property_size_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_declare_typed_property(class_entry, property_size_name, &property_size_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG|MAY_BE_STRING));
 	zend_string_release(property_size_name);
 
 	zval property_width_default_value;

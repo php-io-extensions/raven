@@ -689,15 +689,13 @@ ZEND_FUNCTION(Rtest_compare_pixels)
 		RETURN_THROWS();
 	}
 
-	if (!actual && actual_address <= 0) {
-		zend_argument_value_error(1, "must be a string of pixels or an address greater than 0");
+	if (!actual && !raven_arg_address(actual_address, 1, "a string of pixels")) {
 		RETURN_THROWS();
 	}
 	if (actual && !raven_arg_bytes(actual, 1, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
 		RETURN_THROWS();
 	}
-	if (!expected && expected_address <= 0) {
-		zend_argument_value_error(2, "must be a string of pixels or an address greater than 0");
+	if (!expected && !raven_arg_address(expected_address, 2, "a string of pixels")) {
 		RETURN_THROWS();
 	}
 	if (expected && !raven_arg_bytes(expected, 2, c_width < 0 ? 0 : (uint64_t)c_width, c_height < 0 ? 0 : (uint64_t)c_height, 4, "width x height RGBA pixels")) {
@@ -705,7 +703,7 @@ ZEND_FUNCTION(Rtest_compare_pixels)
 	}
 	{
 		uint64_t diff_rgba_need = 0;
-		if ((c_width > 0 && c_height > 0) && (__builtin_mul_overflow((uint64_t)c_width, (uint64_t)c_height, &diff_rgba_need) || __builtin_mul_overflow(diff_rgba_need, 4u, &diff_rgba_need))) {
+		if ((c_width > 0 && c_height > 0) && (__builtin_mul_overflow((uint64_t)c_width, (uint64_t)c_height, &diff_rgba_need) || __builtin_mul_overflow(diff_rgba_need, 4u, &diff_rgba_need) || diff_rgba_need > ZSTR_MAX_LEN)) {
 			zend_argument_value_error(7, "must hold width x height RGBA pixels, whose size overflows");
 			RETURN_THROWS();
 		}

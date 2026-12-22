@@ -8,9 +8,11 @@
 #include "zend_smart_str.h"
 #include "zend_interfaces.h"
 
+#include <inttypes.h>
 #include <limits.h>
 #include <pthread.h>
 #include <stdarg.h>
+#include <stddef.h>
 
 #include "runtime.h"
 
@@ -59,10 +61,14 @@ bool raven_arg_int(zend_long v, uint32_t arg_num, int *out)
 
 bool raven_arg_u32(zend_long v, uint32_t arg_num, uint32_t *out)
 {
-	if (v < 0 || (uint64_t)v > UINT32_MAX) {
+#if SIZEOF_ZEND_LONG > 4
+	if (v < 0 || v > (zend_long)UINT32_MAX) {
 		zend_argument_value_error(arg_num, "must be between 0 and %u", UINT32_MAX);
 		return false;
 	}
+#else
+	(void)arg_num;
+#endif
 	*out = (uint32_t)v;
 	return true;
 }
@@ -79,11 +85,62 @@ bool raven_arg_size(zend_long v, uint32_t arg_num, size_t *out)
 
 bool raven_arg_u64(zend_long v, uint32_t arg_num, uint64_t *out)
 {
+#if SIZEOF_ZEND_LONG > 4
 	if (v < 0) {
 		zend_argument_value_error(arg_num, "must be greater than or equal to 0");
 		return false;
 	}
 	*out = (uint64_t)v;
+#else
+	(void)arg_num;
+	*out = (uint32_t)v;
+#endif
+	return true;
+}
+
+/* A whole string of decimal digits that fits a uint64_t. */
+static bool raven_u64_from_digits(const zend_string *digits, uint64_t *out)
+{
+	uint64_t value = 0;
+	if (ZSTR_LEN(digits) == 0) {
+		return false;
+	}
+	for (size_t i = 0; i < ZSTR_LEN(digits); i++) {
+		unsigned char c = (unsigned char)ZSTR_VAL(digits)[i];
+		if (c < '0' || c > '9' || __builtin_mul_overflow(value, 10u, &value) || __builtin_add_overflow(value, (uint64_t)(c - '0'), &value)) {
+			return false;
+		}
+	}
+	*out = value;
+	return true;
+}
+
+static void raven_u64_to_zval(zval *z, uint64_t v)
+{
+#if SIZEOF_ZEND_LONG > 4
+	ZVAL_LONG(z, (zend_long)v);
+#else
+	if (v > (uint64_t)ZEND_LONG_MAX) {
+		ZVAL_STR(z, zend_strpprintf(0, "%" PRIu64, v));
+		return;
+	}
+	ZVAL_LONG(z, (zend_long)v);
+#endif
+}
+
+bool raven_arg_address(zend_long address, uint32_t arg_num, const char *otherwise)
+{
+#if SIZEOF_ZEND_LONG > 4
+	if (address <= 0) {
+		zend_argument_value_error(arg_num, "must be %s or an address greater than 0", otherwise);
+		return false;
+	}
+#else
+	if (address == 0) {
+		zend_argument_value_error(arg_num, "must be %s or an address other than 0", otherwise);
+		return false;
+	}
+#endif
 	return true;
 }
 
@@ -196,7 +253,7 @@ bool raven_arg_structs(HashTable *ht, uint32_t arg_num, int count, const raven_s
 		zend_argument_value_error(arg_num, "must hold at least %d elements", count < 0 ? 0 : count);
 		return false;
 	}
-	char *values = raven_arena_alloc(arena, s->size * (size_t)(count ? count : 1));
+	char *values = raven_arena_alloc(arena, zend_safe_address_guarded((size_t)(count ? count : 1), s->size, 0));
 	int i = 0;
 	zval *v;
 	ZEND_HASH_FOREACH_VAL(ht, v) {
@@ -262,16 +319,34 @@ bool raven_struct_from_object(const raven_struct *s, zend_object *obj, void *out
 				*(int *)dst = (int)l;
 				break;
 			case RAVEN_F_U32:
-				if (!raven_field_number(v, &d, &l) || l < 0 || (uint64_t)l > UINT32_MAX) {
+#if SIZEOF_ZEND_LONG > 4
+				if (!raven_field_number(v, &d, &l) || l < 0 || l > (zend_long)UINT32_MAX) {
 					return raven_field_error(s, f, arg_num, "must be an int between 0 and 4294967295");
 				}
+#else
+				if (!raven_field_number(v, &d, &l)) {
+					return raven_field_error(s, f, arg_num, "must be an int");
+				}
+#endif
 				*(uint32_t *)dst = (uint32_t)l;
 				break;
 			case RAVEN_F_U64:
+				if (Z_TYPE_P(v) == IS_STRING) {
+					if (!raven_u64_from_digits(Z_STR_P(v), dst)) {
+						return raven_field_error(s, f, arg_num, "must be a string of decimal digits up to 18446744073709551615");
+					}
+					break;
+				}
 				if (!raven_field_number(v, &d, &l) || l < 0) {
 					return raven_field_error(s, f, arg_num, "must be an int greater than or equal to 0");
 				}
 				*(uint64_t *)dst = (uint64_t)l;
+				break;
+			case RAVEN_F_SIZE:
+				if (!raven_field_number(v, &d, &l) || l < 0) {
+					return raven_field_error(s, f, arg_num, "must be an int greater than or equal to 0");
+				}
+				*(size_t *)dst = (size_t)l;
 				break;
 			case RAVEN_F_ADDR:
 				if (!raven_field_number(v, &d, &l)) {
@@ -389,8 +464,9 @@ static void raven_field_to_zval(const raven_struct *s, const raven_field *f, con
 	const void *src = base + f->offset;
 	switch (f->type) {
 		case RAVEN_F_INT: ZVAL_LONG(z, *(const int *)src); break;
-		case RAVEN_F_U32: ZVAL_LONG(z, *(const uint32_t *)src); break;
-		case RAVEN_F_U64: ZVAL_LONG(z, (zend_long)*(const uint64_t *)src); break;
+		case RAVEN_F_U32: ZVAL_LONG(z, (zend_long)*(const uint32_t *)src); break;
+		case RAVEN_F_U64: raven_u64_to_zval(z, *(const uint64_t *)src); break;
+		case RAVEN_F_SIZE: ZVAL_LONG(z, (zend_long)*(const size_t *)src); break;
 		case RAVEN_F_ADDR: ZVAL_LONG(z, (zend_long)*(const uintptr_t *)src); break;
 		case RAVEN_F_FLOAT: ZVAL_DOUBLE(z, *(const float *)src); break;
 		case RAVEN_F_DOUBLE: ZVAL_DOUBLE(z, *(const double *)src); break;
@@ -858,7 +934,7 @@ static zend_object_handlers raven_pointer_handlers;
 
 static inline raven_pointer_object *raven_pointer_from(zend_object *obj)
 {
-	return (raven_pointer_object *)((char *)obj - XtOffsetOf(raven_pointer_object, std));
+	return (raven_pointer_object *)((char *)obj - offsetof(raven_pointer_object, std));
 }
 
 static zend_object *raven_pointer_create(zend_class_entry *ce)
@@ -935,7 +1011,7 @@ zend_class_entry *register_class_RAllocator(void);
 void raven_runtime_minit(void)
 {
 	memcpy(&raven_pointer_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-	raven_pointer_handlers.offset = XtOffsetOf(raven_pointer_object, std);
+	raven_pointer_handlers.offset = offsetof(raven_pointer_object, std);
 	raven_pointer_handlers.clone_obj = NULL; /* the engine refuses clone */
 }
 

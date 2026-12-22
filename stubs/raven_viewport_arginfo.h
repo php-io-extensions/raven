@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 61d7c85849fc74a08fdba0685f07e138411af23a */
+ * Stub hash: ea9c120650bb6399f0dc5783acf4971b4875e1e9 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Rviewport_set_texture, 0, 2, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, viewport, IS_LONG, 0)
@@ -57,7 +57,7 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_RViewportDrawInfo___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, clip_height, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, framebuffer_width, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, framebuffer_height, IS_LONG, 0, "0")
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, frame_index, IS_LONG, 0, "0")
+	ZEND_ARG_TYPE_MASK(0, frame_index, MAY_BE_LONG|MAY_BE_STRING, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, command_buffer, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, render_pass, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, color_format, IS_LONG, 0, "0")
@@ -181,7 +181,7 @@ static zend_class_entry *register_class_RViewportDrawInfo(void)
 	zval property_frame_index_default_value;
 	ZVAL_LONG(&property_frame_index_default_value, 0);
 	zend_string *property_frame_index_name = zend_string_init("frame_index", sizeof("frame_index") - 1, 1);
-	zend_declare_typed_property(class_entry, property_frame_index_name, &property_frame_index_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_declare_typed_property(class_entry, property_frame_index_name, &property_frame_index_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG|MAY_BE_STRING));
 	zend_string_release(property_frame_index_name);
 
 	zval property_command_buffer_default_value;

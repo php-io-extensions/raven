@@ -5,7 +5,7 @@ description: What ext-raven binds from Raven.h, the translations from C, and the
 resource: stubs/
 tags: [raven, api]
 status: draft
-generated: { by: cursor-grok/4.6, at: 2026-12-13T02:20:00Z }
+generated: { by: cursor-grok/4.6, at: 2026-12-22T21:15:00Z }
 sources:
   - id: stubs
     resource: stubs/
@@ -26,4 +26,5 @@ Translations are the spec's list and nothing else. The ones found by testing:
 * Every struct pointer parameter is `?T`: Raven checks `NULL` for all of them (the 18 non-const ones were read in its source).
 * A `const char*` followed by a `size_t` is sized text (`Rxml_document_parse`, `Rwidget_create_from_xml`, `Rfont_create` and eight more): the size may not pass the string's end.
 * Fixed C arrays default to `[]` in the stub (gen_stub cannot default a property to a non-empty array); every constructor fills the ones not given with N zeros.
+* 32-bit PHP: a `uint32_t` (`Rid`, `Ruint`, colors, flags), an address and a `uint64_t` argument cross by their 32 bits, so `R_INVALID_ID` is -1 and an id of handle type 8 or more is negative. A `uint64_t` struct field is `int|string`, its decimal digits past `PHP_INT_MAX`; `size_t` fields have their own kind (`RAVEN_F_SIZE`), four bytes wide there. Raven narrows Vulkan image views, samplers and the render pass to pointer width itself (`vk_public.c`, `vk_frame.c`).
 * Out-structs are written back after the call; a by-reference out-parameter is `?int` / `?float` / `?string`.

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: eda6326ceed0912220567f52f7d82902c742fb70 */
+ * Stub hash: e497617df146866c7a261298e87863f50a08afc2 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Ris_initialized, 0, 0, IS_LONG, 0)
 ZEND_END_ARG_INFO()
@@ -252,7 +252,7 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_RMemoryStats___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, peak_bytes, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, reserved_bytes, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, allocation_count, IS_LONG, 0, "0")
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, total_allocations, IS_LONG, 0, "0")
+	ZEND_ARG_TYPE_MASK(0, total_allocations, MAY_BE_LONG|MAY_BE_STRING, "0")
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_RFrameStats___construct, 0, 0, 0)
@@ -264,7 +264,7 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_RFrameStats___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, draw_call_count, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, backdrop_count, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, paint_job_count, IS_LONG, 0, "0")
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, frame_index, IS_LONG, 0, "0")
+	ZEND_ARG_TYPE_MASK(0, frame_index, MAY_BE_LONG|MAY_BE_STRING, "0")
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_RDataItem___construct, 0, 0, 0)
@@ -564,7 +564,7 @@ static zend_class_entry *register_class_RMemoryStats(void)
 	zval property_total_allocations_default_value;
 	ZVAL_LONG(&property_total_allocations_default_value, 0);
 	zend_string *property_total_allocations_name = zend_string_init("total_allocations", sizeof("total_allocations") - 1, 1);
-	zend_declare_typed_property(class_entry, property_total_allocations_name, &property_total_allocations_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_declare_typed_property(class_entry, property_total_allocations_name, &property_total_allocations_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG|MAY_BE_STRING));
 	zend_string_release(property_total_allocations_name);
 
 	return class_entry;
@@ -628,7 +628,7 @@ static zend_class_entry *register_class_RFrameStats(void)
 	zval property_frame_index_default_value;
 	ZVAL_LONG(&property_frame_index_default_value, 0);
 	zend_string *property_frame_index_name = zend_string_init("frame_index", sizeof("frame_index") - 1, 1);
-	zend_declare_typed_property(class_entry, property_frame_index_name, &property_frame_index_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_declare_typed_property(class_entry, property_frame_index_name, &property_frame_index_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG|MAY_BE_STRING));
 	zend_string_release(property_frame_index_name);
 
 	return class_entry;
