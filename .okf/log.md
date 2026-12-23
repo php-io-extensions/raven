@@ -6,9 +6,14 @@
 * **32-bit PHP**: every `Rid` of handle type 8 or more was refused when passed back, `R_INVALID_ID` too, and an address above 2 GB; they now cross by their 32 bits. `size_t` struct fields were read and written as eight bytes, over the field after them. A pixel buffer's size was narrowed to `size_t` before the check (`Rclipboard_set_image`, `Rtest_compare_pixels`). `uint64_t` struct fields are `int|string`.
 * **Arginfo**: regenerated; the pixel parameters declare `string|int` as their stubs do.
 
+## 2026-12-19
+
+* **Synced**: Raven main `12df3925b444b2f40b23b2ecc6ab882be1756cb8` vendored unchanged (library still 0.3.1, tag still v0.3.1). Public API unchanged: 1,805 `RAVEN_API` functions, 1,800 bound (1,777 generated, 23 manual). PR #334 (vanedaltro/fix/web-pointer-before-resize): `src/platform/emscripten/emscripten_platform.c` places a click in a window that has not drawn yet. `191df22` / `0e1baa1`: Win32 WebView2 parent-window move notification and reclaiming keyboard focus on a window click (`src/platform/win32/win32_platform.c`, `win32_web_view.c`, `win32_web_view.h`). No header, CMake, or binding changes. Emscripten and Win32 sources are not compiled on Linux/macOS. Suite 99 passed (1,173 assertions).
+
 ## 2026-12-15
 
 * **Version**: 0.11.2 in `PHP_RAVEN_VERSION` (`php_raven.h`), the version test, the bundle index and AGENTS, so Composer can tell a build with pixel buffers by address and the media player from 0.11.1, which was built both with and without them. Suite 106 passed (1,195 assertions) on PHP 8.4 NTS and ZTS.
+
 
 ## 2026-12-13
 
