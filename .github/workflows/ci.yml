@@ -113,11 +113,12 @@ jobs:
       - name: Build, load and test each PHP
         run: bash .github/scripts/cells.sh "${{ matrix.job.cells }}"
 
-  # Raven is not in the apt repository: a Linux user builds it with PIE. One job per CPU covers
-  # how it builds and behaves there, in Debian's own container with the PHPs its users install.
-  # 32 is 32-bit ARMv7, which runs on the arm64 runner.
+  # Raven is not in the apt repository: a Linux user builds it with PIE, with the compiler and
+  # the libraries of their own release. So each release is built and tested on each CPU, in the
+  # release's own container with the PHPs its users install. 32 is 32-bit ARMv7, which runs on
+  # the arm64 runner.
   linux:
-    name: Trixie ${{ matrix.cpu.name }}
+    name: ${{ matrix.release.name }} ${{ matrix.cpu.name }}
     needs: plan
     if: needs.plan.outputs.run == 'true'
     runs-on: ${{ matrix.cpu.runner }}
@@ -125,6 +126,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        release:
+          - { name: Trixie, image: 'debian:trixie' }
+          - { name: Noble, image: 'ubuntu:noble' }
+          - { name: Resolute, image: 'ubuntu:resolute' }
         cpu:
           - { name: x86, platform: linux/amd64, runner: ubuntu-24.04 }
           - { name: Arm64, platform: linux/arm64, runner: ubuntu-24.04-arm }
@@ -137,7 +142,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ${{ runner.temp }}/cells/modules
-          key: modules-Trixie-${{ matrix.cpu.name }}-${{ hashFiles('config.m4', 'php_raven.h', 'src/**', 'stubs/**', 'lib/**', '.github/scripts/linux-cells.sh', '.github/workflows/ci.yml') }}
+          key: modules-${{ matrix.release.name }}-${{ matrix.cpu.name }}-${{ hashFiles('config.m4', 'php_raven.h', 'src/**', 'stubs/**', 'lib/**', '.github/scripts/linux-cells.sh', '.github/workflows/ci.yml') }}
 
       # An arm64 CPU that also runs 32-bit ARM code needs nothing; one that does not gets an emulator.
       - name: Make 32-bit ARM containers runnable
@@ -153,7 +158,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/cells/modules"
           docker run --rm --platform "${{ matrix.cpu.platform }}" -e EXTENSION \
             -v "$GITHUB_WORKSPACE:/src:ro" -v "$RUNNER_TEMP/cells:/cells" \
-            debian:trixie bash /src/.github/scripts/linux-cells.sh "8.4 8.5 8.6"
+            "${{ matrix.release.image }}" bash /src/.github/scripts/linux-cells.sh "8.4 8.5 8.6"
 
       - name: Report each PHP
         if: ${{ !cancelled() }}

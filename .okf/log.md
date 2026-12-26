@@ -4,7 +4,7 @@
 
 * **Version**: 0.12.1, for the sweep fix of 2026-12-23 and the Raven sync before it.
 * **Tests**: no test skips for a missing extension. The two address tests need ext-posi, which `composer.json` requires for development, and run wherever the suite does; the `Rimage_decode` round trip decodes a PNG that `Rimage_encode_png` made, where it took one from gd; the fork test runs without asking for pcntl first. The only skips left are the four cases that exist on 64-bit PHP alone.
-* **CI**: one job per system ([build](/runbooks/build.md)): three macOS, and Debian trixie on three CPUs. ext-posi is installed as a release from the tap or the apt repository; it was cloned at its branch tip and compiled in every cell. No workflow starts on a tag.
+* **CI**: one job per system ([build](/runbooks/build.md)): three macOS, and Trixie, Noble and Resolute on three CPUs each. ext-posi is installed as a release from the tap or the apt repository; it was cloned at its branch tip and compiled in every cell. No workflow starts on a tag.
 
 ## 2026-12-23
 
