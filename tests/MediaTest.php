@@ -152,3 +152,58 @@ it('plays a one-shot fake sound and stops every sound', function (): void {
     expect(Rmedia_player_is_valid($a))->toBe(0)
         ->and(Rmedia_player_is_valid($b))->toBe(0);
 });
+
+it('keeps a live player\'s callable through a sweep, and still calls it', function (): void {
+    Rtest_set_deterministic(R_TRUE);
+    Rtest_set_fake_media(2.0, 160, 120, 30.0);
+
+    $heard = new class {
+        public static int $alive = 0;
+
+        /** @var list<int> */
+        public array $events = [];
+
+        public function __construct()
+        {
+            self::$alive++;
+        }
+
+        public function __destruct()
+        {
+            self::$alive--;
+        }
+
+        public function __invoke(int $player, int $event): void
+        {
+            $this->events[] = $event;
+        }
+    };
+    $name = $heard::class;
+    $name::$alive = 1;
+
+    $player = Rmedia_player_create();
+    Rmedia_player_set_event_callback($player, $heard, null);
+    unset($heard);
+
+    // Enough registrations to double the table, so the sweep runs while the player lives.
+    for ($i = 0; $i < 200; $i++) {
+        $b = Rbutton_create("b$i");
+        Rbutton_set_clicked_callback($b, static function (): void {}, null);
+        Rwidget_destroy($b);
+    }
+    raven_frames(1);
+    expect($name::$alive)->toBe(1);
+
+    expect(Rmedia_player_load_file($player, 'movie.mp4'))->toBe(R_TRUE);
+    Rtest_pump(1);
+    Rmedia_player_set_event_callback($player, static function (int $id, int $event) use (&$after): void {
+        $after[] = $event;
+    }, null);
+    expect($name::$alive)->toBe(0);
+
+    Rmedia_player_play($player);
+    Rtest_pump(2);
+    expect($after)->toContain(R_MEDIA_EVENT_STATE);
+
+    Rmedia_player_destroy($player);
+});

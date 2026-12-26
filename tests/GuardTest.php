@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-// Test-only dependency: the address cases below allocate their memory with ext-posi
-// (posi_mem_alloc, posi_mem_write, posi_mem_free). The package itself does not use it;
-// without it those cases are skipped with a message naming ext-posi.
+// Test-only dependency: the two address cases below allocate their memory with ext-posi
+// (posi_mem_alloc, posi_mem_write, posi_mem_free), which composer.json requires for
+// development. The package itself does not use it.
 
 it('range-checks narrow C integers', function (): void {
     expect(fn () => Rwidget_is_valid(-1))->toThrow(ValueError::class)
@@ -57,7 +57,7 @@ it('makes and updates a texture from an address', function (): void {
 
     expect([$w, $h])->toBe([2, 2])
         ->and([$updatedWidth, $updatedHeight])->toBe([2, 2]);
-})->skip(! function_exists('posi_mem_alloc'), 'needs ext-posi for a native address');
+});
 
 it('encodes a PNG from an address as from the same pixels in a string', function (): void {
     $bytes = str_repeat("\x10\x20\x30\xff", 4);
@@ -69,7 +69,7 @@ it('encodes a PNG from an address as from the same pixels in a string', function
 
     expect($fromAddress)->toBe(Rimage_encode_png($bytes, 2, 2, $stringSize))
         ->and($addressSize)->toBe($stringSize);
-})->skip(! function_exists('posi_mem_alloc'), 'needs ext-posi for a native address');
+});
 
 it('still makes and updates a texture from a string of pixels', function (): void {
     $tex = Rtexture_create_from_pixels(str_repeat("\x10\x20\x30\xff", 4), 2, 2);
@@ -139,15 +139,10 @@ it('checks encode-png buffers against width × height × 4', function (): void {
 });
 
 it('round-trips pixels through Rimage_decode', function (): void {
-    if (! function_exists('imagecreatetruecolor')) {
-        $this->markTestSkipped('gd is not loaded');
-    }
-    $im = imagecreatetruecolor(3, 2);
-    ob_start();
-    imagepng($im);
-    $png = ob_get_clean();
-    $pixels = Rimage_decode($png, strlen($png), $w, $h);
-    expect([$w, $h])->toBe([3, 2])->and(strlen($pixels))->toBe(24);
+    $rgba = str_repeat("\x10\x20\x30\xff", 6);
+    $png = Rimage_encode_png($rgba, 3, 2, $size);
+    $pixels = Rimage_decode($png, $size, $w, $h);
+    expect([$w, $h])->toBe([3, 2])->and($pixels)->toBe($rgba);
 });
 
 it('copies number arrays into Raven', function (): void {

@@ -31,4 +31,4 @@ it('refuses Raven in a forked child', function (): void {
     expect($code)->toBe(0)
         ->and($out)->toContain('did not survive fork()')
         ->and($out)->toContain('parent ok');
-})->skip(! function_exists('pcntl_fork'), 'pcntl is not loaded');
+});

@@ -106,7 +106,7 @@ $ php --ri raven
 raven
 
 raven support => enabled
-Version => 0.12.0
+Version => 0.12.1
 Raven version => 0.3.1
 Raven commit => 12df3925b444b2f40b23b2ecc6ab882be1756cb8
 Vulkan-Headers commit => b379292b2ab6df5771ba9870d53cf8b2c9295daf
@@ -159,7 +159,7 @@ Arguments that do not fit the C type are a `ValueError` or `TypeError` before Ra
 
 ## Running the test suite
 
-The suite needs ext-posi for its memory tests; the package itself does not use it. ext-posi allocates the memory those tests hand over as an address, and without it they are skipped with a message naming ext-posi.
+The suite needs ext-posi for its memory tests; the package itself does not use it. ext-posi allocates the memory those tests hand over as an address, and `composer.json` requires it for development.
 
 ```bash
 composer install

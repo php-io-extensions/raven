@@ -781,7 +781,8 @@ bool raven_invoke(raven_slot *slot, int which, zval *retval, uint32_t argc, zval
 
 static bool raven_rid_alive(Rid id)
 {
-	return Rwidget_is_valid(id) || Rwindow_is_valid(id) || Rtimer_is_valid(id) || Rtray_is_valid(id) || Rtree_item_is_valid(id);
+	return Rwidget_is_valid(id) || Rwindow_is_valid(id) || Rtimer_is_valid(id) || Rtray_is_valid(id) || Rtree_item_is_valid(id)
+		|| Rmedia_player_is_valid(id);
 }
 
 typedef struct raven_user_handle {
