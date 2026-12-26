@@ -94,7 +94,8 @@ jobs:
     needs: plan
     if: needs.plan.outputs.run == 'true'
     runs-on: ${{ matrix.job.runner }}
-    timeout-minutes: 30
+    # Six builds take under three minutes on an M1.
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -122,7 +123,8 @@ jobs:
     needs: plan
     if: needs.plan.outputs.run == 'true'
     runs-on: ${{ matrix.cpu.runner }}
-    timeout-minutes: 60
+    # A 32-bit job on a runner that has to emulate it compiles about ten times slower.
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
